@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="app-version" content="1.2.0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c92a2a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HSK টাইপিং">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>HSK শব্দ টাইপিং</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1.2.0">
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo"><div class="seal">学</div><span>HSK টাইপিং</span></div>
+    <div class="pill"><span>🔥 <b id="hStreak">0</b> দিন</span><span class="hide">⏱ <b id="hMin">0</b> মিনিট আজ</span><span>লেভেল <b id="hLv">1</b></span><button class="sndbtn" id="sndBtn" title="সাউন্ড ও উচ্চারণ পরীক্ষা">🔊 সাউন্ড</button></div>
+  </div>
+  <nav id="nav">
+    <a href="#home">হোম</a><a href="#pinyin">চাইনিজ টাইপিং</a><a href="#english">ইংলিশ টাইপিং</a><a href="#review">রিভিউ (SRS)</a><a href="#quiz">কুইজ</a><a href="#sentence">বাক্য অনুশীলন</a><a href="#words">শব্দভাণ্ডার</a><a href="#sounds">পিনইন ও টোন</a><a href="#grammar">গ্রামার</a><a href="#stories">গল্প ও কথোপকথন</a><a href="#methods">শেখার কৌশল</a>
+  </nav>
+</header>
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>HSK ১–৬ এর <span id="totalW">৪৯৯১</span>টি শব্দ, প্রতিটি পিনইন ও বাংলা অর্থসহ</h1>
+      <p class="sub">টাইপ করে শেখো, ব্যবধানযুক্ত পুনরাবৃত্তিতে (SRS) মনে রাখো, বাক্যে ব্যবহার দেখো। দিনে ১৫ মিনিটই যথেষ্ট।</p>
+      <div class="bar"><a class="btn pri" href="#pinyin" style="text-decoration:none;display:inline-grid;place-items:center">আজকের অনুশীলন শুরু করো</a><a class="btn" href="#review" style="text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap">রিভিউ বাকি: <b id="dueN" style="margin-left:6px">0</b></a></div>
+    </div>
+    <div class="card">
+      <div class="meta"><b>লেভেল অনুযায়ী অগ্রগতি</b><span><span class="dot s2"></span>আয়ত্ত <span class="dot s1"></span>শিখছি</span></div>
+      <div id="lvBars"></div>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="kLearned">0</b><span>শব্দ শেখা শুরু</span></div>
+    <div class="kpi"><b id="kMastered">0</b><span>আয়ত্ত (২১+ দিন বিরতি)</span></div>
+    <div class="kpi"><b id="kAcc">–</b><span>আজকের নির্ভুলতা</span></div>
+    <div class="kpi"><b id="kXP">0</b><span>মোট XP</span></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h2 style="margin-top:6px">অনুশীলনের ধরন</h2>
+      <div class="modes">
+        <a class="mode" href="#pinyin"><div class="zh">拼音</div><b>চাইনিজ টাইপিং</b><span>অক্ষর দেখে পিনইন টাইপ করো; টোন নম্বর মোডও আছে</span></a>
+        <a class="mode" href="#english"><div class="zh" style="font-family:system-ui">Aa</div><b>ইংলিশ টাইপিং</b><span>বাংলা অর্থ দেখে বা শুনে ইংরেজি শব্দ লেখো</span></a>
+        <a class="mode" href="#review"><div class="zh">复习</div><b>SRS রিভিউ</b><span>ভুলে যাওয়ার ঠিক আগে কার্ড ফিরে আসে</span></a>
+        <a class="mode" href="#quiz"><div class="zh">测验</div><b>মিশ্র কুইজ</b><span>অর্থ, অক্ষর, উচ্চারণ — তিন দিক থেকে যাচাই</span></a>
+        <a class="mode" href="#sentence"><div class="zh">句子</div><b>বাক্য অনুশীলন</b><span>শ্রুতিলিখন, খণ্ড সাজানো, শূন্যস্থান পূরণ</span></a>
+        <a class="mode" href="#sounds"><div class="zh">声调</div><b>পিনইন ও টোন</b><span>সব ইনিশিয়াল-ফাইনাল-টোন শুনে শেখো, টোন শোনার খেলা</span></a>
+        <a class="mode" href="#grammar"><div class="zh">语法</div><b>গ্রামার (HSK ১–৬)</b><span>৭৪টি পয়েন্ট বাংলায় ব্যাখ্যা, উদাহরণ ও উচ্চারণসহ</span></a>
+        <a class="mode" href="#stories"><div class="zh">故事</div><b>গল্প ও কথোপকথন</b><span>লেভেল অনুযায়ী, লাইন ধরে শোনা ও শ্যাডোয়িং</span></a>
+        <a class="mode" href="#methods"><div class="zh">方法</div><b>শেখার কৌশল</b><span>বিশ্বের ১৮টি পদ্ধতি, পোমোডোরো টাইমার, লাইটনার বাক্স</span></a>
+        <a class="mode" href="#words"><div class="zh">词典</div><b>শব্দভাণ্ডার</b><span>খোঁজো, শব্দ-পরিবার দেখো, নিজের মনে রাখার কৌশল লেখো</span></a>
+      </div>
+      <h2>কেন এই পদ্ধতিগুলো কাজ করে</h2>
+      <div class="tips">
+        <div class="tip"><b>ব্যবধানযুক্ত পুনরাবৃত্তি (SRS)</b><span>ঠিক উত্তর দিলে বিরতি বাড়ে (১ → ৩ → ৮ → ২০ দিন…), ভুল হলে কালই আবার আসে। ভুলে যাওয়ার মুহূর্তে মনে করাই স্মৃতিকে সবচেয়ে মজবুত করে।</span></div>
+        <div class="tip"><b>সক্রিয় স্মরণ (Active recall)</b><span>শুধু পড়া নয়, নিজে টাইপ করে উত্তর বের করা। এতে মস্তিষ্ক তথ্য “টেনে আনে”, তাই বেশি দিন থাকে।</span></div>
+        <div class="tip"><b>টোনের রং</b><span>১ম টোন লাল, ২য় কমলা, ৩য় সবুজ, ৪র্থ নীল। রং চোখে গেঁথে গেলে টোন আলাদা করে মুখস্থ করতে হয় না।</span></div>
+        <div class="tip"><b>শব্দ-পরিবার</b><span>学 চিনলে 学生, 学校, 学习 সহজ হয়ে যায়। প্রতিটি শব্দের পাতায় একই অক্ষরের অন্য HSK শব্দ দেখানো হয়।</span></div>
+        <div class="tip"><b>বাক্যে শেখা (Chunking)</b><span>শব্দ আলাদা না শিখে বাক্যের খণ্ড হিসেবে শেখো — “每天早上 / 七点 / 起床”। এটাই juhuile-এর মূল কৌশল।</span></div>
+        <div class="tip"><b>নিজের গল্প বানাও (Mnemonic)</b><span>休 = 人 + 木: মানুষ গাছে হেলান দিয়ে বিশ্রাম নেয়। নিজের লেখা গল্প শব্দের পাতায় সেভ থাকে।</span></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="card"><b>শেষ ৩০ দিন</b><div class="heat" id="heat" style="margin-top:10px"></div><div class="keys">প্রতিটি ঘর একটি দিন; গাঢ় = বেশি অনুশীলন</div></div>
+      <div class="card"><b>দৈনিক লক্ষ্য</b>
+        <div class="prog"><i id="goalBar"></i></div>
+        <div class="meta"><span id="goalTxt">0 / 20 শব্দ</span>
+        <select id="goalSel" aria-label="দৈনিক লক্ষ্য" style="min-height:32px;padding:2px 6px;font-size:14px"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></div>
+      </div>
+      <div class="card"><b>৭ দিনের রুটিন</b>
+        <div class="stat"><span>১. আগে রিভিউ</span><b>৫ মি.</b></div>
+        <div class="stat"><span>২. নতুন ১০টি শব্দ টাইপ</span><b>৫ মি.</b></div>
+        <div class="stat"><span>৩. ৫টি বাক্য</span><b>৫ মি.</b></div>
+        <div class="stat"><span>সপ্তাহে একদিন কুইজ</span><b>১০ মি.</b></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- PINYIN / ENGLISH TYPING (shared) -->
+<section class="view" id="v-type">
+  <h1 id="tTitle">চাইনিজ টাইপিং</h1>
+  <p class="sub" id="tSub">অক্ষর দেখে পিনইন টাইপ করো। টোন চিহ্ন লাগবে না; ü-এর জায়গায় v লিখতে পারো।</p>
+  <div class="grid2">
+    <div>
+      <div class="bar">
+        <select id="tLevel" aria-label="HSK লেভেল"></select>
+        <select id="tLesson" aria-label="পাঠ"></select>
+        <div class="seg" id="tShow" role="group" aria-label="উত্তর দেখানো"><button data-v="2">সব দেখাও</button><button data-v="1" class="on">আংশিক</button><button data-v="0">লুকাও</button></div>
+        <label id="toneWrap" style="font-size:14px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="tTone"> টোন নম্বরসহ (ni3hao3)</label>
+      </div>
+      <div class="card">
+        <div class="stage" id="tStage"></div>
+        <form class="answer" id="tForm" autocomplete="off">
+          <input type="text" id="tIn" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="উত্তর টাইপ করো">
+          <button class="btn pri" type="submit">জমা</button>
+        </form>
+        <div class="fb" id="tFb"></div>
+        <div class="bar" style="margin:6px 0 0">
+          <button class="btn sm" id="tSpeak">🔊 শোনো</button>
+          <button class="btn sm" id="tHint">ইঙ্গিত</button>
+          <button class="btn sm" id="tSkip">উত্তর দেখাও</button>
+          <button class="btn sm" id="tInfo">শব্দের বিস্তারিত</button>
+        </div>
+        <div class="prog"><i id="tBar"></i></div>
+        <div class="meta"><span id="tPos">0 / 0</span><span id="tScore"></span></div>
+        <div class="keys"><kbd>Enter</kbd> জমা / পরের শব্দ · <kbd>Ctrl</kbd>+<kbd>J</kbd> শোনো · <kbd>Ctrl</kbd>+<kbd>K</kbd> ইঙ্গিত</div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="card"><b>এই সেশন</b>
+        <div class="stat"><span>সঠিক</span><b id="sOk">0</b></div>
+        <div class="stat"><span>ভুল</span><b id="sBad">0</b></div>
+        <div class="stat"><span>গতি</span><b id="sSpd">–</b></div>
+      </div>
+      <div class="card"><b>সেটিংস</b>
+        <label class="stat"><span>স্বয়ংক্রিয় উচ্চারণ</span><input type="checkbox" id="optAuto" checked></label>
+        <label class="stat"><span>শব্দ এফেক্ট</span><input type="checkbox" id="optSfx" checked></label>
+        <label class="stat"><span>উচ্চারণের গতি</span><select id="optRate" style="min-height:32px;padding:2px 6px"><option value=".6">ধীর</option><option value=".85" selected>স্বাভাবিক</option><option value="1.05">দ্রুত</option></select></label>
+        <label class="stat"><span>পাঠ এলোমেলো</span><input type="checkbox" id="optShuf"></label>
+        <label class="stat"><span>উৎসাহবাণী উচ্চারণ (加油!)</span><input type="checkbox" id="optVoice" checked></label>
+        <label class="stat"><span>সাউন্ডের ভলিউম</span><input type="range" id="optVol" min="0" max="100" style="width:110px"></label>
+        <div class="stat" style="display:block"><button class="btn sm" id="vTest">🔊 উচ্চারণ পরীক্ষা (你好)</button><div class="keys" id="vStat" style="margin-top:6px">ভয়েস খোঁজা হচ্ছে…</div></div>
+        <div class="stat"><span>সাউন্ড পরীক্ষা</span><span style="display:flex;gap:4px"><button class="btn sm" data-fx="good">সঠিক</button><button class="btn sm" data-fx="bad">ভুল</button><button class="btn sm" data-fx="cheer">টানা ৫</button></span></div>
+      </div>
+      <div class="card"><b>ভুলগুলো</b><div id="tMiss" class="keys">এখনো কোনো ভুল নেই</div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section class="view" id="v-review">
+  <h1>SRS রিভিউ</h1>
+  <p class="sub">কার্ড দেখে মনে মনে উত্তর বলো, তারপর উল্টাও। কতটা সহজ লাগল সেটা বেছে নাও — পরের রিভিউ সেই অনুযায়ী ঠিক হবে।</p>
+  <div class="bar">
+    <div class="seg" id="rDir"><button data-v="zh" class="on">অক্ষর → অর্থ</button><button data-v="bn">বাংলা → অক্ষর</button></div>
+    <select id="rSrc" aria-label="কোন কার্ড"><option value="due">আজ যেগুলো বাকি</option><option value="bad">শুধু ভুল/কঠিন শব্দ</option><option value="star">তারকা চিহ্নিত</option></select>
+    <span class="keys" style="margin:0"><kbd>Space</kbd> উল্টাও · <kbd>1</kbd>–<kbd>4</kbd> রেটিং</span>
+  </div>
+  <div class="card" style="max-width:760px">
+    <div class="flash" id="rCard"></div>
+    <div class="rate" id="rRate" hidden>
+      <button class="btn" data-q="0">আবার<small>ভুলে গেছি</small></button>
+      <button class="btn" data-q="3">কঠিন<small id="rI3"></small></button>
+      <button class="btn" data-q="4">ভালো<small id="rI4"></small></button>
+      <button class="btn" data-q="5">সহজ<small id="rI5"></small></button>
+    </div>
+    <div class="meta" style="margin-top:12px"><span id="rLeft"></span><button class="btn sm" id="rSpeak">🔊 শোনো</button></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz">
+  <h1>মিশ্র কুইজ</h1>
+  <p class="sub">১০টি প্রশ্ন: কখনো অক্ষর দেখে অর্থ, কখনো বাংলা দেখে অক্ষর, কখনো শুধু শুনে চিনতে হবে।</p>
+  <div class="bar"><select id="qLevel" aria-label="HSK লেভেল"></select><select id="qPool" aria-label="শব্দের উৎস"><option value="seen">আমার শেখা শব্দ থেকে</option><option value="all">পুরো লেভেল থেকে</option></select><button class="btn pri" id="qStart">নতুন কুইজ</button></div>
+  <div class="card" style="max-width:760px" id="qBox"><div class="empty">“নতুন কুইজ” চাপো</div></div>
+</section>
+
+<!-- SENTENCE -->
+<section class="view" id="v-sentence">
+  <h1>বাক্য অনুশীলন</h1>
+  <p class="sub">বাক্যকে ছোট খণ্ডে ভেঙে শেখা — শুনে লেখো, খণ্ড সাজাও, বা হারানো অংশ পূরণ করো।</p>
+  <div class="bar">
+    <div class="seg" id="sMode"><button data-v="dict" class="on">শ্রুতিলিখন</button><button data-v="order">খণ্ড সাজাও</button><button data-v="fill">শূন্যস্থান</button></div>
+    <div class="seg" id="sLang"><button data-v="zh" class="on">中文</button><button data-v="en">English</button></div>
+    <select id="sLevel" aria-label="লেভেল"></select>
+  </div>
+  <div class="card" style="max-width:860px" id="sBox"></div>
+</section>
+
+<!-- WORDS -->
+<section class="view" id="v-words">
+  <h1>শব্দভাণ্ডার</h1>
+  <p class="sub">অক্ষর, পিনইন (টোন ছাড়া), বাংলা বা ইংরেজি — যেকোনোভাবে খোঁজো। শব্দে চাপলে বিস্তারিত, শব্দ-পরিবার ও উদাহরণ বাক্য দেখা যাবে।</p>
+  <div class="bar"><input type="search" id="wQ" placeholder="যেমন: xuexi, 学, পড়া, study" style="flex:1;min-width:200px"><select id="wLevel" aria-label="লেভেল"></select><select id="wFilt" aria-label="ফিল্টার"><option value="">সব শব্দ</option><option value="new">এখনো শিখিনি</option><option value="learn">শিখছি</option><option value="bad">ভুল হয়েছে</option><option value="star">তারকা</option></select></div>
+  <div class="meta" style="margin-bottom:6px"><span id="wCount"></span></div>
+  <div class="scroll"><table class="dict"><thead><tr><th>শব্দ</th><th>পিনইন</th><th>বাংলা</th><th class="hide">English</th><th>HSK</th></tr></thead><tbody id="wBody"></tbody></table></div>
+  <div class="bar" style="justify-content:center;margin-top:12px"><button class="btn" id="wMore">আরও দেখাও</button></div>
+</section>
+<section class="view" id="v-sounds">
+  <h1>পিনইন: ইনিশিয়াল, ফাইনাল ও টোন</h1>
+  <p class="sub">চীনা উচ্চারণের ভিত্তি। সব সিলেবল চার টোনে শুনে দেখো, বাংলা উচ্চারণ নির্দেশিকা মিলিয়ে নাও।</p>
+  <div class="seg tabs" id="pyTabs"></div>
+  <div id="pyBox" style="margin-top:14px"></div>
+</section>
+<section class="view" id="v-grammar">
+  <h1>গ্রামার — লেভেল অনুযায়ী</h1>
+  <p class="sub">প্রতিটি পয়েন্টে গঠন, বাংলা ব্যাখ্যা, উচ্চারণসহ উদাহরণ, খণ্ড সাজানোর অনুশীলন আর নিজের ভাষায় লেখার জায়গা।</p>
+  <div class="seg tabs" id="gTabs"></div>
+  <div id="gBox" style="margin-top:14px;max-width:900px"></div>
+</section>
+<section class="view" id="v-stories">
+  <h1>গল্প ও কথোপকথন</h1>
+  <p class="sub">প্রতিটি লেভেলের শব্দ দিয়ে লেখা বাস্তব কথোপকথন ও গল্প। লাইনে চাপ দিলে শোনা যাবে; শ্যাডোয়িং মোডে প্রতিটি লাইনের পর তুমি বলার সময় পাবে।</p>
+  <div class="seg tabs" id="stTabs"></div>
+  <div id="stBox" style="margin-top:14px;max-width:900px"></div>
+</section>
+<section class="view" id="v-methods">
+  <h1>বিশ্বের শেখার ও মনে রাখার কৌশল</h1>
+  <p class="sub">গবেষণা আর বিভিন্ন দেশের ঐতিহ্য থেকে নেওয়া পদ্ধতি — প্রতিটি এই অ্যাপে কীভাবে কাজে লাগাবে তা সহ।</p>
+  <div id="mBox"></div>
+</section>
+<p class="keys" style="margin-top:40px">শব্দ শোনা না গেলে: ফোনের ভলিউম বাড়াও, একবার স্ক্রিনে চাপ দাও, আর “চাইনিজ টাইপিং → সেটিংস → উচ্চারণ পরীক্ষা” দেখো। Claude অ্যাপের ভেতরে না চললে পেজটা Chrome/Safari-তে খোলো। ওপেন সোর্স (MIT) — কোড ও শব্দ তালিকা যে কেউ এডিট করতে পারো। শব্দ তালিকা: HSK 2.0 (৬ লেভেল, ৪৯৯১ শব্দ), পিনইন ও ইংরেজি অর্থ complete-hsk-vocabulary (MIT) থেকে; বাংলা অর্থ ও উদাহরণ বাক্য এই অ্যাপের জন্য লেখা। উচ্চারণ তোমার ব্রাউজারের ভয়েস দিয়ে হয় — চীনা ভয়েস না থাকলে শোনা যাবে না। অগ্রগতি এই ব্রাউজারেই সেভ থাকে।</p>
+<p style="text-align:center;font-size:13px;opacity:.7;margin:30px 0 50px">ওপেন সোর্স (MIT) · কোনো বিজ্ঞাপন বা তথ্য সংগ্রহ নেই · <a href="privacy.html">প্রাইভেসি পলিসি / Privacy</a> · <a href="https://github.com/Misu60/hsk-typing">GitHub</a></p>
+</main>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script src="data/words.js?v=1.2.0"></script>
+<script src="data/sentences.js?v=1.2.0"></script>
+<script src="js/voice.js?v=1.2.0"></script>
+<script src="js/fx.js?v=1.2.0"></script>
+<script src="data/pinyin.js?v=1.2.0"></script>
+<script src="data/grammar.js?v=1.2.0"></script>
+<script src="data/stories.js?v=1.2.0"></script>
+<script src="js/learn.js?v=1.2.0"></script>
+<script src="js/app.js?v=1.2.0"></script>
+<script src="js/update.js?v=1.2.0"></script>
+</body>
+</html>

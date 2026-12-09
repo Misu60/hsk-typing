@@ -1,0 +1,11 @@
+{
+  "appId": "io.github.misu60.hsktyping",
+  "appName": "HSK টাইপিং",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
