@@ -1,5 +1,8 @@
 # পরিবর্তনের তালিকা · Changelog (version history — entries in Bangla, semantic versioning)
 
+## v1.2.1 — 2026-12-11
+- docs: README ও নির্দেশিকায় ইংরেজি যোগ (English README, contributing guide)
+
 ## v1.2.0 — 2026-12-09
 - অ্যাপ হিসেবে ইনস্টল (পিসি/অ্যান্ড্রয়েড/আইফোন), প্রাইভেসি পলিসি, আচরণবিধি
 - Capacitor অ্যান্ড্রয়েড বিল্ড, স্টোরের লিস্টিং ও স্ক্রিনশট
