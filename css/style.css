@@ -222,3 +222,16 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .mHead b{font-size:18px}
 .pomo{font:700 56px/1.1 system-ui,sans-serif;text-align:center;margin-top:10px;font-variant-numeric:tabular-nums;color:var(--red)}
 @media(max-width:600px){.eg{grid-template-columns:auto minmax(0,1fr)}.eg .btn{grid-column:1/-1;justify-self:start}}
+
+/* নতুন সেকশন */
+.h3grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.h3w{position:relative;text-align:left;border:1px solid var(--line,#e5ddd0);border-radius:14px;background:var(--card,#fff);padding:10px;cursor:pointer;font:inherit;color:inherit}
+.h3w b{display:block;font-size:26px;font-family:"Noto Sans SC",sans-serif}.h3w small{display:block;font-size:13px;opacity:.8;line-height:1.35;margin-top:2px}
+.h3w i{position:absolute;top:6px;right:8px;font-size:11px;font-style:normal;opacity:.6}.h3w i.nw{color:#e8590c;opacity:1;font-weight:700}
+.radgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.rad{border:2px solid var(--line,#e5ddd0);border-radius:14px;background:var(--card,#fff);padding:8px 4px;cursor:pointer;font:inherit;color:inherit;text-align:center;position:relative}
+.rad b{display:block;font-size:32px;font-family:"Noto Sans SC",sans-serif}.rad small{display:block;font-size:12px;line-height:1.25}.rad i{position:absolute;top:4px;right:6px;font-size:11px;font-style:normal;opacity:.6}.rad.on{border-color:var(--red,#c92a2a);background:#fff5f5}
+.chl{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:10px;border-radius:14px;margin:6px 0;background:var(--card,#fff);border:1px solid var(--line,#e5ddd0);cursor:pointer;transition:background .2s}
+.chl.on{background:#fff3bf}.chl .who{font-weight:800;color:var(--red,#c92a2a)}.chl .zh{font-size:22px;font-family:"Noto Sans SC",sans-serif}.chl .py{font-size:15px}.chl .tr{font-size:15px;opacity:.85}
+#chLines.nopy .py{visibility:hidden}
+.btn.bad{background:#ffe3e3}

@@ -244,7 +244,7 @@ function openWord(h){const w=byH[h];if(!w)return;const c=srs[h];
   $$('#dlgBody .fam button[data-h]').forEach(b=>b.onclick=()=>openWord(b.dataset.h))}
 $('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
 // ---------- router ----------
-function route(){let v=location.hash.slice(1)||'home';const LV2=['sounds','grammar','stories','methods'];if(!['home','pinyin','english','review','quiz','sentence','words',...LV2].includes(v))v='home';
+function route(){let v=location.hash.slice(1)||'home';const LV2=['sounds','grammar','stories','methods'],EX=window.EXTRA?EXTRA.views:[];if(!['home','pinyin','english','review','quiz','sentence','words',...LV2,...EX].includes(v))v='home';
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
   $$('.view').forEach(s=>s.classList.remove('on'));
   const id=v==='pinyin'||v==='english'?'v-type':'v-'+v;$('#'+id).classList.add('on');
@@ -256,6 +256,7 @@ function route(){let v=location.hash.slice(1)||'home';const LV2=['sounds','gramm
   if(v==='sentence'&&!SS.list.length)startSent();
   if(v==='words'&&!D.res.length)searchWords();
   if(LV2.includes(v)&&window.LEARN)LEARN.show(v);
+  if(EX.includes(v))EXTRA.show(v);
   scrollTo(0,0)}
 addEventListener('hashchange',route);
 window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header()};

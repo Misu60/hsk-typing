@@ -35,10 +35,16 @@
 | Grammar | 74 HSK 1–6 grammar points with Bangla explanations and examples |
 | Stories & dialogues | One dialogue and one story per level, line-by-line audio, shadowing |
 | Learning methods | 18 techniques (SRS, Leitner, memory palace, Feynman, Pomodoro, shadowing…), a Pomodoro timer, a Leitner box |
+| **HSK 3.0** | The new 2021 standard: ~11,000 words in levels 1–6 and 7–9. Shows which words were already in HSK 2.0 and which are new, with search and a quick quiz (Bangla meaning where available, otherwise English) |
+| **Radicals** | 70+ common radicals (部首) with meanings. Tap one to see every HSK word that contains it |
+| **Life in China** | 8 practical dialogues for students in China — university registration, canteen (halal), bank, hospital, taxi/DiDi, SIM card, dorm repairs, subway — with audio, shadowing and tips |
+| **Mock test** | Timed 30-question practice in three parts: listening, reading and sentence order, with a pass mark and a review of missed words |
+| **Write characters** | Trace characters with a finger or mouse over a guide and get a match score, plus stroke-order rules |
 
 Every correct answer gets a cheerful sound and a smiling panda (“很好！”). Mistakes get gentle encouragement (“加油！”). All sounds are synthesised in code.
 
 ### Highlights
+- 🌐 **English interface.** Tap **EN** at the top to switch menus, buttons and instructions to English. Word meanings, grammar notes and story translations stay in Bangla — they are the app’s core content.
 - 📴 **Offline & installable.** It is a PWA you can install on PC, Android and iPhone. A single-file `hsk-typing-offline.html` opens anywhere.
 - 🔒 **No ads, no accounts, no tracking** ([privacy policy](privacy.html)).
 - 🧩 **No build step.** Plain HTML, CSS and JavaScript.
@@ -59,6 +65,10 @@ data/sentences.js   example sentences
 data/grammar.js     grammar points
 data/stories.js     stories & dialogues
 data/pinyin.js      pinyin chart & pronunciation guide
+data/hsk3.js        HSK 3.0 word list (loaded on demand)
+data/china-life.js  life-in-China dialogues
+js/extra.js         HSK 3.0, radicals, life in China, mock test, handwriting
+js/i18n.js          English interface (Bangla → English phrases)
 ```
 
 ### Contributing
@@ -91,6 +101,11 @@ HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ
 | পিনইন ও টোন | ৩৯৮টি সিলেবলের পূর্ণ চার্ট (চার টোনে শোনা যায়), ২১ ইনিশিয়াল ও ৩৬ ফাইনালের বাংলা উচ্চারণ নির্দেশিকা, টোনের রেখাচিত্র, টোন পরিবর্তনের নিয়ম, টোন শোনার খেলা |
 | গ্রামার | HSK ১–৬-এর ৭৪টি পয়েন্ট: গঠন, বাংলা ব্যাখ্যা, উচ্চারণসহ উদাহরণ, খণ্ড সাজানোর অনুশীলন, ফাইনম্যান নোট |
 | গল্প ও কথোপকথন | প্রতি লেভেলে একটি কথোপকথন ও একটি গল্প; লাইন ধরে শোনা, শ্যাডোয়িং, পিনইন/বাংলা লুকানো |
+| **HSK ৩.০** | ২০২১-এর নতুন মান: লেভেল ১–৬ ও ৭–৯ মিলিয়ে প্রায় ১১ হাজার শব্দ। কোনগুলো পুরোনো HSK ২.০-তে ছিল আর কোনগুলো নতুন, তা দেখায়; খোঁজা ও ঝটপট কুইজ আছে |
+| **রেডিকেল** | ৭০+ প্রধান রেডিকেল (部首) আর তার অর্থ; একটায় চাপলে সেই অংশওয়ালা সব শব্দ দেখায় |
+| **চীনে জীবন** | চীনে পড়তে যাওয়া শিক্ষার্থীদের ৮টা দরকারি কথোপকথন — ভর্তি, ক্যান্টিন (হালাল), ব্যাংক, হাসপাতাল, ট্যাক্সি, সিম, হোস্টেল, মেট্রো |
+| **মডেল টেস্ট** | সময় ধরে ৩০ প্রশ্ন: শোনা, পড়া, বাক্য সাজানো; শেষে ভুল শব্দের তালিকা |
+| **লিখে শেখো** | ছায়ার ওপর আঙুলে অক্ষর লেখো, মিলের শতাংশ দেখো; স্ট্রোকের নিয়ম |
 | শেখার কৌশল | বিশ্বের ১৮টি পদ্ধতি (SRS, লাইটনার, স্মৃতির প্রাসাদ, ফাইনম্যান, পোমোডোরো, শ্যাডোয়িং…), পোমোডোরো টাইমার, লাইটনার বাক্স |
 
 **সাউন্ড ও অভিব্যক্তি:** সঠিক উত্তরে উজ্জ্বল ঝনঝন সাউন্ড, হাসিমুখ পান্ডা আর “很好！ খুব ভালো!”। টানা ৫/১০/২০টা সঠিক হলে বিজয়-সুর আর কনফেটি। ভুল হলে নরম সাউন্ড আর উৎসাহ — “加油！ হাল ছেড়ো না!”। পাঠ শেষে একটি চীনা প্রবাদ। সব সাউন্ড কোডে তৈরি (Web Audio), আলাদা অডিও ফাইল লাগে না।

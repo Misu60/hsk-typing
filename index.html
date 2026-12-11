@@ -25,6 +25,7 @@
   </div>
   <nav id="nav">
     <a href="#home">হোম</a><a href="#pinyin">চাইনিজ টাইপিং</a><a href="#english">ইংলিশ টাইপিং</a><a href="#review">রিভিউ (SRS)</a><a href="#quiz">কুইজ</a><a href="#sentence">বাক্য অনুশীলন</a><a href="#words">শব্দভাণ্ডার</a><a href="#sounds">পিনইন ও টোন</a><a href="#grammar">গ্রামার</a><a href="#stories">গল্প ও কথোপকথন</a><a href="#methods">শেখার কৌশল</a>
+  <a href="#hsk3">HSK ৩.০</a><a href="#radicals">রেডিকেল</a><a href="#china">চীনে জীবন</a><a href="#mock">মডেল টেস্ট</a><a href="#write">লিখে শেখো</a>
   </nav>
 </header>
 <main>
@@ -213,12 +214,44 @@
   <p class="sub">গবেষণা আর বিভিন্ন দেশের ঐতিহ্য থেকে নেওয়া পদ্ধতি — প্রতিটি এই অ্যাপে কীভাবে কাজে লাগাবে তা সহ।</p>
   <div id="mBox"></div>
 </section>
+<section class="view" id="v-hsk3">
+  <h1>HSK ৩.০ — নতুন ৯ লেভেলের শব্দতালিকা</h1>
+  <p class="sub">২০২১ সালের নতুন মান (HSK 3.0): লেভেল ১–৬ আর ৭–৯ মিলিয়ে প্রায় ১১ হাজার শব্দ। কোন শব্দ পুরোনো HSK ২.০-তে ছিল আর কোনগুলো নতুন — দেখো, খোঁজো, ঝটপট কুইজ দাও। যেগুলোর বাংলা অর্থ এখনো লেখা হয়নি, সেখানে ইংরেজি অর্থ দেখানো হয়।</p>
+  <div class="seg tabs" id="h3Tabs"></div>
+  <div class="bar" style="margin:10px 0"><input id="h3Q" placeholder="খোঁজো: 学, xue, study, পড়া" style="flex:1;min-width:180px"><button class="btn pri" id="h3Quiz">ঝটপট কুইজ (১০)</button></div>
+  <div id="h3Box"></div>
+</section>
+<section class="view" id="v-radicals">
+  <h1>রেডিকেল (部首) — অক্ষরের মূল অংশ</h1>
+  <p class="sub">বেশিরভাগ চীনা অক্ষরে একটা অংশ অর্থের ইঙ্গিত দেয়: 氵 = পানি (河, 洗, 海), 亻 = মানুষ (你, 他, 们), 口 = মুখ (吃, 喝, 叫)। একটা রেডিকেল চিনলেই অনেক শব্দ সহজ হয়ে যায়।</p>
+  <div id="radGrid" class="radgrid"></div>
+  <div id="radList" style="margin-top:14px"></div>
+</section>
+<section class="view" id="v-china">
+  <h1>চীনে জীবন — দরকারি কথোপকথন</h1>
+  <p class="sub">চীনে পড়তে যাওয়া বাংলাদেশি শিক্ষার্থীদের জন্য: বিশ্ববিদ্যালয়ে রিপোর্টিং, ক্যান্টিন (হালাল), ব্যাংক, হাসপাতাল, ট্যাক্সি, সিম কার্ড, হোস্টেল, মেট্রো। লাইনে চাপ দিলে শোনা যাবে।</p>
+  <div class="seg tabs" id="chTabs"></div>
+  <div id="chBox" style="margin-top:14px;max-width:900px"></div>
+</section>
+<section class="view" id="v-mock">
+  <h1>মডেল টেস্ট</h1>
+  <p class="sub">সময় ধরে পরীক্ষার অনুশীলন: শোনা, পড়া আর বাক্য সাজানো। শেষে ভুল শব্দগুলো দেখে আবার রিভিউ করো।</p>
+  <div class="seg tabs" id="mkTabs"></div>
+  <div id="mkBox" style="margin-top:14px;max-width:760px"></div>
+</section>
+<section class="view" id="v-write">
+  <h1>লিখে শেখো</h1>
+  <p class="sub">ধূসর ছায়ার ওপর আঙুল বা মাউস দিয়ে অক্ষর লেখো, তারপর “মিলিয়ে দেখো”। হাতে লিখলে অক্ষর অনেক বেশি মনে থাকে।</p>
+  <div class="seg tabs" id="wrTabs"></div>
+  <div id="wrBox" style="margin-top:14px"></div>
+</section>
 <p class="keys" style="margin-top:40px">শব্দ শোনা না গেলে: ফোনের ভলিউম বাড়াও, একবার স্ক্রিনে চাপ দাও, আর “চাইনিজ টাইপিং → সেটিংস → উচ্চারণ পরীক্ষা” দেখো। Claude অ্যাপের ভেতরে না চললে পেজটা Chrome/Safari-তে খোলো। ওপেন সোর্স (MIT) — কোড ও শব্দ তালিকা যে কেউ এডিট করতে পারো। শব্দ তালিকা: HSK 2.0 (৬ লেভেল, ৪৯৯১ শব্দ), পিনইন ও ইংরেজি অর্থ complete-hsk-vocabulary (MIT) থেকে; বাংলা অর্থ ও উদাহরণ বাক্য এই অ্যাপের জন্য লেখা। উচ্চারণ তোমার ব্রাউজারের ভয়েস দিয়ে হয় — চীনা ভয়েস না থাকলে শোনা যাবে না। অগ্রগতি এই ব্রাউজারেই সেভ থাকে।</p>
 <p style="text-align:center;font-size:13px;opacity:.7;margin:30px 0 50px">ওপেন সোর্স (MIT) · কোনো বিজ্ঞাপন বা তথ্য সংগ্রহ নেই · <a href="privacy.html">প্রাইভেসি পলিসি / Privacy</a> · <a href="https://github.com/Misu60/hsk-typing">GitHub</a></p>
 </main>
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 
+<script src="js/i18n.js?v=1.2.1"></script>
 <script src="data/words.js?v=1.2.1"></script>
 <script src="data/sentences.js?v=1.2.1"></script>
 <script src="js/voice.js?v=1.2.1"></script>
@@ -227,6 +260,8 @@
 <script src="data/grammar.js?v=1.2.1"></script>
 <script src="data/stories.js?v=1.2.1"></script>
 <script src="js/learn.js?v=1.2.1"></script>
+<script src="data/china-life.js?v=1.2.1"></script>
+<script src="js/extra.js?v=1.2.1"></script>
 <script src="js/app.js?v=1.2.1"></script>
 <script src="js/update.js?v=1.2.1"></script>
 </body>
