@@ -17,3 +17,20 @@ GitHub-এর ওয়েবসাইটেই ফাইল খুলে ✏️
 ## Pull Request
 1. Fork করো → নতুন branch বানাও → পরিবর্তন commit করো।
 2. কী বদলেছ আর কেন, ছোট করে লেখো।
+
+---
+
+# Contributing (English)
+
+Thank you! Any help is useful.
+
+**Easy (no coding):**
+- **Fix a Bangla meaning:** in `data/words.js`, find the line and edit the 6th field. Separate several meanings with `;`.
+- **Add example sentences:** edit `data/sentences.js`. The Chinese chunks and pinyin chunks must have the same count.
+- **Add encouragement messages or proverbs:** edit the lists at the top of `js/fx.js`.
+
+You can edit files directly on GitHub (✏️ Edit → *Propose changes*).
+
+**Code:** there is no build step; the app is plain HTML, CSS and JS. After a change, open `index.html`, try every mode and check the browser console for errors. Be careful with commas and quotes in data files, because one mistake stops the whole list from loading.
+
+**Pull requests:** fork, create a branch, commit, and briefly describe what you changed and why. Commit messages starting with `feat:` create a minor release; other commits create a patch release.

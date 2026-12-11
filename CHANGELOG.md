@@ -1,4 +1,4 @@
-# পরিবর্তনের তালিকা (Changelog)
+# পরিবর্তনের তালিকা · Changelog (version history — entries in Bangla, semantic versioning)
 
 ## v1.2.0 — 2026-12-09
 - অ্যাপ হিসেবে ইনস্টল (পিসি/অ্যান্ড্রয়েড/আইফোন), প্রাইভেসি পলিসি, আচরণবিধি

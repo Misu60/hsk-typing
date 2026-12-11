@@ -1,10 +1,84 @@
-# HSK টাইপিং — বাংলায় চাইনিজ শেখো
+# HSK টাইপিং — বাংলায় চাইনিজ শেখো · HSK Typing — Learn Chinese (for Bangla speakers)
+
+[![Live demo](https://img.shields.io/badge/Live%20demo-misu60.github.io%2Fhsk--typing-c92a2a)](https://misu60.github.io/hsk-typing/)
+[![Release](https://img.shields.io/github/v/release/Misu60/hsk-typing?label=version)](https://github.com/Misu60/hsk-typing/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0ca678)](LICENSE)
+![Words](https://img.shields.io/badge/HSK%201–6-4%2C991%20words-e8590c)
+
+**[English](#-english)** · **[বাংলা](#-বাংলা)**
+
+<p align="center">
+  <img src="store/screenshots/bn/1.png" width="23%" alt="Home">
+  <img src="store/screenshots/bn/2.png" width="23%" alt="Chinese typing">
+  <img src="store/screenshots/bn/7.png" width="23%" alt="Pinyin and tone chart">
+  <img src="store/screenshots/bn/8.png" width="23%" alt="Grammar">
+</p>
+
+---
+
+## 🇬🇧 English
+
+**HSK Typing** is a free, open-source web app for learning Mandarin Chinese, made for **Bangla (Bengali) speakers**. It covers all **4,991 words of HSK levels 1–6** (HSK 2.0). Every word comes with tone-coloured **pinyin**, a **Bangla meaning** and an **English meaning**. You learn by typing, listening and spaced repetition. The interface is in Bangla; the word data is trilingual (Chinese, Bangla, English).
+
+👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
+
+### Features
+| Mode | What it does |
+|---|---|
+| Chinese typing | See the character, type the pinyin (tone marks optional, or tone numbers like `ni3hao3`) |
+| English typing | See or hear the Bangla meaning, type the English word |
+| SRS review | Words come back just before you forget them (SM-2 algorithm) |
+| Quiz | Character → meaning, Bangla → character, listening |
+| Sentence practice | Dictation, word-order puzzles, fill in the blanks |
+| Vocabulary | Search, word families, example sentences, your own mnemonics |
+| Pinyin & tones | Full chart of 398 syllables in 4 tones with audio, a Bangla pronunciation guide for the 21 initials and 36 finals, tone-change rules, a tone listening game |
+| Grammar | 74 HSK 1–6 grammar points with Bangla explanations and examples |
+| Stories & dialogues | One dialogue and one story per level, line-by-line audio, shadowing |
+| Learning methods | 18 techniques (SRS, Leitner, memory palace, Feynman, Pomodoro, shadowing…), a Pomodoro timer, a Leitner box |
+
+Every correct answer gets a cheerful sound and a smiling panda (“很好！”). Mistakes get gentle encouragement (“加油！”). All sounds are synthesised in code.
+
+### Highlights
+- 📴 **Offline & installable.** It is a PWA you can install on PC, Android and iPhone. A single-file `hsk-typing-offline.html` opens anywhere.
+- 🔒 **No ads, no accounts, no tracking** ([privacy policy](privacy.html)).
+- 🧩 **No build step.** Plain HTML, CSS and JavaScript.
+- 🚀 **Automatic versioning.** Every push to `main` creates a GitHub Release and an Android APK build.
+
+Pronunciation uses your device’s text-to-speech. On Android, install the Google Chinese (中文) voice under *Settings → Text-to-speech*.
+
+### Project structure
+```
+index.html          page layout
+css/style.css       colours, fonts, layout
+js/app.js           typing modes, SRS, statistics
+js/learn.js         pinyin chart, grammar, stories, methods
+js/fx.js            sounds, panda, encouragement & proverbs
+js/voice.js         text-to-speech
+data/words.js       4,991 words: [level, hanzi, pinyin, tone-numbers, English, Bangla, radical]
+data/sentences.js   example sentences
+data/grammar.js     grammar points
+data/stories.js     stories & dialogues
+data/pinyin.js      pinyin chart & pronunciation guide
+```
+
+### Contributing
+Corrections to Bangla meanings, new example sentences, grammar notes, stories and new features are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md). Commit messages starting with `feat:` bump the minor version; other commits bump the patch version.
+
+### Licence & credits
+- Code, Bangla meanings, grammar notes and stories: [MIT](LICENSE)
+- HSK 2.0 word list, pinyin and English meanings: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT, © Yanis Zafirópulos)
+- Example characters in the pinyin chart: [pinyin-data](https://github.com/mozillazg/pinyin-data) (MIT, © mozillazg)
+- Method inspiration: learning sentences in chunks (juhuile.com)
+
+---
+
+## 🇧🇩 বাংলা
 
 HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
-*A free, open-source typing trainer for all 4,991 HSK 1–6 words, with pinyin, Bangla and English meanings.*
+👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
 
-## কী কী আছে
+### কী কী আছে
 
 | মোড | কী করে |
 |---|---|
@@ -21,13 +95,13 @@ HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ
 
 **সাউন্ড ও অভিব্যক্তি:** সঠিক উত্তরে উজ্জ্বল ঝনঝন সাউন্ড, হাসিমুখ পান্ডা আর “很好！ খুব ভালো!”। টানা ৫/১০/২০টা সঠিক হলে বিজয়-সুর আর কনফেটি। ভুল হলে নরম সাউন্ড আর উৎসাহ — “加油！ হাল ছেড়ো না!”। পাঠ শেষে একটি চীনা প্রবাদ। সব সাউন্ড কোডে তৈরি (Web Audio), আলাদা অডিও ফাইল লাগে না।
 
-## চালানোর নিয়ম
+### চালানোর নিয়ম
 
 কোনো ইনস্টল লাগে না। ফোল্ডারটা ডাউনলোড করে `index.html` ব্রাউজারে খুললেই চলবে (ইন্টারনেট ছাড়াও; শুধু ফন্ট অনলাইনে লোড হয়)।
 
 উচ্চারণ শোনার জন্য ব্রাউজারে চীনা ভয়েস থাকা দরকার (Chrome/Edge-এ সাধারণত থাকে)। অগ্রগতি ব্রাউজারের localStorage-এ সেভ থাকে।
 
-## GitHub-এ আপলোড ও ফ্রি ওয়েবসাইট (GitHub Pages)
+### GitHub-এ আপলোড ও ফ্রি ওয়েবসাইট (GitHub Pages)
 
 1. GitHub-এ নতুন রিপোজিটরি বানাও, যেমন `hsk-typing` (Public রাখো)।
 2. **Add file → Upload files** চেপে এই ফোল্ডারের সব ফাইল ও ফোল্ডার (`index.html`, `css/`, `js/`, `data/` ইত্যাদি) টেনে ছেড়ে দাও → **Commit changes**।
@@ -42,7 +116,7 @@ git remote add origin https://github.com/<username>/hsk-typing.git
 git push -u origin main
 ```
 
-## ফাইল কাঠামো ও কোথায় কী এডিট করবে
+### ফাইল কাঠামো ও কোথায় কী এডিট করবে
 
 ```
 index.html            পেজের কাঠামো ও লেখা
@@ -73,7 +147,7 @@ js/voice.js           উচ্চারণ (ব্রাউজারের Text
 
 
 
-## ফোনে বা কম্পিউটারে ইন্টারনেট ছাড়া খোলা
+### ফোনে বা কম্পিউটারে ইন্টারনেট ছাড়া খোলা
 
 zip খুলে `index.html` চাপলে অনেক ফোন (Android-এর ফাইল ম্যানেজার → Chrome) শুধু ওই একটা ফাইল পড়ে, পাশের `css/` আর `js/` ফোল্ডার নয় — তখন শুধু সাদা-কালো লেখা দেখায়। তাই সরাসরি খোলার জন্য **`hsk-typing-offline.html`** ফাইলটা খোলো — এতে সব ডিজাইন আর খেলা এক ফাইলের ভেতরে ভরা, যেকোনো জায়গা থেকে খুললেই পুরোটা চলে। প্রতিটি GitHub Release-এও এই ফাইলটা থাকে।
 
@@ -81,14 +155,14 @@ zip খুলে `index.html` চাপলে অনেক ফোন (Android-�
 (এডিট সবসময় আসল ফাইলগুলোতে করো — `index.html`, `css/`, `js/`, `tools/` — অফলাইন ফাইলটা নিজে থেকে তৈরি হয়।)
 
 
-## অ্যাপ হিসেবে ইনস্টল ও স্টোরে প্রকাশ
+### অ্যাপ হিসেবে ইনস্টল ও স্টোরে প্রকাশ
 
 - **পিসি, অ্যান্ড্রয়েড, আইফোন** — তিনটাতেই সাইট খুলে “Install / Add to Home Screen” করলে অ্যাপের মতো চলে (manifest, আইকন, অফলাইন সাপোর্ট আছে)।
 - **Google Play / App Store**-এ দেওয়ার ধাপ, খরচ আর সেটিং: [PUBLISHING.md](PUBLISHING.md)। স্টোরের নাম-বিবরণ ও স্ক্রিনশট: `store/` ফোল্ডার।
 - Capacitor কনফিগ (`capacitor.config.json`, `package.json`) আর `.github/workflows/android.yml` দিয়ে প্রতিটি রিলিজে নিজে থেকে অ্যান্ড্রয়েড APK/AAB তৈরি হয়।
 - গোপনীয়তা: [privacy.html](privacy.html) · আচরণবিধি: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
-## ভার্সন ও অটো-আপডেট
+### ভার্সন ও অটো-আপডেট
 
 - বর্তমান ভার্সন থাকে `version.json`-এ, সব পরিবর্তনের তালিকা `CHANGELOG.md`-এ। অ্যাপের নিচে বাঁ কোণে ভার্সন দেখা যায় (চাপলে “কী নতুন”)।
 - `main` ব্রাঞ্চে নতুন কিছু গেলেই GitHub Actions (`.github/workflows/release.yml`) নিজে থেকে:
@@ -104,11 +178,11 @@ git commit -m "feat: স্ট্যাক ও কিউ খেলা যোগ"
 git commit -m "fix: ঘড়ির কাঁটা ঠিক করা"         # 1.4.0 → 1.4.1
 ```
 
-## অবদান রাখো
+### অবদান রাখো
 
 ভুল অর্থ, নতুন বাক্য, নতুন ফিচার — সব স্বাগত। Fork → পরিবর্তন → Pull Request। বিস্তারিত: [CONTRIBUTING.md](CONTRIBUTING.md)।
 
-## লাইসেন্স ও কৃতজ্ঞতা
+### লাইসেন্স ও কৃতজ্ঞতা
 
 - কোড, বাংলা অর্থ ও উদাহরণ বাক্য: [MIT](LICENSE) — যে কেউ ব্যবহার, পরিবর্তন ও বিতরণ করতে পারে।
 - HSK 2.0 শব্দতালিকা, পিনইন ও ইংরেজি অর্থ: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT, © Yanis Zafirópulos) — লাইসেন্স: `data/LICENSE-complete-hsk-vocabulary.txt`।
