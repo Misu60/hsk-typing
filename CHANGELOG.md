@@ -1,5 +1,8 @@
 # পরিবর্তনের তালিকা · Changelog (version history — entries in Bangla, semantic versioning)
 
+## v1.3.0 — 2026-12-11
+- feat: ইংরেজি ইন্টারফেস, HSK ৩.০ শব্দতালিকা, রেডিকেল, চীনে জীবন, মডেল টেস্ট, লিখে শেখো
+
 ## v1.2.1 — 2026-12-11
 - docs: README ও নির্দেশিকায় ইংরেজি যোগ (English README, contributing guide)
 

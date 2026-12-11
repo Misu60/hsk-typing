@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.2.1">
+<meta name="app-version" content="1.3.0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#c92a2a">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -241,6 +241,19 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .pomo{font:700 56px/1.1 system-ui,sans-serif;text-align:center;margin-top:10px;font-variant-numeric:tabular-nums;color:var(--red)}
 @media(max-width:600px){.eg{grid-template-columns:auto minmax(0,1fr)}.eg .btn{grid-column:1/-1;justify-self:start}}
 
+/* নতুন সেকশন */
+.h3grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.h3w{position:relative;text-align:left;border:1px solid var(--line,#e5ddd0);border-radius:14px;background:var(--card,#fff);padding:10px;cursor:pointer;font:inherit;color:inherit}
+.h3w b{display:block;font-size:26px;font-family:"Noto Sans SC",sans-serif}.h3w small{display:block;font-size:13px;opacity:.8;line-height:1.35;margin-top:2px}
+.h3w i{position:absolute;top:6px;right:8px;font-size:11px;font-style:normal;opacity:.6}.h3w i.nw{color:#e8590c;opacity:1;font-weight:700}
+.radgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.rad{border:2px solid var(--line,#e5ddd0);border-radius:14px;background:var(--card,#fff);padding:8px 4px;cursor:pointer;font:inherit;color:inherit;text-align:center;position:relative}
+.rad b{display:block;font-size:32px;font-family:"Noto Sans SC",sans-serif}.rad small{display:block;font-size:12px;line-height:1.25}.rad i{position:absolute;top:4px;right:6px;font-size:11px;font-style:normal;opacity:.6}.rad.on{border-color:var(--red,#c92a2a);background:#fff5f5}
+.chl{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:10px;border-radius:14px;margin:6px 0;background:var(--card,#fff);border:1px solid var(--line,#e5ddd0);cursor:pointer;transition:background .2s}
+.chl.on{background:#fff3bf}.chl .who{font-weight:800;color:var(--red,#c92a2a)}.chl .zh{font-size:22px;font-family:"Noto Sans SC",sans-serif}.chl .py{font-size:15px}.chl .tr{font-size:15px;opacity:.85}
+#chLines.nopy .py{visibility:hidden}
+.btn.bad{background:#ffe3e3}
+
 </style>
 </head>
 <body>
@@ -251,6 +264,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   </div>
   <nav id="nav">
     <a href="#home">হোম</a><a href="#pinyin">চাইনিজ টাইপিং</a><a href="#english">ইংলিশ টাইপিং</a><a href="#review">রিভিউ (SRS)</a><a href="#quiz">কুইজ</a><a href="#sentence">বাক্য অনুশীলন</a><a href="#words">শব্দভাণ্ডার</a><a href="#sounds">পিনইন ও টোন</a><a href="#grammar">গ্রামার</a><a href="#stories">গল্প ও কথোপকথন</a><a href="#methods">শেখার কৌশল</a>
+  <a href="#hsk3">HSK ৩.০</a><a href="#radicals">রেডিকেল</a><a href="#china">চীনে জীবন</a><a href="#mock">মডেল টেস্ট</a><a href="#write">লিখে শেখো</a>
   </nav>
 </header>
 <main>
@@ -439,12 +453,104 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <p class="sub">গবেষণা আর বিভিন্ন দেশের ঐতিহ্য থেকে নেওয়া পদ্ধতি — প্রতিটি এই অ্যাপে কীভাবে কাজে লাগাবে তা সহ।</p>
   <div id="mBox"></div>
 </section>
+<section class="view" id="v-hsk3">
+  <h1>HSK ৩.০ — নতুন ৯ লেভেলের শব্দতালিকা</h1>
+  <p class="sub">২০২১ সালের নতুন মান (HSK 3.0): লেভেল ১–৬ আর ৭–৯ মিলিয়ে প্রায় ১১ হাজার শব্দ। কোন শব্দ পুরোনো HSK ২.০-তে ছিল আর কোনগুলো নতুন — দেখো, খোঁজো, ঝটপট কুইজ দাও। যেগুলোর বাংলা অর্থ এখনো লেখা হয়নি, সেখানে ইংরেজি অর্থ দেখানো হয়।</p>
+  <div class="seg tabs" id="h3Tabs"></div>
+  <div class="bar" style="margin:10px 0"><input id="h3Q" placeholder="খোঁজো: 学, xue, study, পড়া" style="flex:1;min-width:180px"><button class="btn pri" id="h3Quiz">ঝটপট কুইজ (১০)</button></div>
+  <div id="h3Box"></div>
+</section>
+<section class="view" id="v-radicals">
+  <h1>রেডিকেল (部首) — অক্ষরের মূল অংশ</h1>
+  <p class="sub">বেশিরভাগ চীনা অক্ষরে একটা অংশ অর্থের ইঙ্গিত দেয়: 氵 = পানি (河, 洗, 海), 亻 = মানুষ (你, 他, 们), 口 = মুখ (吃, 喝, 叫)। একটা রেডিকেল চিনলেই অনেক শব্দ সহজ হয়ে যায়।</p>
+  <div id="radGrid" class="radgrid"></div>
+  <div id="radList" style="margin-top:14px"></div>
+</section>
+<section class="view" id="v-china">
+  <h1>চীনে জীবন — দরকারি কথোপকথন</h1>
+  <p class="sub">চীনে পড়তে যাওয়া বাংলাদেশি শিক্ষার্থীদের জন্য: বিশ্ববিদ্যালয়ে রিপোর্টিং, ক্যান্টিন (হালাল), ব্যাংক, হাসপাতাল, ট্যাক্সি, সিম কার্ড, হোস্টেল, মেট্রো। লাইনে চাপ দিলে শোনা যাবে।</p>
+  <div class="seg tabs" id="chTabs"></div>
+  <div id="chBox" style="margin-top:14px;max-width:900px"></div>
+</section>
+<section class="view" id="v-mock">
+  <h1>মডেল টেস্ট</h1>
+  <p class="sub">সময় ধরে পরীক্ষার অনুশীলন: শোনা, পড়া আর বাক্য সাজানো। শেষে ভুল শব্দগুলো দেখে আবার রিভিউ করো।</p>
+  <div class="seg tabs" id="mkTabs"></div>
+  <div id="mkBox" style="margin-top:14px;max-width:760px"></div>
+</section>
+<section class="view" id="v-write">
+  <h1>লিখে শেখো</h1>
+  <p class="sub">ধূসর ছায়ার ওপর আঙুল বা মাউস দিয়ে অক্ষর লেখো, তারপর “মিলিয়ে দেখো”। হাতে লিখলে অক্ষর অনেক বেশি মনে থাকে।</p>
+  <div class="seg tabs" id="wrTabs"></div>
+  <div id="wrBox" style="margin-top:14px"></div>
+</section>
 <p class="keys" style="margin-top:40px">শব্দ শোনা না গেলে: ফোনের ভলিউম বাড়াও, একবার স্ক্রিনে চাপ দাও, আর “চাইনিজ টাইপিং → সেটিংস → উচ্চারণ পরীক্ষা” দেখো। Claude অ্যাপের ভেতরে না চললে পেজটা Chrome/Safari-তে খোলো। ওপেন সোর্স (MIT) — কোড ও শব্দ তালিকা যে কেউ এডিট করতে পারো। শব্দ তালিকা: HSK 2.0 (৬ লেভেল, ৪৯৯১ শব্দ), পিনইন ও ইংরেজি অর্থ complete-hsk-vocabulary (MIT) থেকে; বাংলা অর্থ ও উদাহরণ বাক্য এই অ্যাপের জন্য লেখা। উচ্চারণ তোমার ব্রাউজারের ভয়েস দিয়ে হয় — চীনা ভয়েস না থাকলে শোনা যাবে না। অগ্রগতি এই ব্রাউজারেই সেভ থাকে।</p>
 <p style="text-align:center;font-size:13px;opacity:.7;margin:30px 0 50px">ওপেন সোর্স (MIT) · কোনো বিজ্ঞাপন বা তথ্য সংগ্রহ নেই · <a href="privacy.html">প্রাইভেসি পলিসি / Privacy</a> · <a href="https://github.com/Misu60/hsk-typing">GitHub</a></p>
 </main>
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 
+<script>/* js/i18n.js */
+/* English interface for HSK Typing.
+   বাংলা: ওপরের EN বোতাম চাপলে মেনু, বোতাম ও নির্দেশনা ইংরেজিতে বদলায়। শব্দের বাংলা অর্থ, গ্রামারের
+   ব্যাখ্যা আর গল্পের অনুবাদ বাংলাতেই থাকে (এগুলো এই অ্যাপের মূল বিষয়বস্তু)। নতুন লেখা যোগ করলে এখানে
+   ['বাংলা', 'English'] জোড়া দাও। */
+(function () {
+  const KEY = 'hsk_lang';
+  let lang = 'bn'; try { lang = JSON.parse(localStorage.getItem(KEY) || '"bn"'); } catch (e) {}
+  window.HSK_LANG = lang;
+  const D = [
+    ['HSK শব্দ টাইপিং', 'HSK word typing'], ['HSK টাইপিং', 'HSK Typing'], ['দিন', 'days'], ['মিনিট আজ', 'min today'], ['লেভেল', 'Level'], ['🔊 সাউন্ড', '🔊 Sound'], ['হোম', 'Home'],
+    ['চাইনিজ টাইপিং', 'Chinese typing'], ['ইংলিশ টাইপিং', 'English typing'], ['রিভিউ (SRS)', 'Review (SRS)'], ['কুইজ', 'Quiz'], ['বাক্য অনুশীলন', 'Sentences'], ['শব্দভাণ্ডার', 'Vocabulary'], ['পিনইন ও টোন', 'Pinyin & tones'], ['গ্রামার', 'Grammar'], ['গল্প ও কথোপকথন', 'Stories & dialogues'], ['শেখার কৌশল', 'Learning methods'],
+    ['HSK ১–৬ এর', 'HSK 1–6:'], ['টি শব্দ, প্রতিটি পিনইন ও বাংলা অর্থসহ', ' words, each with pinyin and Bangla meaning'], ['টাইপ করে শেখো, ব্যবধানযুক্ত পুনরাবৃত্তিতে (SRS) মনে রাখো, বাক্যে ব্যবহার দেখো। দিনে ১৫ মিনিটই যথেষ্ট।', 'Learn by typing, remember with spaced repetition (SRS), see words in sentences. 15 minutes a day is enough.'],
+    ['আজকের অনুশীলন শুরু করো', 'Start today’s practice'], ['রিভিউ বাকি:', 'Reviews due:'], ['লেভেল অনুযায়ী অগ্রগতি', 'Progress by level'], ['আয়ত্ত', 'Mastered'], ['শিখছি', 'Learning'], ['শব্দ শেখা শুরু', 'words started'], ['আয়ত্ত (২১+ দিন বিরতি)', 'mastered (21+ day interval)'], ['আজকের নির্ভুলতা', 'today’s accuracy'], ['মোট XP', 'total XP'],
+    ['অনুশীলনের ধরন', 'Practice modes'], ['অক্ষর দেখে পিনইন টাইপ করো; টোন নম্বর মোডও আছে', 'See the character, type the pinyin; tone-number mode too'], ['বাংলা অর্থ দেখে বা শুনে ইংরেজি শব্দ লেখো', 'See or hear the Bangla meaning, type the English word'], ['SRS রিভিউ', 'SRS review'], ['ভুলে যাওয়ার ঠিক আগে কার্ড ফিরে আসে', 'Cards return just before you forget'],
+    ['মিশ্র কুইজ', 'Mixed quiz'], ['অর্থ, অক্ষর, উচ্চারণ — তিন দিক থেকে যাচাই', 'Meaning, character, sound — tested three ways'], ['শ্রুতিলিখন, খণ্ড সাজানো, শূন্যস্থান পূরণ', 'Dictation, chunk ordering, fill in the blank'], ['সব ইনিশিয়াল-ফাইনাল-টোন শুনে শেখো, টোন শোনার খেলা', 'Hear every initial, final and tone; tone listening game'],
+    ['গ্রামার (HSK ১–৬)', 'Grammar (HSK 1–6)'], ['৭৪টি পয়েন্ট বাংলায় ব্যাখ্যা, উদাহরণ ও উচ্চারণসহ', '74 points explained in Bangla with examples and audio'], ['লেভেল অনুযায়ী, লাইন ধরে শোনা ও শ্যাডোয়িং', 'By level, line-by-line listening and shadowing'], ['বিশ্বের ১৮টি পদ্ধতি, পোমোডোরো টাইমার, লাইটনার বাক্স', '18 world methods, Pomodoro timer, Leitner box'], ['খোঁজো, শব্দ-পরিবার দেখো, নিজের মনে রাখার কৌশল লেখো', 'Search, see word families, write your own mnemonics'],
+    ['কেন এই পদ্ধতিগুলো কাজ করে', 'Why these methods work'], ['ব্যবধানযুক্ত পুনরাবৃত্তি (SRS)', 'Spaced repetition (SRS)'], ['ঠিক উত্তর দিলে বিরতি বাড়ে (১ → ৩ → ৮ → ২০ দিন…), ভুল হলে কালই আবার আসে। ভুলে যাওয়ার মুহূর্তে মনে করাই স্মৃতিকে সবচেয়ে মজবুত করে।', 'Correct answers stretch the interval (1 → 3 → 8 → 20 days…); mistakes bring the card back tomorrow. Recalling just as you are about to forget makes memory strongest.'],
+    ['সক্রিয় স্মরণ (Active recall)', 'Active recall'], ['শুধু পড়া নয়, নিজে টাইপ করে উত্তর বের করা। এতে মস্তিষ্ক তথ্য “টেনে আনে”, তাই বেশি দিন থাকে।', 'Not just reading — producing the answer yourself by typing. The brain “pulls” the information out, so it lasts longer.'], ['টোনের রং', 'Tone colours'], ['১ম টোন লাল, ২য় কমলা, ৩য় সবুজ, ৪র্থ নীল। রং চোখে গেঁথে গেলে টোন আলাদা করে মুখস্থ করতে হয় না।', 'Tone 1 red, 2 orange, 3 green, 4 blue. Once the colours stick, you don’t need to memorise tones separately.'],
+    ['শব্দ-পরিবার', 'Word families'], ['学 চিনলে 学生, 学校, 学习 সহজ হয়ে যায়। প্রতিটি শব্দের পাতায় একই অক্ষরের অন্য HSK শব্দ দেখানো হয়।', 'Know 学 and 学生, 学校, 学习 become easy. Each word page shows other HSK words with the same character.'], ['বাক্যে শেখা (Chunking)', 'Learning in chunks'], ['শব্দ আলাদা না শিখে বাক্যের খণ্ড হিসেবে শেখো — “每天早上 / 七点 / 起床”। এটাই juhuile-এর মূল কৌশল।', 'Learn sentence chunks, not isolated words — “每天早上 / 七点 / 起床”.'],
+    ['নিজের গল্প বানাও (Mnemonic)', 'Make your own story (mnemonic)'], ['休 = 人 + 木: মানুষ গাছে হেলান দিয়ে বিশ্রাম নেয়। নিজের লেখা গল্প শব্দের পাতায় সেভ থাকে।', '休 = 人 + 木: a person rests against a tree. Your own stories are saved on the word page.'], ['শেষ ৩০ দিন', 'Last 30 days'], ['প্রতিটি ঘর একটি দিন; গাঢ় = বেশি অনুশীলন', 'Each square is a day; darker = more practice'], ['দৈনিক লক্ষ্য', 'Daily goal'],
+    ['৭ দিনের রুটিন', '7-day routine'], ['১. আগে রিভিউ', '1. Reviews first'], ['৫ মি.', '5 min'], ['২. নতুন ১০টি শব্দ টাইপ', '2. Type 10 new words'], ['৩. ৫টি বাক্য', '3. Five sentences'], ['সপ্তাহে একদিন কুইজ', 'A quiz once a week'], ['১০ মি.', '10 min'],
+    ['অক্ষর দেখে পিনইন টাইপ করো। টোন চিহ্ন লাগবে না; ü-এর জায়গায় v লিখতে পারো।', 'See the character and type its pinyin. No tone marks needed; type v for ü.'], ['সব দেখাও', 'Show all'], ['আংশিক', 'Partial'], ['লুকাও', 'Hide'], ['টোন নম্বরসহ (ni3hao3)', 'With tone numbers (ni3hao3)'], ['জমা', 'Submit'], ['🔊 শোনো', '🔊 Listen'], ['ইঙ্গিত', 'Hint'], ['উত্তর দেখাও', 'Show answer'], ['শব্দের বিস্তারিত', 'Word details'], ['জমা / পরের শব্দ ·', 'Submit / next ·'], ['শোনো ·', 'Listen ·'],
+    ['এই সেশন', 'This session'], ['সঠিক', 'Correct'], ['ভুল', 'Wrong'], ['গতি', 'Speed'], ['সেটিংস', 'Settings'], ['স্বয়ংক্রিয় উচ্চারণ', 'Auto pronunciation'], ['শব্দ এফেক্ট', 'Sound effects'], ['উচ্চারণের গতি', 'Speech rate'], ['ধীর', 'Slow'], ['স্বাভাবিক', 'Normal'], ['দ্রুত', 'Fast'], ['পাঠ এলোমেলো', 'Shuffle lesson'], ['উৎসাহবাণী উচ্চারণ (加油!)', 'Speak encouragement (加油!)'], ['সাউন্ডের ভলিউম', 'Sound volume'], ['🔊 উচ্চারণ পরীক্ষা (你好)', '🔊 Test pronunciation (你好)'], ['ভয়েস খোঁজা হচ্ছে…', 'Looking for voices…'], ['সাউন্ড পরীক্ষা', 'Sound test'], ['টানা ৫', '5 in a row'], ['ভুলগুলো', 'Mistakes'], ['এখনো কোনো ভুল নেই', 'No mistakes yet'],
+    ['কার্ড দেখে মনে মনে উত্তর বলো, তারপর উল্টাও। কতটা সহজ লাগল সেটা বেছে নাও — পরের রিভিউ সেই অনুযায়ী ঠিক হবে।', 'Look at the card, answer in your head, then flip. Rate how easy it was — the next review is scheduled accordingly.'], ['অক্ষর → অর্থ', 'Character → meaning'], ['বাংলা → অক্ষর', 'Bangla → character'], ['আজ যেগুলো বাকি', 'Due today'], ['শুধু ভুল/কঠিন শব্দ', 'Only wrong/hard words'], ['তারকা চিহ্নিত', 'Starred'], ['উল্টাও ·', 'Flip ·'], ['রেটিং', 'Rating'], ['আবার', 'Again'], ['ভুলে গেছি', 'Forgot'], ['কঠিন', 'Hard'], ['ভালো', 'Good'], ['সহজ', 'Easy'],
+    ['১০টি প্রশ্ন: কখনো অক্ষর দেখে অর্থ, কখনো বাংলা দেখে অক্ষর, কখনো শুধু শুনে চিনতে হবে।', '10 questions: sometimes character → meaning, sometimes Bangla → character, sometimes listening only.'], ['আমার শেখা শব্দ থেকে', 'From my learned words'], ['পুরো লেভেল থেকে', 'From the whole level'], ['নতুন কুইজ', 'New quiz'], ['“নতুন কুইজ” চাপো', 'Press “New quiz”'],
+    ['বাক্যকে ছোট খণ্ডে ভেঙে শেখা — শুনে লেখো, খণ্ড সাজাও, বা হারানো অংশ পূরণ করো।', 'Learn sentences in chunks — write what you hear, order the chunks, or fill the gap.'], ['শ্রুতিলিখন', 'Dictation'], ['খণ্ড সাজাও', 'Order chunks'], ['শূন্যস্থান', 'Fill the blank'],
+    ['অক্ষর, পিনইন (টোন ছাড়া), বাংলা বা ইংরেজি — যেকোনোভাবে খোঁজো। শব্দে চাপলে বিস্তারিত, শব্দ-পরিবার ও উদাহরণ বাক্য দেখা যাবে।', 'Search by character, pinyin (no tones), Bangla or English. Tap a word for details, word family and example sentences.'], ['সব শব্দ', 'All words'], ['এখনো শিখিনি', 'Not learned yet'], ['ভুল হয়েছে', 'Got wrong'], ['তারকা', 'Starred'], ['শব্দ', 'Word'], ['পিনইন', 'Pinyin'], ['বাংলা', 'Bangla'], ['আরও দেখাও', 'Show more'],
+    ['পিনইন: ইনিশিয়াল, ফাইনাল ও টোন', 'Pinyin: initials, finals and tones'], ['চীনা উচ্চারণের ভিত্তি। সব সিলেবল চার টোনে শুনে দেখো, বাংলা উচ্চারণ নির্দেশিকা মিলিয়ে নাও।', 'The foundation of Chinese pronunciation. Hear every syllable in four tones, with a Bangla pronunciation guide.'], ['গ্রামার — লেভেল অনুযায়ী', 'Grammar by level'], ['প্রতিটি পয়েন্টে গঠন, বাংলা ব্যাখ্যা, উচ্চারণসহ উদাহরণ, খণ্ড সাজানোর অনুশীলন আর নিজের ভাষায় লেখার জায়গা।', 'Each point has a pattern, a Bangla explanation, examples with audio, an ordering exercise and space to explain in your own words.'],
+    ['প্রতিটি লেভেলের শব্দ দিয়ে লেখা বাস্তব কথোপকথন ও গল্প। লাইনে চাপ দিলে শোনা যাবে; শ্যাডোয়িং মোডে প্রতিটি লাইনের পর তুমি বলার সময় পাবে।', 'Real dialogues and stories using each level’s words. Tap a line to hear it; shadowing mode gives you time to repeat after each line.'], ['বিশ্বের শেখার ও মনে রাখার কৌশল', 'Learning and memory methods from around the world'], ['গবেষণা আর বিভিন্ন দেশের ঐতিহ্য থেকে নেওয়া পদ্ধতি — প্রতিটি এই অ্যাপে কীভাবে কাজে লাগাবে তা সহ।', 'Methods from research and traditions of many countries — each with how to use it in this app.'],
+    ['ওপেন সোর্স (MIT) · কোনো বিজ্ঞাপন বা তথ্য সংগ্রহ নেই ·', 'Open source (MIT) · no ads, no data collection ·'], ['প্রাইভেসি পলিসি / Privacy', 'Privacy policy'], ['সাউন্ড ও উচ্চারণ পরীক্ষা', 'Sound & pronunciation test'], ['HSK লেভেল', 'HSK level'], ['পাঠ', 'Lesson'], ['উত্তর দেখানো', 'Answer display'], ['উত্তর টাইপ করো', 'Type the answer'], ['কোন কার্ড', 'Which cards'], ['শব্দের উৎস', 'Word source'], ['যেমন: xuexi, 学, পড়া, study', 'e.g. xuexi, 学, study'], ['ফিল্টার', 'Filter'],
+    ['সঠিক উত্তর', 'correct answers'], ['সব লেভেল', 'All levels'], ['স্মার্ট: বাকি রিভিউ + নতুন', 'Smart: due reviews + new'], ['শব্দ/মিনিট', 'words/min'], ['পাঠ শেষ! সঠিক', 'Lesson done! Correct'], ['পরের পাঠ', 'Next lesson'], ['চমৎকার!', 'Excellent!'], ['ঠিক আছে!', 'Right!'], ['দারুণ!', 'Great!'], ['একদম ঠিক!', 'Exactly right!'], ['(দ্বিতীয় চেষ্টায়)', '(second try)'], ['আবার চেষ্টা করো', 'Try again'], ['প্রথম অক্ষর', 'First letter'], ['অক্ষর সংখ্যা', 'Letter count'], ['— Enter চাপো', '— press Enter'],
+    ['এই ব্রাউজারে উচ্চারণ (Text-to-Speech) নেই।', 'This browser has no text-to-speech.'], ['Chrome বা Safari-তে খোলো।', 'Open it in Chrome or Safari.'], ['চীনা ভয়েস', 'Chinese voice'], ['চীনা ভয়েস পাওয়া যায়নি।', 'No Chinese voice found.'], ['ইংরেজি ভয়েস', 'English voice'], ['নেই', 'none'], ['বাকি', 'left'], ['এই মুহূর্তে রিভিউ করার মতো কিছু নেই।', 'Nothing to review right now.'], ['দিন পর', 'days later'], ['এর বাংলা অর্থ কোনটি?', '— which is the Bangla meaning?'], ['কোন চাইনিজ শব্দ?', 'Which Chinese word?'], ['প্রশ্ন', 'Question'], ['স্কোর', 'Score'], ['বাক্য', 'Sentence'], ['এই লেভেলে বাক্য নেই', 'No sentences at this level'],
+    ['বাক্যটা শুনে পুরো পিনইন টাইপ করো (টোন ছাড়া, স্পেস লাগবে না)', 'Listen and type the whole pinyin (no tones, no spaces needed)'], ['বাক্যটা শুনে পুরো ইংরেজি বাক্য টাইপ করো', 'Listen and type the whole English sentence'], ['খণ্ডগুলো সঠিক ক্রমে চাপো', 'Tap the chunks in the right order'], ['শেষটা সরাও', 'Remove last'], ['পরের বাক্য →', 'Next sentence →'], ['সঠিক! দারুণ।', 'Correct! Great.'], ['পুরোপুরি মেলেনি — নিচে দেখো।', 'Not quite — see below.'], ['টি শব্দ', 'words'], ['কিছু পাওয়া যায়নি', 'Nothing found'], ['আজ', 'Today'], ['এখনো শেখা হয়নি', 'Not learned yet'], ['প্রতিটি অক্ষর', 'Each character'], ['মনে রাখার কৌশল (নিজের ভাষায়)', 'My mnemonic (in my own words)'], ['উদাহরণ বাক্য', 'Example sentences'], ['শব্দ-পরিবার (একই অক্ষর আছে)', 'Word family (shares a character)'], ['শোনো', 'Listen'],
+    ['পূর্ণ চার্ট', 'Full chart'], ['ইনিশিয়াল (২১)', 'Initials (21)'], ['ফাইনাল (৩৬)', 'Finals (36)'], ['টোন ও নিয়ম', 'Tones & rules'], ['টোন শোনার খেলা', 'Tone listening game'], ['চার টোনের সুরের রেখা', 'Pitch contours of the four tones'], ['টোন পরিবর্তনের নিয়ম (Tone sandhi)', 'Tone change rules (tone sandhi)'], ['বাঙালিদের সাধারণ ভুল', 'Common mistakes of Bangla speakers'], ['মনে রাখার বাক্য', 'Memory sentence'], ['বানান দেখাও', 'Show spelling'], ['🔊 আবার শোনো', '🔊 Listen again'], ['ঠিক!', 'Right!'], ['এটা ছিল', 'It was'],
+    ['✓ শেখা', '✓ Learned'], ['সাজাও', 'Arrange'], ['নিজের ভাষায় ব্যাখ্যা + নিজের একটা উদাহরণ…', 'Explain in your own words + one example of your own…'], ['এই পয়েন্টটা আমি বুঝেছি', 'I understand this point'], ['ক্রম মেলেনি — সঠিক', 'Wrong order — correct'], ['সব', 'All'], ['← সব গল্প', '← All stories'], ['▶ পুরোটা শোনো', '▶ Play all'], ['🗣 শ্যাডোয়িং (শুনে পেছনে পেছনে বলো)', '🗣 Shadowing (repeat after each line)'], ['■ থামাও', '■ Stop'], ['মূল শব্দ', 'Key words'],
+    ['এই অ্যাপে', 'In this app'], ['চলো →', 'Go →'], ['পোমোডোরো টাইমার', 'Pomodoro timer'], ['শুরু', 'Start'], ['১৫ মি.', '15 min'], ['২৫ মি.', '25 min'], ['৪৫ মি.', '45 min'], ['তোমার লাইটনার বাক্স', 'Your Leitner box'], ['বাক্স', 'Box'], ['পড়ার সময় — ফোন দূরে রাখো', 'Study time — phone away'], ['বিরতি — উঠে একটু হাঁটো, পানি খাও', 'Break — stand up, walk, drink water'], ['বিরতি দাও', 'Pause'], ['আজ শেষ', 'Done today'], ['দফা', 'rounds'], ['ভুলগুলো আবার', 'Retry mistakes'], ['চাপ দিয়ে বা Space দিয়ে উল্টাও', 'Tap or press Space to flip'], ['চাইনিজ শব্দটা মনে করো, তারপর উল্টাও', 'Recall the Chinese word, then flip'], ['শুনে সঠিক শব্দটি বেছে নাও', 'Listen and pick the right word'], ['খণ্ড', 'Chunks'], ['বন্ধ ✕', 'Close ✕'], ['মূল অংশ (radical)', 'Radical'], ['টোন নম্বর', 'Tone numbers'], ['পড়ার সময়', 'Study time'], ['রিসেট', 'Reset'],
+    ['টি গ্রামার পয়েন্ট · শেখা', 'grammar points · learned'], ['শব্দ শোনা না গেলে: ফোনের ভলিউম বাড়াও, একবার স্ক্রিনে চাপ দাও, আর “চাইনিজ টাইপিং → সেটিংস → উচ্চারণ পরীক্ষা” দেখো।', 'No sound? Turn up the volume, tap the screen once, and try “Chinese typing → Settings → Test pronunciation”.'],
+    ['HSK ৩.০ — নতুন ৯ লেভেলের শব্দতালিকা', 'HSK 3.0 — the new 9-level word list'], ['২০২১ সালের নতুন মান (HSK 3.0): লেভেল ১–৬ আর ৭–৯ মিলিয়ে প্রায় ১১ হাজার শব্দ। কোন শব্দ পুরোনো HSK ২.০-তে ছিল আর কোনগুলো নতুন — দেখো, খোঁজো, ঝটপট কুইজ দাও। যেগুলোর বাংলা অর্থ এখনো লেখা হয়নি, সেখানে ইংরেজি অর্থ দেখানো হয়।', 'The 2021 standard (HSK 3.0): about 11,000 words across levels 1–6 and 7–9. See which words were already in HSK 2.0 and which are new, search, and take a quick quiz. Where no Bangla meaning exists yet, the English meaning is shown.'], ['খোঁজো: 学, xue, study, পড়া', 'Search: 学, xue, study'], ['ঝটপট কুইজ (১০)', 'Quick quiz (10)'],
+    ['রেডিকেল (部首) — অক্ষরের মূল অংশ', 'Radicals (部首) — the building blocks of characters'], ['বেশিরভাগ চীনা অক্ষরে একটা অংশ অর্থের ইঙ্গিত দেয়: 氵 = পানি (河, 洗, 海), 亻 = মানুষ (你, 他, 们), 口 = মুখ (吃, 喝, 叫)। একটা রেডিকেল চিনলেই অনেক শব্দ সহজ হয়ে যায়।', 'Most characters contain a part that hints at the meaning: 氵 = water (河, 洗, 海), 亻 = person (你, 他, 们), 口 = mouth (吃, 喝, 叫). Know one radical and many words get easier.'],
+    ['চীনে জীবন — দরকারি কথোপকথন', 'Life in China — useful conversations'], ['চীনে পড়তে যাওয়া বাংলাদেশি শিক্ষার্থীদের জন্য: বিশ্ববিদ্যালয়ে রিপোর্টিং, ক্যান্টিন (হালাল), ব্যাংক, হাসপাতাল, ট্যাক্সি, সিম কার্ড, হোস্টেল, মেট্রো। লাইনে চাপ দিলে শোনা যাবে।', 'For students going to study in China: university registration, the canteen (halal), the bank, hospital, taxi, SIM card, dormitory and subway. Tap a line to hear it.'],
+    ['সময় ধরে পরীক্ষার অনুশীলন: শোনা, পড়া আর বাক্য সাজানো। শেষে ভুল শব্দগুলো দেখে আবার রিভিউ করো।', 'Timed exam practice: listening, reading and sentence ordering. Review the words you missed at the end.'], ['লিখে শেখো', 'Write characters'], ['ধূসর ছায়ার ওপর আঙুল বা মাউস দিয়ে অক্ষর লেখো, তারপর “মিলিয়ে দেখো”। হাতে লিখলে অক্ষর অনেক বেশি মনে থাকে।', 'Trace the character over the grey guide with your finger or mouse, then press “Check”. Writing by hand makes characters far more memorable.'],
+    ['অসাধারণ!', 'Awesome!'], ['খুব ভালো!', 'Very good!'], ['দারুণ দক্ষতা!', 'So skilful!'], ['বাহ, চমৎকার!', 'Wow, nice!'], ['নিখুঁত!', 'Perfect!'], ['তুমি সত্যিই দারুণ!', 'You’re amazing!'], ['চালিয়ে যাও!', 'Keep going!'], ['হাল ছেড়ো না, পরেরটা পারবে!', 'Don’t give up — you’ll get the next one!'], ['কোনো ব্যাপার না — ভুল থেকেই শেখা হয়।', 'No problem — mistakes are how we learn.'], ['আরেকবার চেষ্টা করো!', 'Try once more!'], ['ধীরে ধীরে, তাড়াহুড়োর দরকার নেই।', 'Take it slowly, no rush.'], ['তুমি পারবে!', 'You can do it!'], ['মন খারাপ কোরো না!', 'Don’t lose heart!'],
+    ['টানা ৫টা সঠিক! আগুন জ্বলছে!', '5 in a row! You’re on fire!'], ['টানা ১০টা! তুমি থামছ না!', '10 in a row! Unstoppable!'], ['টানা ২০টা — অবিশ্বাস্য!', '20 in a row — incredible!'], ['টানা ৩০টা! তুমি পড়াশোনার চ্যাম্পিয়ন!', '30 in a row! Study champion!'], ['টানা ৫০টা — অপরাজেয়!', '50 in a row — invincible!'],
+    ['হাজার মাইলের যাত্রাও শুরু হয় একটি পদক্ষেপ দিয়ে।', 'A journey of a thousand miles begins with a single step.'], ['অনুশীলনেই দক্ষতা আসে।', 'Practice makes perfect.'], ['শেখা আর নিয়মিত ঝালিয়ে নেওয়া — এর চেয়ে আনন্দের কী আছে? (কনফুসিয়াস)', 'To learn and regularly review — is that not a joy? (Confucius)'], ['যতদিন বাঁচি, ততদিন শিখি।', 'Live and learn, as long as you live.'], ['লেগে থাকলে লোহার দণ্ডও ঘষে সুই বানানো যায়।', 'With enough effort, an iron rod can be ground into a needle.'], ['ব্যর্থতাই সাফল্যের জননী।', 'Failure is the mother of success.'], ['জ্ঞানের পাহাড়ে ওঠার পথ হলো পরিশ্রম।', 'Hard work is the path up the mountain of knowledge.'], ['পাঠ শেষ! নিজেকে একটা বাহবা দাও।', 'Lesson complete! Give yourself a pat on the back.'],
+    ['রেডিকেল', 'Radicals'], ['চীনে জীবন', 'Life in China'], ['মডেল টেস্ট', 'Mock test'], ['লিখে শেখো', 'Write characters'], ['HSK ৩.০', 'HSK 3.0']
+  ];
+  const MAP = new Map(D), LONG = D.filter(([b]) => b.length >= 8).sort((a, b) => b[0].length - a[0].length);
+  const digits = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+  function tr(s) { const k = s.trim(); if (!k || !/[ঀ-৿]/.test(k)) return s; if (MAP.has(k)) return s.replace(k, MAP.get(k)); let out = s; for (const [b, e] of LONG) if (out.includes(b)) out = out.split(b).join(e); return digits(out); }
+  function walk(root) { const it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest('[data-keep-bn],script,style,textarea') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); const L = []; while (it.nextNode()) L.push(it.currentNode); L.forEach(n => { const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
+    (root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label]') : []).forEach(el => ['placeholder', 'title', 'aria-label'].forEach(a => { const v = el.getAttribute(a); if (v && /[ঀ-৿]/.test(v)) { const w = tr(v); if (w !== v) el.setAttribute(a, w); } })); }
+  window.HSK_T = (bn, en) => lang === 'en' && en != null ? en : bn;
+  function button() { const b = document.createElement('button'); b.id = 'langBtn'; b.textContent = lang === 'en' ? 'বাং' : 'EN'; b.title = lang === 'en' ? 'বাংলায় দেখাও' : 'Show in English'; b.style.cssText = 'font:800 14px system-ui;border:2px solid currentColor;border-radius:99px;padding:4px 10px;background:transparent;color:inherit;cursor:pointer;margin-left:6px';
+    b.onclick = () => { try { localStorage.setItem(KEY, JSON.stringify(lang === 'en' ? 'bn' : 'en')); } catch (e) {} location.reload(); };
+    const host = document.querySelector('#sndBtn'); if (host && host.parentNode) host.parentNode.insertBefore(b, host); else { b.style.cssText += ';position:fixed;top:8px;right:8px;z-index:60;background:#fff'; document.body.appendChild(b); } }
+  document.addEventListener('DOMContentLoaded', () => { button(); if (lang !== 'en') return; document.documentElement.lang = 'en'; document.title = 'HSK Typing — learn Chinese'; walk(document.body);
+    let busy = false; new MutationObserver(ms => { if (busy) return; busy = true; ms.forEach(m => { if (m.type === 'characterData') { const v = tr(m.target.nodeValue); if (v !== m.target.nodeValue) m.target.nodeValue = v; } else m.addedNodes.forEach(n => n.nodeType === 3 ? (n.nodeValue = tr(n.nodeValue)) : n.nodeType === 1 && walk(n)); }); busy = false; }).observe(document.body, { childList: true, subtree: true, characterData: true }); });
+})();
+
+</script>
 <script>/* data/words.js */
 // HSK 1–6 শব্দ। প্রতিটি লাইন: [লেভেল, শব্দ, পিনইন, টোন-নম্বর, English, বাংলা, radical]
 // বাংলা অর্থ ঠিক করতে চাইলে শুধু ৬ নম্বর ঘরটা বদলাও।
@@ -6673,6 +6779,190 @@ window.HSK_STORIES=[
 })();
 
 </script>
+<script>/* data/china-life.js */
+// চীনে জীবন — বাংলাদেশি শিক্ষার্থীদের দরকারি বাস্তব কথোপকথন।
+// প্রতিটি: {e:ইমোজি, t:চীনা শিরোনাম, bn, en, scene:[বাংলা, English], lines:[[বক্তা, চীনা, পিনইন, বাংলা, English]], tips:[[বাংলা, English]]}
+window.HSK_CHINA=[
+{e:'🎓',t:'报到',bn:'বিশ্ববিদ্যালয়ে রিপোর্টিং',en:'Registering at university',scene:['আন্তর্জাতিক ছাত্র অফিসে প্রথম দিন।','First day at the international student office.'],lines:[
+['老师','你好！请问你是新同学吗？','Nǐ hǎo! Qǐngwèn nǐ shì xīn tóngxué ma?','হ্যালো! তুমি কি নতুন শিক্ষার্থী?','Hello! Are you a new student?'],
+['学生','是的，我是从孟加拉国来的留学生。我来报到。','Shì de, wǒ shì cóng Mèngjiālāguó lái de liúxuéshēng. Wǒ lái bàodào.','হ্যাঁ, আমি বাংলাদেশ থেকে আসা আন্তর্জাতিক শিক্ষার্থী। রিপোর্ট করতে এসেছি।','Yes, I’m an international student from Bangladesh. I’m here to register.'],
+['老师','请给我你的护照和录取通知书。','Qǐng gěi wǒ nǐ de hùzhào hé lùqǔ tōngzhīshū.','তোমার পাসপোর্ট আর ভর্তির চিঠি দাও।','Please give me your passport and admission letter.'],
+['学生','给您。还需要照片吗？','Gěi nín. Hái xūyào zhàopiàn ma?','এই নিন। ছবিও লাগবে?','Here you are. Do you need photos too?'],
+['老师','需要四张一寸照片。你还要去医院做体检。','Xūyào sì zhāng yí cùn zhàopiàn. Nǐ hái yào qù yīyuàn zuò tǐjiǎn.','এক ইঞ্চির চারটা ছবি লাগবে। তোমাকে হাসপাতালে গিয়ে স্বাস্থ্য পরীক্ষাও করাতে হবে।','Four one-inch photos. You also need a health check at the hospital.'],
+['学生','好的。宿舍在哪儿？','Hǎo de. Sùshè zài nǎr?','ঠিক আছে। হোস্টেল কোথায়?','OK. Where is the dormitory?'],
+['老师','留学生公寓在东门旁边，这是你的房间钥匙。','Liúxuéshēng gōngyù zài dōngmén pángbiān, zhè shì nǐ de fángjiān yàoshi.','আন্তর্জাতিক ছাত্রাবাস পূর্ব গেটের পাশে, এই নাও তোমার ঘরের চাবি।','The international dorm is next to the east gate. Here’s your room key.'],
+['学生','谢谢老师！','Xièxie lǎoshī!','ধন্যবাদ, শিক্ষক!','Thank you!']],tips:[['চীনে অফিসের কর্মীদেরও প্রায়ই “老师” বলে সম্মান জানানো হয়।','People often address university staff politely as “老师 (teacher)”.'],['ভিসার মেয়াদ বাড়াতে রেসিডেন্স পারমিট (居留许可) করতে হয় — অফিস জানিয়ে দেবে।','You will need a residence permit (居留许可); the office will guide you.']]},
+{e:'🍜',t:'在食堂',bn:'ক্যান্টিনে খাবার',en:'In the canteen',scene:['দুপুরে ছাত্রদের ক্যান্টিনে।','Lunch at the student canteen.'],lines:[
+['学生','你好，我要一份米饭和这个菜。','Nǐ hǎo, wǒ yào yí fèn mǐfàn hé zhège cài.','হ্যালো, আমাকে এক প্লেট ভাত আর এই তরকারিটা দিন।','Hi, I’d like a portion of rice and this dish.'],
+['师傅','这个是土豆牛肉，可以吗？','Zhège shì tǔdòu niúròu, kěyǐ ma?','এটা আলু-গরুর মাংস, চলবে?','This is potato and beef. Is that OK?'],
+['学生','可以。这个菜里有猪肉吗？','Kěyǐ. Zhège cài lǐ yǒu zhūròu ma?','চলবে। এই তরকারিতে কি শূকরের মাংস আছে?','Fine. Is there any pork in this dish?'],
+['师傅','没有猪肉。清真窗口在那边。','Méiyǒu zhūròu. Qīngzhēn chuāngkǒu zài nàbiān.','শূকরের মাংস নেই। হালাল কাউন্টার ওই দিকে।','No pork. The halal counter is over there.'],
+['学生','太好了！不要太辣，谢谢。','Tài hǎo le! Bú yào tài là, xièxie.','খুব ভালো! বেশি ঝাল দেবেন না, ধন্যবাদ।','Great! Not too spicy, please.'],
+['师傅','一共十二块。刷卡还是扫码？','Yígòng shí’èr kuài. Shuā kǎ háishi sǎo mǎ?','মোট বারো ইউয়ান। কার্ড না কিউআর কোড?','Twelve yuan in total. Card or QR code?'],
+['学生','我用饭卡。','Wǒ yòng fànkǎ.','আমি খাবারের কার্ড দিয়ে দেব।','I’ll use my meal card.']],tips:[['“清真” (qīngzhēn) মানে হালাল — অনেক ক্যান্টিনে আলাদা কাউন্টার থাকে।','“清真” (qīngzhēn) means halal — many canteens have a separate counter.'],['“块” (kuài) হলো কথ্য ভাষায় ইউয়ান (元)।','“块” (kuài) is the spoken word for yuan (元).']]},
+{e:'🏦',t:'在银行开户',bn:'ব্যাংক অ্যাকাউন্ট খোলা',en:'Opening a bank account',scene:['ক্যাম্পাসের পাশের ব্যাংকে।','At a bank near campus.'],lines:[
+['学生','您好，我想开一个银行账户。','Nín hǎo, wǒ xiǎng kāi yí gè yínháng zhànghù.','নমস্কার, আমি একটা ব্যাংক অ্যাকাউন্ট খুলতে চাই।','Hello, I’d like to open a bank account.'],
+['职员','请先拿号，然后填这张表。','Qǐng xiān ná hào, ránhòu tián zhè zhāng biǎo.','আগে নম্বর নিন, তারপর এই ফর্মটা পূরণ করুন।','Please take a number first, then fill in this form.'],
+['学生','需要带什么证件？','Xūyào dài shénme zhèngjiàn?','কী কী কাগজ লাগবে?','Which documents do I need?'],
+['职员','护照、学生证，还有中国的手机号。','Hùzhào, xuéshengzhèng, hái yǒu Zhōngguó de shǒujīhào.','পাসপোর্ট, স্টুডেন্ট কার্ড আর চীনা মোবাইল নম্বর।','Your passport, student card and a Chinese phone number.'],
+['学生','我想绑定微信和支付宝，可以吗？','Wǒ xiǎng bǎngdìng Wēixìn hé Zhīfùbǎo, kěyǐ ma?','আমি WeChat আর Alipay-এর সাথে যুক্ত করতে চাই, করা যাবে?','Can I link it to WeChat and Alipay?'],
+['职员','可以。请设置六位数的密码。','Kěyǐ. Qǐng shèzhì liù wèi shù de mìmǎ.','হ্যাঁ। ছয় অঙ্কের একটা পিন সেট করুন।','Yes. Please set a six-digit PIN.'],
+['学生','好的，我自己输入。','Hǎo de, wǒ zìjǐ shūrù.','ঠিক আছে, আমি নিজেই চাপব।','OK, I’ll type it in myself.']],tips:[['পিন কখনো কাউকে বলবে না — ব্যাংকের কর্মীকেও না।','Never tell anyone your PIN — not even bank staff.'],['চীনে প্রায় সব কেনাকাটা WeChat Pay / Alipay-এর QR কোডে হয়।','In China almost everything is paid by WeChat Pay or Alipay QR code.']]},
+{e:'🏥',t:'看病',bn:'ডাক্তার দেখানো',en:'Seeing a doctor',scene:['হাসপাতালে জ্বর নিয়ে।','At the hospital with a fever.'],lines:[
+['学生','你好，我要挂号。我发烧了。','Nǐ hǎo, wǒ yào guàhào. Wǒ fāshāo le.','হ্যালো, আমি টিকিট (রেজিস্ট্রেশন) করতে চাই। আমার জ্বর।','Hello, I’d like to register. I have a fever.'],
+['护士','挂内科。你有医保卡吗？','Guà nèikē. Nǐ yǒu yībǎokǎ ma?','মেডিসিন বিভাগে যাও। তোমার স্বাস্থ্যবীমা কার্ড আছে?','Register for internal medicine. Do you have a medical insurance card?'],
+['医生','你哪儿不舒服？','Nǐ nǎr bù shūfu?','তোমার কোথায় খারাপ লাগছে?','What’s wrong?'],
+['学生','我头疼，嗓子疼，昨天晚上开始发烧。','Wǒ tóu téng, sǎngzi téng, zuótiān wǎnshang kāishǐ fāshāo.','মাথাব্যথা, গলাব্যথা, কাল রাত থেকে জ্বর।','I have a headache and a sore throat; the fever started last night.'],
+['医生','我先给你量一下体温。三十八度五，是感冒。','Wǒ xiān gěi nǐ liáng yíxià tǐwēn. Sānshíbā dù wǔ, shì gǎnmào.','আগে তাপমাত্রা মাপি। ৩৮.৫ ডিগ্রি, ঠান্ডা লেগেছে।','Let me take your temperature. 38.5 degrees — it’s a cold.'],
+['学生','我对青霉素过敏。','Wǒ duì qīngméisù guòmǐn.','আমার পেনিসিলিনে অ্যালার্জি আছে।','I’m allergic to penicillin.'],
+['医生','好，我给你开别的药。一天三次，饭后吃，多喝水。','Hǎo, wǒ gěi nǐ kāi bié de yào. Yì tiān sān cì, fàn hòu chī, duō hē shuǐ.','ঠিক আছে, অন্য ওষুধ দিচ্ছি। দিনে তিনবার, খাওয়ার পরে, বেশি পানি খাবে।','OK, I’ll prescribe something else. Three times a day after meals, and drink plenty of water.']],tips:[['“挂号” মানে কাউন্টারে বা অ্যাপে আগে নাম লেখানো।','“挂号” means registering first at the counter or in the app.'],['ওষুধে অ্যালার্জি থাকলে সবসময় ডাক্তারকে জানাও: “我对…过敏”।','Always tell the doctor about allergies: “我对…过敏”.'],['জরুরি অ্যাম্বুলেন্স: ১২০।','Emergency ambulance in China: 120.']]},
+{e:'🚕',t:'打车',bn:'ট্যাক্সি / DiDi',en:'Taking a taxi / DiDi',scene:['রাতে স্টেশন থেকে ক্যাম্পাসে ফেরা।','Going back to campus from the station at night.'],lines:[
+['司机','你好，尾号是多少？','Nǐ hǎo, wěihào shì duōshao?','হ্যালো, ফোন নম্বরের শেষ চার অঙ্ক কত?','Hi, what are the last four digits of your phone?'],
+['学生','八六二一。去华北电力大学东门。','Bā liù èr yāo. Qù Huáběi Diànlì Dàxué dōngmén.','আট ছয় দুই এক। নর্থ চায়না ইলেকট্রিক পাওয়ার বিশ্ববিদ্যালয়ের পূর্ব গেটে যাবো।','8621. To the east gate of North China Electric Power University.'],
+['司机','好的，请系好安全带。','Hǎo de, qǐng jì hǎo ānquándài.','ঠিক আছে, সিটবেল্ট বেঁধে নিন।','OK, please fasten your seat belt.'],
+['学生','大概要多长时间？','Dàgài yào duō cháng shíjiān?','মোটামুটি কতক্ষণ লাগবে?','About how long will it take?'],
+['司机','不堵车的话，二十分钟左右。','Bù dǔchē dehuà, èrshí fēnzhōng zuǒyòu.','জ্যাম না থাকলে প্রায় বিশ মিনিট।','About twenty minutes if there’s no traffic.'],
+['学生','就在这儿停吧，谢谢师傅！','Jiù zài zhèr tíng ba, xièxie shīfu!','এখানেই থামুন, ধন্যবাদ ভাই!','Stop right here, please. Thank you!']],tips:[['ফোনে “一” (yī) সংখ্যা বলার সময় প্রায়ই “幺” (yāo) বলা হয় — যাতে “七” (qī)-এর সাথে গুলিয়ে না যায়।','When reading numbers aloud, 1 is often said “yāo” so it isn’t confused with 7 (qī).'],['ড্রাইভারকে ভদ্রভাবে “师傅” (shīfu) বলা হয়।','Drivers are politely called “师傅” (shīfu).']]},
+{e:'📱',t:'办手机卡',bn:'সিম কার্ড কেনা',en:'Getting a SIM card',scene:['মোবাইল কোম্পানির দোকানে।','At a mobile operator’s shop.'],lines:[
+['学生','你好，我想办一张手机卡。','Nǐ hǎo, wǒ xiǎng bàn yì zhāng shǒujīkǎ.','হ্যালো, আমি একটা সিম কার্ড নিতে চাই।','Hello, I’d like to get a SIM card.'],
+['店员','外国人需要护照实名登记。你要哪个套餐？','Wàiguórén xūyào hùzhào shímíng dēngjì. Nǐ yào nǎge tàocān?','বিদেশিদের পাসপোর্ট দিয়ে নিবন্ধন করতে হয়। কোন প্যাকেজ নেবেন?','Foreigners must register with a passport. Which plan would you like?'],
+['学生','一个月多少钱？有多少流量？','Yí gè yuè duōshao qián? Yǒu duōshao liúliàng?','মাসে কত টাকা? কত ডেটা থাকবে?','How much per month? How much data?'],
+['店员','这个五十九块，三十G流量，一百分钟通话。','Zhège wǔshíjiǔ kuài, sānshí G liúliàng, yìbǎi fēnzhōng tōnghuà.','এটা ৫৯ ইউয়ান, ৩০ জিবি ডেটা, ১০০ মিনিট কথা।','This one is 59 yuan: 30 GB of data and 100 minutes of calls.'],
+['学生','可以打国际电话吗？','Kěyǐ dǎ guójì diànhuà ma?','আন্তর্জাতিক কল করা যাবে?','Can I make international calls?'],
+['店员','可以，要另外开通。','Kěyǐ, yào lìngwài kāitōng.','যাবে, তবে আলাদা করে চালু করতে হবে।','Yes, but it has to be activated separately.']],tips:[['চীনে বাড়িতে কথা বলতে সবাই সাধারণত WeChat বা অন্য অ্যাপের ভিডিও কল ব্যবহার করে।','Most people call home using WeChat or other app video calls.']]},
+{e:'🛠️',t:'宿舍报修',bn:'হোস্টেলে মেরামত',en:'Reporting a dorm repair',scene:['হোস্টেলের রিসেপশনে।','At the dormitory front desk.'],lines:[
+['学生','阿姨好，我房间的空调坏了。','Āyí hǎo, wǒ fángjiān de kōngtiáo huài le.','আন্টি, আমার ঘরের এসি নষ্ট হয়ে গেছে।','Hello, the air conditioner in my room is broken.'],
+['阿姨','你住几号房间？','Nǐ zhù jǐ hào fángjiān?','তুমি কোন নম্বর ঘরে থাকো?','Which room are you in?'],
+['学生','三〇八。还有，卫生间的灯也不亮。','Sān líng bā. Hái yǒu, wèishēngjiān de dēng yě bú liàng.','৩০৮। আর বাথরুমের বাতিও জ্বলছে না।','308. Also, the bathroom light doesn’t work.'],
+['阿姨','好，我登记一下。明天上午师傅来修。','Hǎo, wǒ dēngjì yíxià. Míngtiān shàngwǔ shīfu lái xiū.','ঠিক আছে, লিখে রাখছি। কাল সকালে মিস্ত্রি এসে ঠিক করবে।','OK, I’ll note it down. A technician will come tomorrow morning.'],
+['学生','麻烦您了，谢谢！','Máfan nín le, xièxie!','কষ্ট দিলাম, ধন্যবাদ!','Sorry for the trouble, thank you!']],tips:[['হোস্টেলের মহিলা কর্মীদের ভদ্রভাবে “阿姨” (āyí, আন্টি) বলা হয়।','Female dorm staff are politely called “阿姨” (āyí, auntie).'],['“麻烦您了” — কারও সাহায্য নিলে বলার খুব ভদ্র কথা।','“麻烦您了” is a very polite thank-you for someone’s help.']]},
+{e:'🚇',t:'问路和坐地铁',bn:'পথ জিজ্ঞেস ও মেট্রো',en:'Asking the way & the subway',scene:['বেইজিংয়ের মেট্রো স্টেশনে।','At a Beijing subway station.'],lines:[
+['学生','请问，去天安门怎么走？','Qǐngwèn, qù Tiān’ānmén zěnme zǒu?','মাফ করবেন, তিয়েনআনমেন কীভাবে যাবো?','Excuse me, how do I get to Tiananmen?'],
+['路人','坐一号线，在天安门东站下车。','Zuò yī hào xiàn, zài Tiān’ānmén Dōng zhàn xià chē.','লাইন ১-এ উঠে তিয়েনআনমেন ইস্ট স্টেশনে নামবেন।','Take Line 1 and get off at Tiananmen East.'],
+['学生','要换乘吗？','Yào huànchéng ma?','লাইন বদলাতে হবে?','Do I need to change lines?'],
+['路人','从这儿要先坐十号线，在国贸换一号线。','Cóng zhèr yào xiān zuò shí hào xiàn, zài Guómào huàn yī hào xiàn.','এখান থেকে আগে লাইন ১০-এ উঠে কুওমাও-তে লাইন ১-এ বদলাবেন।','From here take Line 10 first, then change to Line 1 at Guomao.'],
+['学生','坐几站？','Zuò jǐ zhàn?','কয়টা স্টেশন?','How many stops?'],
+['路人','大概七八站吧。用手机扫码就能进站。','Dàgài qī bā zhàn ba. Yòng shǒujī sǎo mǎ jiù néng jìn zhàn.','মোটামুটি সাত-আটটা। মোবাইলে কোড স্ক্যান করেই ঢুকতে পারবেন।','About seven or eight stops. You can enter by scanning a code on your phone.'],
+['学生','明白了，非常感谢！','Míngbai le, fēicháng gǎnxiè!','বুঝেছি, অনেক ধন্যবাদ!','Got it, thank you very much!']],tips:[['মেট্রোর লাইন আর স্টেশন বদলাতে পারে — যাওয়ার আগে ম্যাপ অ্যাপে দেখে নাও।','Lines and routes change — check a map app before you go.']]}
+];
+
+</script>
+<script>/* js/extra.js */
+/*
+ * extra.js — নতুন পাঁচটি সেকশন:
+ *   #hsk3     HSK 3.0 (২০২১) শব্দতালিকা — লেভেল ১–৯, খোঁজা, ঝটপট কুইজ (ডেটা দরকার হলে তবেই লোড হয়)
+ *   #radicals রেডিকেল (部首) — অক্ষরের মূল অংশ দিয়ে শব্দ চেনা
+ *   #china    চীনে জীবন — ভর্তি, ক্যান্টিন, ব্যাংক, হাসপাতাল, ট্যাক্সি, সিম, হোস্টেল, মেট্রো
+ *   #mock     মডেল টেস্ট — সময় ধরে শোনা, পড়া, বাক্য সাজানো
+ *   #write    লিখে শেখো — আঙুল দিয়ে অক্ষর লেখো, মিলিয়ে দেখো
+ */
+(function () {
+  const $ = s => document.querySelector(s), A = () => window.APP, T = (b, e) => (window.HSK_T ? HSK_T(b, e) : b);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const bn = n => (window.HSK_LANG === 'en' ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]));
+  const say = (t, l) => A() && A().speak(t, l || 'zh-CN');
+  const react = ok => A() && A().react(ok);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const toneOf = s => { const m = s.normalize('NFD').match(/[̄́̌̀]/); return m ? { '̄': 1, '́': 2, '̌': 3, '̀': 4 }[m[0]] : 5; };
+  const cpy = p => p.split(/(\s+)/).map(w => /\s/.test(w) ? w : `<span class="t${toneOf(w)}">${esc(w)}</span>`).join('');
+  const W = () => (A() ? A().words() : window.HSK_WORDS || []);
+  const meaning = w => (window.HSK_LANG === 'en' ? w[4] : w[5]) || w[4];
+  function tabs(el, items, cur, on) { el.innerHTML = items.map(([v, t]) => `<button data-v="${v}" class="${String(v) === String(cur) ? 'on' : ''}">${t}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (!b) return; [...el.children].forEach(x => x.classList.toggle('on', x === b)); on(b.dataset.v); }; }
+
+  // ---------------- HSK 3.0 ----------------
+  let h3 = null, h3lv = 1;
+  function loadH3(cb) { if (window.HSK3_WORDS) return cb(); const s = document.createElement('script'); s.src = 'data/hsk3.js'; s.onload = cb; s.onerror = () => { $('#h3Box').innerHTML = `<div class="empty">${T('HSK 3.0 তালিকা লোড হয়নি — ইন্টারনেটে ওয়েবসাইটটা খুলে দেখো।', 'Could not load the HSK 3.0 list — open the website online.')}</div>`; }; document.head.appendChild(s); $('#h3Box').innerHTML = `<div class="empty">${T('লোড হচ্ছে…', 'Loading…')}</div>`; }
+  function hsk3() { loadH3(() => { h3 = window.HSK3_WORDS; const cnt = l => h3.filter(w => w[0] === l).length;
+    tabs($('#h3Tabs'), [1, 2, 3, 4, 5, 6, 7].map(l => [l, (l === 7 ? 'HSK ৭–৯' : 'HSK ' + bn(l)) + ` (${bn(cnt(l))})`]), h3lv, v => { h3lv = +v; list(); });
+    const list = () => { const q = ($('#h3Q').value || '').trim().toLowerCase(), L = h3.filter(w => w[0] === h3lv && (!q || w[1].includes(q) || w[2].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q) || w[3].toLowerCase().includes(q) || (w[4] || '').includes(q)));
+      const withBn = h3.filter(w => w[0] === h3lv && w[4]).length, same = h3.filter(w => w[0] === h3lv && w[5]).length, tot = cnt(h3lv);
+      $('#h3Box').innerHTML = `<div class="card" style="margin-bottom:10px"><b>${T('এই লেভেলে', 'This level')}:</b> ${bn(tot)} ${T('শব্দ', 'words')} · ${T('এর মধ্যে পুরোনো HSK ২.০-তে ছিল', 'already in HSK 2.0')}: ${bn(same)} (${bn(Math.round(same / tot * 100))}%) · ${T('বাংলা অর্থ আছে', 'with Bangla meaning')}: ${bn(withBn)}</div><div class="h3grid">${L.slice(0, 300).map(w => `<button class="h3w" data-h="${esc(w[1])}" data-p="${esc(w[2])}"><b>${esc(w[1])}</b><span>${cpy(w[2])}</span><small>${esc(window.HSK_LANG === 'en' ? w[3] : (w[4] || w[3]))}</small>${w[5] ? `<i>2.0: HSK ${bn(w[5])}</i>` : '<i class="nw">' + T('নতুন', 'new') + '</i>'}</button>`).join('')}</div>${L.length > 300 ? `<p class="keys">${T('প্রথম ৩০০টা দেখানো হলো — খুঁজে নির্দিষ্ট শব্দ বের করো।', 'Showing the first 300 — search to find more.')}</p>` : ''}`;
+      $('#h3Box').onclick = e => { const b = e.target.closest('.h3w'); if (!b) return; say(b.dataset.h); if (A().byH()[b.dataset.h]) A().openWord(b.dataset.h); }; };
+    $('#h3Q').oninput = list; $('#h3Quiz').onclick = () => quiz(h3.filter(w => w[0] === h3lv), $('#h3Box')); list(); }); }
+  function quiz(pool, box) { let n = 0, ok = 0; const next = () => { if (n >= 10) { box.innerHTML = `<div class="card" style="text-align:center;font-size:22px">${bn(ok)} / ১০ ${ok >= 8 ? '🎉' : ''}</div>`; react(ok >= 6); return; }
+      const w = pool[Math.random() * pool.length | 0], opts = shuffle([w].concat(shuffle(pool.filter(x => x !== w)).slice(0, 3)));
+      box.innerHTML = `<div class="card" style="text-align:center"><div class="keys">${bn(n + 1)}/১০</div><div style="font-size:56px">${esc(w[1])}</div><button class="say" data-say="${esc(w[1])}">🔊</button><div class="qopts" style="display:grid;gap:8px;margin-top:12px">${opts.map((o, i) => `<button class="btn" data-i="${i}">${esc(window.HSK_LANG === 'en' ? o[3] : (o[4] || o[3]))}</button>`).join('')}</div></div>`;
+      say(w[1]); box.querySelector('.qopts').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const good = opts[+b.dataset.i] === w; if (good) ok++; react(good); b.classList.add(good ? 'pri' : 'bad'); box.querySelector('.qopts').onclick = null; setTimeout(() => { n++; next(); }, 900); }; };
+    next(); }
+
+  // ---------------- রেডিকেল ----------------
+  const RAD = { '扌': ['হাত (手)', 'hand (手)'], '口': ['মুখ', 'mouth'], '亻': ['মানুষ (人)', 'person (人)'], '氵': ['পানি (水)', 'water (水)'], '木': ['গাছ, কাঠ', 'tree, wood'], '辶': ['হাঁটা, চলা', 'walk, move'], '一': ['এক', 'one'], '讠': ['কথা (言)', 'speech (言)'], '心': ['হৃদয়, মন', 'heart, mind'], '宀': ['ছাদ, ঘর', 'roof'], '纟': ['সুতো, রেশম', 'silk, thread'], '又': ['আবার, হাত', 'again, hand'], '土': ['মাটি', 'earth'], '日': ['সূর্য, দিন', 'sun, day'], '阝': ['ঢিবি/শহর', 'mound/city'], '攵': ['আঘাত, কাজ', 'strike, action'], '艹': ['ঘাস (草)', 'grass (草)'], '目': ['চোখ', 'eye'], '大': ['বড়', 'big'], '刂': ['ছুরি (刀)', 'knife (刀)'], '女': ['নারী', 'woman'], '⺼': ['মাংস, শরীর (肉)', 'flesh, body (肉)'], '忄': ['হৃদয় (心)', 'heart (心)'], '贝': ['ঝিনুক, টাকা', 'shell, money'], '页': ['মাথা, পাতা', 'head, page'], '人': ['মানুষ', 'person'], '力': ['শক্তি', 'strength'], '八': ['আট, ভাগ', 'eight, divide'], '⺮': ['বাঁশ (竹)', 'bamboo (竹)'], '广': ['আশ্রয়, ছাউনি', 'shelter'], '儿': ['শিশু, পা', 'child, legs'], '囗': ['ঘের', 'enclosure'], '钅': ['ধাতু (金)', 'metal (金)'], '十': ['দশ', 'ten'], '寸': ['ইঞ্চি, মাপ', 'inch, measure'], '冫': ['বরফ', 'ice'], '王': ['রাজা / রত্ন (玉)', 'king / jade (玉)'], '灬': ['আগুন (火)', 'fire (火)'], '禾': ['শস্য', 'grain'], '石': ['পাথর', 'stone'], '戈': ['বর্শা', 'spear'], '车': ['গাড়ি', 'vehicle'], '火': ['আগুন', 'fire'], '米': ['চাল', 'rice'], '尸': ['দেহ', 'body'], '彳': ['পা ফেলা', 'step'], '子': ['শিশু', 'child'], '手': ['হাত', 'hand'], '刀': ['ছুরি', 'knife'], '厂': ['পাহাড়ের ঢাল', 'cliff'], '见': ['দেখা', 'see'], '走': ['হাঁটা', 'walk'], '立': ['দাঁড়ানো', 'stand'], '衣': ['পোশাক', 'clothing'], '足': ['পা', 'foot'], '礻': ['ধর্ম/প্রদর্শন (示)', 'spirit/show (示)'], '止': ['থামা', 'stop'], '穴': ['গর্ত, গুহা', 'cave'], '巾': ['কাপড়', 'cloth'], '田': ['খেত', 'field'], '月': ['চাঁদ', 'moon'], '雨': ['বৃষ্টি', 'rain'], '门': ['দরজা', 'door'], '饣': ['খাবার (食)', 'food (食)'], '犭': ['পশু', 'animal'], '马': ['ঘোড়া', 'horse'], '鸟': ['পাখি', 'bird'], '鱼': ['মাছ', 'fish'], '山': ['পাহাড়', 'mountain'], '疒': ['অসুখ', 'sickness'], '衤': ['পোশাক (衣)', 'clothing (衣)'], '水': ['পানি', 'water'], '金': ['সোনা, ধাতু', 'gold, metal'], '言': ['কথা', 'speech'], '食': ['খাবার', 'food'], '小': ['ছোট', 'small'] };
+  let radSel = null;
+  function radicals() { const ws = W(), cnt = {}; ws.forEach(w => { if (w[6]) (cnt[w[6]] = cnt[w[6]] || []).push(w); }); const top = Object.keys(cnt).filter(r => RAD[r]).sort((a, b) => cnt[b].length - cnt[a].length);
+    $('#radGrid').innerHTML = top.map(r => `<button class="rad${r === radSel ? ' on' : ''}" data-r="${esc(r)}"><b>${esc(r)}</b><small>${esc(T(RAD[r][0], RAD[r][1]))}</small><i>${bn(cnt[r].length)}</i></button>`).join('');
+    $('#radGrid').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; radSel = b.dataset.r; [...$('#radGrid').children].forEach(x => x.classList.toggle('on', x === b)); show(); A().react(true, true); };
+    const show = () => { if (!radSel) { $('#radList').innerHTML = `<div class="empty">${T('ওপরের একটা রেডিকেলে চাপো', 'Tap a radical above')}</div>`; return; } const L = cnt[radSel].sort((a, b) => a[0] - b[0]);
+      $('#radList').innerHTML = `<div class="card"><b style="font-size:30px">${esc(radSel)}</b> = ${esc(T(RAD[radSel][0], RAD[radSel][1]))} · ${bn(L.length)} ${T('শব্দ', 'words')}<p class="keys">${T('এই অংশটা দেখলেই অর্থের ইঙ্গিত পাবে — যেমন 氵 থাকলে প্রায়ই পানির সাথে সম্পর্ক (河 নদী, 洗 ধোয়া)। শব্দে চাপলে বিস্তারিত।', 'This part hints at the meaning — e.g. 氵 usually relates to water (河 river, 洗 wash). Tap a word for details.')}</p></div><div class="h3grid">${L.map(w => `<button class="h3w" data-h="${esc(w[1])}"><b>${esc(w[1])}</b><span>${cpy(w[2])}</span><small>${esc(meaning(w))}</small><i>HSK ${bn(w[0])}</i></button>`).join('')}</div>`;
+      $('#radList').onclick = e => { const b = e.target.closest('.h3w'); if (b) A().openWord(b.dataset.h); }; };
+    show(); }
+
+  // ---------------- চীনে জীবন ----------------
+  let chI = 0, playing = null;
+  function china() { const C = window.HSK_CHINA || []; tabs($('#chTabs'), C.map((c, i) => [i, c.e + ' ' + T(c.bn, c.en)]), chI, v => { chI = +v; draw(); });
+    const draw = () => { const c = C[chI]; $('#chBox').innerHTML = `<div class="card"><h2 style="margin:0">${c.e} ${esc(c.t)} · ${esc(T(c.bn, c.en))}</h2><p class="keys">${esc(T(c.scene[0], c.scene[1]))}</p><div class="bar"><button class="btn pri" id="chAll">▶ ${T('পুরোটা শোনো', 'Play all')}</button><button class="btn" id="chShadow">🗣 ${T('শ্যাডোয়িং', 'Shadowing')}</button><button class="btn" id="chHide">${T('পিনইন লুকাও', 'Hide pinyin')}</button></div></div><div id="chLines">${c.lines.map((l, i) => `<div class="chl" data-i="${i}"><span class="who">${esc(l[0])}</span><div><div class="zh">${esc(l[1])}</div><div class="py">${cpy(l[2])}</div><div class="tr">${esc(T(l[3], l[4]))}</div></div></div>`).join('')}</div><div class="card"><b>💡 ${T('জেনে রাখো', 'Good to know')}</b><ul>${c.tips.map(x => `<li>${esc(T(x[0], x[1]))}</li>`).join('')}</ul></div>`;
+      const lines = [...$('#chLines').children];
+      $('#chLines').onclick = e => { const r = e.target.closest('.chl'); if (!r) return; lines.forEach(x => x.classList.remove('on')); r.classList.add('on'); say(c.lines[+r.dataset.i][1]); };
+      const play = gap => { if (playing) { playing = null; return; } let i = 0; playing = {}; const me = playing; const step = () => { if (me !== playing || !$('#chLines') || i >= lines.length) { playing = null; lines.forEach(x => x.classList.remove('on')); return; } lines.forEach(x => x.classList.remove('on')); lines[i].classList.add('on'); lines[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const text = c.lines[i][1]; i++; const ok = A().speak(text, 'zh-CN', () => setTimeout(step, gap ? 700 + text.length * 260 : 350)); if (ok === false) setTimeout(step, 1200 + text.length * 200); }; step(); };
+      $('#chAll').onclick = () => play(false); $('#chShadow').onclick = () => play(true);
+      $('#chHide').onclick = () => { $('#chLines').classList.toggle('nopy'); }; };
+    draw(); }
+
+  // ---------------- মডেল টেস্ট ----------------
+  let M = null;
+  function mock() { const box = $('#mkBox'); tabs($('#mkTabs'), [1, 2, 3, 4, 5, 6].map(l => [l, 'HSK ' + bn(l)]), M ? M.l : 1, v => start(+v));
+    if (!M) box.innerHTML = `<div class="card"><p>${T('আসল HSK-এর মতো তিন ভাগ: 🎧 শোনা, 📖 পড়া, ✍️ বাক্য সাজানো — মোট ৩০ প্রশ্ন, ২০ মিনিট। ৬০%-এর বেশি পেলে পাস (আসল পরীক্ষাতেও মোটামুটি ৬০% লাগে)।', 'Three parts like the real HSK: 🎧 listening, 📖 reading, ✍️ sentence order — 30 questions in 20 minutes. Pass at 60% (roughly the real pass mark).')}</p><p class="keys">${T('এটা অনুশীলনের জন্য বানানো — আসল পরীক্ষার প্রশ্নের ধরন ও সংখ্যা আলাদা।', 'This is practice only — the real exam’s question types and counts differ.')}</p><button class="btn pri" id="mkGo">${T('শুরু করো', 'Start')}</button></div>`;
+    if (!M) $('#mkGo').onclick = () => start(1); }
+  function start(l) { const ws = W().filter(w => w[0] <= l), lvW = W().filter(w => w[0] === l), S = (window.HSK_SENTENCES || []).filter(s => s[0] <= l);
+    const qs = []; for (let i = 0; i < 10; i++) { const w = lvW[Math.random() * lvW.length | 0]; qs.push({ k: 'listen', w, o: shuffle([w].concat(shuffle(ws.filter(x => x !== w)).slice(0, 3))) }); }
+    for (let i = 0; i < 10; i++) { const w = lvW[Math.random() * lvW.length | 0]; qs.push({ k: 'read', w, o: shuffle([w].concat(shuffle(ws.filter(x => x !== w)).slice(0, 3))) }); }
+    for (let i = 0; i < 10 && S.length; i++) { const s = S[Math.random() * S.length | 0]; if (s[1].length < 2) { i--; continue; } qs.push({ k: 'order', s, o: shuffle(s[1].map((c, j) => j)) }); }
+    M = { l, qs, i: 0, ok: [0, 0, 0], end: Date.now() + 20 * 60e3, ans: [] }; q(); tick(); }
+  function tick() { if (!M || !$('#mkTime')) return; const s = Math.max(0, Math.round((M.end - Date.now()) / 1000)); $('#mkTime').textContent = '⏱ ' + bn(Math.floor(s / 60)) + ':' + bn(String(s % 60).padStart(2, '0')); if (s <= 0) return finish(); setTimeout(tick, 1000); }
+  function q() { const box = $('#mkBox'); if (M.i >= M.qs.length) return finish(); const Q = M.qs[M.i], sec = { listen: '🎧 ' + T('শোনা', 'Listening'), read: '📖 ' + T('পড়া', 'Reading'), order: '✍️ ' + T('বাক্য সাজাও', 'Sentence order') }[Q.k];
+    let body = '';
+    if (Q.k === 'listen') body = `<p>${T('শুনে সঠিক অর্থ বাছো', 'Listen and choose the meaning')}</p><button class="btn" id="mkSay">🔊 ${T('আবার শোনো', 'Play again')}</button>`;
+    if (Q.k === 'read') body = `<div style="font-size:54px">${esc(Q.w[1])}</div><p>${T('এর অর্থ কী?', 'What does it mean?')}</p>`;
+    if (Q.k === 'order') { Q.pick = []; body = `<p>${T('খণ্ডগুলো সঠিক ক্রমে চাপো', 'Tap the chunks in the right order')}</p><p class="keys">${esc(T(Q.s[4], Q.s[3].join(' ')))}</p><div id="mkPick" style="min-height:52px;font-size:28px"></div>`; }
+    box.innerHTML = `<div class="card" style="text-align:center"><div class="bar" style="justify-content:space-between"><span>${sec} · ${bn(M.i + 1)}/${bn(M.qs.length)}</span><b id="mkTime"></b></div>${body}<div id="mkO" style="display:grid;gap:8px;margin-top:10px"></div></div>`;
+    const O = $('#mkO');
+    if (Q.k !== 'order') { Q.o.forEach((o, i) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = meaning(o); b.onclick = () => { const good = o === Q.w; if (good) M.ok[Q.k === 'listen' ? 0 : 1]++; M.ans.push([Q, good]); M.i++; q(); }; O.appendChild(b); }); if (Q.k === 'listen') { say(Q.w[1]); $('#mkSay').onclick = () => say(Q.w[1]); } }
+    else { O.style.gridTemplateColumns = 'repeat(auto-fill,minmax(90px,1fr))'; Q.o.forEach(j => { const b = document.createElement('button'); b.className = 'btn'; b.style.fontSize = '22px'; b.textContent = Q.s[1][j]; b.onclick = () => { Q.pick.push(j); b.disabled = true; $('#mkPick').textContent = Q.pick.map(x => Q.s[1][x]).join(''); if (Q.pick.length === Q.s[1].length) { const good = Q.pick.every((x, k) => Q.s[1][x] === Q.s[1][k]); if (good) M.ok[2]++; M.ans.push([Q, good]); setTimeout(() => { M.i++; q(); }, 500); } }; O.appendChild(b); }); }
+    tick(); }
+  function finish() { if (!M) return; const box = $('#mkBox'), n = [10, 10, M.qs.length - 20], tot = M.ok.reduce((a, b) => a + b, 0), pct = Math.round(tot / M.qs.length * 100), pass = pct >= 60;
+    const wrong = M.ans.filter(a => !a[1] && a[0].w).map(a => a[0].w);
+    box.innerHTML = `<div class="card" style="text-align:center"><h2>${pass ? '🎉 ' + T('পাস!', 'Pass!') : '💪 ' + T('আরেকটু অনুশীলন', 'Keep practising')}</h2><div style="font-size:42px;font-weight:800">${bn(pct)}%</div><p>🎧 ${bn(M.ok[0])}/${bn(n[0])} · 📖 ${bn(M.ok[1])}/${bn(n[1])} · ✍️ ${bn(M.ok[2])}/${bn(n[2])}</p>${wrong.length ? `<p><b>${T('যেগুলো ভুল হয়েছে:', 'Words you missed:')}</b></p><div class="h3grid">${wrong.map(w => `<button class="h3w" data-h="${esc(w[1])}"><b>${esc(w[1])}</b><span>${cpy(w[2])}</span><small>${esc(meaning(w))}</small></button>`).join('')}</div>` : ''}<button class="btn pri" id="mkAgain">${T('আবার দাও', 'Try again')}</button></div>`;
+    box.onclick = e => { const b = e.target.closest('.h3w'); if (b) A().openWord(b.dataset.h); }; $('#mkAgain').onclick = () => start(M.l); react(pass); const l = M.l; M = null; M = { l, qs: [], i: 0, ok: [0, 0, 0], end: 0, ans: [], done: 1 }; }
+
+  // ---------------- লিখে শেখো ----------------
+  let wrW = null, wrLv = 1, strokes = [];
+  function write() { tabs($('#wrTabs'), [1, 2, 3, 4, 5, 6].map(l => [l, 'HSK ' + bn(l)]), wrLv, v => { wrLv = +v; pick(); }); if (!wrW) pick(); else draw(); }
+  function pick() { const L = W().filter(w => w[0] === wrLv && [...w[1]].length <= 2); wrW = L[Math.random() * L.length | 0]; strokes = []; draw(); say(wrW[1]); }
+  function draw() { const box = $('#wrBox'), chars = [...wrW[1]];
+    box.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:22px">${cpy(wrW[2])} · ${esc(meaning(wrW))}</div><div class="bar" style="justify-content:center"><button class="btn" id="wrSay">🔊</button><button class="btn" id="wrGuide">${T('ছায়া লুকাও/দেখাও', 'Hide/show guide')}</button><button class="btn" id="wrClr">${T('মুছে ফেলো', 'Clear')}</button><button class="btn pri" id="wrChk">${T('মিলিয়ে দেখো', 'Check')}</button><button class="btn" id="wrNext">${T('পরেরটা', 'Next')}</button></div><canvas id="wrC" style="width:min(92vw,${chars.length * 300}px);aspect-ratio:${chars.length}/1;touch-action:none;background:#fffdf7;border:2px solid var(--line, #ddd);border-radius:16px"></canvas><div id="wrR" style="font-size:20px;min-height:30px"></div><p class="keys">${T('লেখার নিয়ম: ওপর থেকে নিচে, বাঁ থেকে ডানে; আগে আড়াআড়ি (一) তারপর খাড়া (丨); আগে বাইরের ঘর, তারপর ভেতর, শেষে ঘর বন্ধ (国)। ধূসর ছায়ার ওপর আঙুল দিয়ে লেখো।', 'Stroke rules: top to bottom, left to right; horizontal before vertical; outside before inside, close the box last (国). Trace over the grey guide with your finger.')}</p></div>`;
+    const cv = $('#wrC'), dpr = Math.min(2, window.devicePixelRatio || 1), Wd = chars.length * 300, H = 300; cv.width = Wd * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr); let guide = true, cur = null;
+    const font = '"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei","KaiTi",sans-serif';
+    const paint = () => { g.clearRect(0, 0, Wd, H); g.strokeStyle = '#f1c0c0'; g.setLineDash([6, 6]); g.lineWidth = 1; for (let i = 0; i < chars.length; i++) { const x = i * 300; g.strokeRect(x + 4, 4, 292, 292); g.beginPath(); g.moveTo(x + 150, 4); g.lineTo(x + 150, 296); g.moveTo(x + 4, 150); g.lineTo(x + 296, 150); g.stroke(); } g.setLineDash([]);
+      if (guide) { g.fillStyle = 'rgba(0,0,0,.12)'; g.font = `240px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; chars.forEach((c, i) => g.fillText(c, i * 300 + 150, 160)); }
+      g.strokeStyle = '#1d2340'; g.lineWidth = 14; g.lineCap = g.lineJoin = 'round'; strokes.forEach(s => { g.beginPath(); s.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); }); };
+    const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * Wd, (e.clientY - r.top) / r.height * H]; };
+    cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); cur = [pos(e)]; strokes.push(cur); paint(); };
+    cv.onpointermove = e => { if (!cur) return; cur.push(pos(e)); paint(); };
+    cv.onpointerup = cv.onpointercancel = () => { cur = null; };
+    $('#wrSay').onclick = () => say(wrW[1]); $('#wrGuide').onclick = () => { guide = !guide; paint(); }; $('#wrClr').onclick = () => { strokes = []; paint(); $('#wrR').textContent = ''; }; $('#wrNext').onclick = pick;
+    $('#wrChk').onclick = () => { if (!strokes.length) return; const oc = document.createElement('canvas'); oc.width = Wd; oc.height = H; const o = oc.getContext('2d'); o.fillStyle = '#000'; o.font = `240px ${font}`; o.textAlign = 'center'; o.textBaseline = 'middle'; chars.forEach((c, i) => o.fillText(c, i * 300 + 150, 160));
+      const gl = o.getImageData(0, 0, Wd, H).data, uc = document.createElement('canvas'); uc.width = Wd; uc.height = H; const u = uc.getContext('2d'); u.strokeStyle = '#000'; u.lineWidth = 14; u.lineCap = u.lineJoin = 'round'; strokes.forEach(s => { u.beginPath(); s.forEach((p, i) => i ? u.lineTo(p[0], p[1]) : u.moveTo(p[0], p[1])); u.stroke(); });
+      const ud = u.getImageData(0, 0, Wd, H).data, near = (d, x, y, r) => { for (let dy = -r; dy <= r; dy += 3) for (let dx = -r; dx <= r; dx += 3) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < Wd && yy < H && d[(yy * Wd + xx) * 4 + 3] > 100) return true; } return false; };
+      let inGl = 0, uTot = 0, glTot = 0, cov = 0; for (let y = 0; y < H; y += 3) for (let x = 0; x < Wd; x += 3) { const i = (y * Wd + x) * 4, a = ud[i + 3] > 100, b = gl[i + 3] > 100; if (a) { uTot++; if (near(gl, x, y, 9)) inGl++; } if (b) { glTot++; if (near(ud, x, y, 12)) cov++; } }
+      const prec = uTot ? inGl / uTot : 0, rec = glTot ? cov / glTot : 0, score = Math.round(100 * (2 * prec * rec) / (prec + rec || 1));
+      $('#wrR').innerHTML = `${score >= 70 ? '🎉' : score >= 45 ? '🙂' : '✏️'} ${T('মিল', 'Match')}: <b>${bn(score)}%</b> <span class="keys">(${T('ছায়ার ভেতরে', 'on the guide')} ${bn(Math.round(prec * 100))}% · ${T('অক্ষর ঢেকেছে', 'covered')} ${bn(Math.round(rec * 100))}%)</span>`; react(score >= 60); };
+    paint(); }
+
+  const SHOW = { hsk3, radicals, china, mock, write };
+  window.EXTRA = { views: Object.keys(SHOW), show(v) { if (playing) playing = null; SHOW[v] && SHOW[v](); } };
+  addEventListener('hashchange', () => { playing = null; });
+})();
+
+</script>
 <script>/* js/app.js */
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -6920,7 +7210,7 @@ function openWord(h){const w=byH[h];if(!w)return;const c=srs[h];
   $$('#dlgBody .fam button[data-h]').forEach(b=>b.onclick=()=>openWord(b.dataset.h))}
 $('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
 // ---------- router ----------
-function route(){let v=location.hash.slice(1)||'home';const LV2=['sounds','grammar','stories','methods'];if(!['home','pinyin','english','review','quiz','sentence','words',...LV2].includes(v))v='home';
+function route(){let v=location.hash.slice(1)||'home';const LV2=['sounds','grammar','stories','methods'],EX=window.EXTRA?EXTRA.views:[];if(!['home','pinyin','english','review','quiz','sentence','words',...LV2,...EX].includes(v))v='home';
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
   $$('.view').forEach(s=>s.classList.remove('on'));
   const id=v==='pinyin'||v==='english'?'v-type':'v-'+v;$('#'+id).classList.add('on');
@@ -6932,6 +7222,7 @@ function route(){let v=location.hash.slice(1)||'home';const LV2=['sounds','gramm
   if(v==='sentence'&&!SS.list.length)startSent();
   if(v==='words'&&!D.res.length)searchWords();
   if(LV2.includes(v)&&window.LEARN)LEARN.show(v);
+  if(EX.includes(v))EXTRA.show(v);
   scrollTo(0,0)}
 addEventListener('hashchange',route);
 window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header()};
