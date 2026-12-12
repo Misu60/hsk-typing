@@ -22,6 +22,9 @@
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
+### 📝 New: Full HSK 1–6 exams in three difficulty levels
+Mock exams follow the real HSK 2.0 structure — listening, reading, and (HSK 3–6) writing; each section out of 100, pass 120/200 or 180/300. Choose **Easy** (40% of the questions, extra time, unlimited replays, pinyin), **Intermediate** (70%, audio twice) or **Hard** (full question count, less than real time, audio once, no pinyin, look-alike options, 20% next-level words). Question types include word and sentence listening, true/false, dialogues, fill-in-the-blank, spot the correct sentence, sentence and passage ordering and character choice. You get a score report, a review of every answer with audio, and a history of attempts. Questions are generated fresh from the app’s word and sentence bank (official papers are copyrighted).
+
 ### 🏮 New: History of Chinese characters & a cleaner menu
 - **Script history:** tap a dynasty (Xia → Shang → Zhou → Qin → Han → … → PRC) to see that era’s script — oracle bone, bronze, small seal (Li Si’s standard), clerical, regular, simplified — and key events (Cangjie legend, Shuowen Jiezi, movable type, Kangxi Dictionary, pinyin 1958).
 - **Pictures to characters:** 26 pictographs shown as the real thing → an animated ancient-style sketch (the app’s own approximation, with a Wiktionary link to real ancient forms) → today’s character, plus 12 compound characters (休 = person + tree).
@@ -101,6 +104,9 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
+
+### 📝 নতুন: HSK ১–৬ পূর্ণ পরীক্ষা, তিন ধাপে
+আসল HSK ২.০-এর গঠনে — শোনা, পড়া আর (HSK ৩–৬-এ) লেখা; প্রতিটা অংশ ১০০, পাস ১২০/২০০ বা ১৮০/৩০০। **সাধারণ** (৪০% প্রশ্ন, বেশি সময়, অডিও যতবার খুশি, পিনইন), **মোটামুটি কঠিন** (৭০%, অডিও দুবার) আর **একেবারে হার্ড** (পুরো প্রশ্নসংখ্যা, আসলের চেয়ে কম সময়, অডিও একবার, পিনইন নেই, কাছাকাছি দেখতে বিকল্প, ২০% পরের লেভেলের শব্দ)। শেষে নম্বরপত্র, প্রতিটা উত্তরের ব্যাখ্যা ও অডিও, আর আগের ফলাফলের তালিকা। প্রশ্ন প্রতিবার অ্যাপের শব্দ ও বাক্য-ভান্ডার থেকে নতুন করে তৈরি হয় (আসল প্রশ্নপত্র কপিরাইটযুক্ত)।
 
 ### 🏮 নতুন: অক্ষরের ইতিহাস আর সাজানো মেনু
 - **লিপির ইতিহাস:** একটা রাজবংশে চাপো (শিয়া → শাং → চৌ → ছিন → হান → … → গণচীন) — সেই যুগের লিপি (ওরাকল হাড়, ব্রোঞ্জ, লি সি-র ছোট সিল, কেরানি, নিয়মিত, সরলীকৃত) আর বড় ঘটনা (ছাংজিয়ের কিংবদন্তি, শুওয়েন জিয়েজি, চলমান টাইপ, খাংশি অভিধান, ১৯৫৮-র পিনইন)।
