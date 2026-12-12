@@ -17,7 +17,11 @@
   const toneOf = s => { const m = s.normalize('NFD').match(/[̄́̌̀]/); return m ? { '̄': 1, '́': 2, '̌': 3, '̀': 4 }[m[0]] : 5; };
   const cpy = p => p.split(/(\s+)/).map(w => /\s/.test(w) ? w : `<span class="t${toneOf(w)}">${esc(w)}</span>`).join('');
   const playBtn = (text, label) => `<button class="say" data-say="${esc(text)}" aria-label="শোনো">🔊${label ? ' ' + label : ''}</button>`;
-  document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { say(b.dataset.say); b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 600); } });
+  // টোনযুক্ত পিনইন → সংখ্যা (mǎ → ma3), যাতে সিলেবলের আসল রেকর্ডিং বাজানো যায়
+  const TMK = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ', TBASE = 'aaaaeeeeiiiioooouuuuvvvv';
+  const numPy = p => { let t = 5, r = ''; for (const ch of (p || '').toLowerCase()) { const k = TMK.indexOf(ch); if (k >= 0) { r += TBASE[k]; t = k % 4 + 1; } else r += ch === 'ü' ? 'v' : ch; } r = r.replace(/[^a-z]/g, ''); return r ? r + t : ''; };
+  const sayPy = (py, txt, cb) => (py && window.VOICE && VOICE.py && VOICE.py(py, cb)) || say(txt, cb);
+  document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { if (b.dataset.py) sayPy(b.dataset.py, b.dataset.say); else say(b.dataset.say); b.classList.add('pulse'); setTimeout(() => b.classList.remove('pulse'), 600); } });
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function tabs(el, items, cur, onpick) {
     el.innerHTML = items.map(([v, t]) => `<button data-v="${v}" class="${v === cur ? 'on' : ''}">${t}</button>`).join('');
@@ -53,8 +57,8 @@
     const P = window.PINYIN, c = P.GRID[k]; if (!c) return;
     const [I, F] = k.split('|'), ig = P.INIT.find(x => x[0] === I), fg = P.FIN.find(x => x[0] === F);
     $('#pyDet').innerHTML = `<div class="pyDetRow"><div><div class="pyBig">${esc(c[0])}</div><div class="keys">${esc(I || 'Ø')} (${esc(ig ? ig[1] : '')}) + ${esc(F)} (${esc(fg ? fg[1] : '')})</div></div>
-      <div class="toneBtns">${c[1].map((t, i) => t ? `<button class="tb t${i + 1}" data-say="${esc(t[1])}"><b>${esc(t[0])}</b><span class="zh">${esc(t[1])}</span><small>${i + 1}ম টোন</small></button>` : `<button class="tb off" disabled><b>—</b><small>${i + 1}ম টোন নেই</small></button>`).join('')}</div></div>`;
-    if (play) { const seq = c[1].filter(Boolean).map(t => t[1]); let i = 0; const next = () => { if (i < seq.length) say(seq[i++], () => setTimeout(next, 250)); }; next(); }
+      <div class="toneBtns">${c[1].map((t, i) => t ? `<button class="tb t${i + 1}" data-say="${esc(t[1])}" data-py="${numPy(t[0])}"><b>${esc(t[0])}</b><span class="zh">${esc(t[1])}</span><small>${i + 1}ম টোন</small></button>` : `<button class="tb off" disabled><b>—</b><small>${i + 1}ম টোন নেই</small></button>`).join('')}</div></div>`;
+    if (play) { const seq = c[1].filter(Boolean); let i = 0; const next = () => { if (i < seq.length) { const q = seq[i++]; sayPy(numPy(q[0]), q[1], () => setTimeout(next, 250)); } }; next(); }
   }
   function toneLesson() {
     const T = [[1, 'mā', '妈', 'মা', 'উঁচু ও সমান — গান ধরে রাখার মতো "আ———"', '5-5'], [2, 'má', '麻', 'শণ/অবশ', 'নিচ থেকে উপরে — বাংলায় অবাক হয়ে "কী?"', '3-5'], [3, 'mǎ', '马', 'ঘোড়া', 'নেমে আবার একটু ওঠে — "আচ্ছা…" দ্বিধার সুরে; দ্রুত বললে শুধু নিচু থাকে', '2-1-4'], [4, 'mà', '骂', 'বকা দেওয়া', 'উঁচু থেকে ঝপ করে নামে — রেগে "না!"', '5-1'], [5, 'ma', '吗', 'প্রশ্নসূচক', 'হালকা, ছোট, চিহ্ন ছাড়া (নিউট্রাল টোন)', '']];
@@ -62,7 +66,7 @@
     const paths = { 1: 'M0,' + y(5) + ' L80,' + y(5), 2: 'M0,' + y(3) + ' L80,' + y(5), 3: 'M0,' + y(2) + ' Q35,' + (y(1) + 18) + ' 50,' + y(1) + ' T80,' + y(4), 4: 'M0,' + y(5) + ' L80,' + y(1) };
     const svg = `<svg viewBox="0 0 ${W} ${H}" class="toneSvg" role="img" aria-label="চার টোনের সুরের রেখা">${[1, 2, 3, 4, 5].map(v => `<line x1="0" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${W - 4}" y="${y(v) - 3}" text-anchor="end" class="gt">${bn(v)}</text>`).join('')}${[1, 2, 3, 4].map(t => `<g transform="translate(${xs[t - 1]},0)"><path d="${paths[t]}" class="tl t${t}s"/><text x="40" y="${H - 2}" text-anchor="middle" class="gt2 t${t}">${t}ম</text></g>`).join('')}<circle cx="${xs[4] + 40}" cy="${y(3)}" r="6" class="t5f"/><text x="${xs[4] + 40}" y="${H - 2}" text-anchor="middle" class="gt2 t5">হালকা</text></svg>`;
     return `<p class="sub">চীনা ভাষায় একই উচ্চারণ ভিন্ন সুরে বললে অর্থ বদলে যায়। ১ (নিচু) থেকে ৫ (উঁচু) — কণ্ঠের উচ্চতা।</p>
-    <div class="card">${svg}<div class="toneRows">${T.map(t => `<div class="toneRow"><button class="tb t${t[0]}" data-say="${t[2]}"><b>${t[1]}</b><span class="zh">${t[2]}</span></button><div><b>${t[0] < 5 ? bn(t[0]) + 'ম টোন' : 'নিউট্রাল টোন'}</b> <span class="keys">${t[5] ? 'উচ্চতা ' + bn(t[5]) : ''}</span><div>${esc(t[4])}</div><div class="keys">${t[2]} = ${esc(t[3])}</div></div></div>`).join('')}</div>
+    <div class="card">${svg}<div class="toneRows">${T.map(t => `<div class="toneRow"><button class="tb t${t[0]}" data-say="${t[2]}" data-py="${numPy(t[1])}"><b>${t[1]}</b><span class="zh">${t[2]}</span></button><div><b>${t[0] < 5 ? bn(t[0]) + 'ম টোন' : 'নিউট্রাল টোন'}</b> <span class="keys">${t[5] ? 'উচ্চতা ' + bn(t[5]) : ''}</span><div>${esc(t[4])}</div><div class="keys">${t[2]} = ${esc(t[3])}</div></div></div>`).join('')}</div>
     <p class="bnS" style="margin-top:12px">মনে রাখার বাক্য: <span class="zh">妈妈骂马吗？</span> ${cpy('Māma mà mǎ ma?')} — মা কি ঘোড়াকে বকছেন? ${playBtn('妈妈骂马吗？')}</p></div>
     <h2>টোন পরিবর্তনের নিয়ম (Tone sandhi)</h2>
     <div class="gCards">

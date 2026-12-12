@@ -22,6 +22,12 @@
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
+### 🔊 Real human pronunciation (new)
+- **7,496 HSK words** and **all 1,679 syllables in every tone** are recorded by native speakers, not robot voices — they play even on phones without a Chinese text-to-speech voice. Recordings: [audio-cmn](https://github.com/hugolpz/audio-cmn) (CC BY-SA), cleaned and loudness-boosted for phone speakers.
+- Words without a recording are built from syllables with **tone-change rules** (3+3 → 2+3, 一, 不).
+- **Tap any Chinese character anywhere** → a pronunciation card: big character, colour-coded pinyin, an **animated tone curve** (Chao’s 5-level pitch), 🐢 slow mode, syllable-by-syllable playback.
+- The 🔊 button now toggles mute with a clear “sound on” chime.
+
 ### Features
 | Mode | What it does |
 |---|---|
@@ -87,6 +93,12 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
+
+### 🔊 মানুষের কণ্ঠে আসল উচ্চারণ (নতুন)
+- **৭,৪৯৬টি HSK শব্দ** আর **চার টোনসহ সব ১,৬৭৯টি সিলেবল** চীনা ভাষাভাষী মানুষের কণ্ঠে রেকর্ড করা — যন্ত্রের কণ্ঠ নয়। ফোনে চীনা ভয়েস না থাকলেও বাজে। উৎস: [audio-cmn](https://github.com/hugolpz/audio-cmn) (CC BY-SA), ফোনের স্পিকারের জন্য জোরালো ও পরিষ্কার করা।
+- রেকর্ডিং নেই এমন শব্দ সিলেবল জুড়ে বলা হয়, **টোন-বদলের নিয়ম** মেনে (৩+৩ → ২+৩, 一, 不)।
+- **যেকোনো চীনা অক্ষরে ট্যাপ করো** → উচ্চারণ কার্ড: বড় অক্ষর, রঙিন পিনইন, **টোনের রেখার অ্যানিমেশন**, 🐢 ধীরে শোনা, আলাদা করে শোনা।
+- 🔊 বোতামে চাপলে সাউন্ড চালু/বন্ধ হয়, চালু হলে “টিং-টিং” শব্দ আর 你好।
 
 ### কী কী আছে
 

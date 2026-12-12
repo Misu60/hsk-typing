@@ -120,11 +120,14 @@
     bad: () => [[64, 0, .24, .5, 'soft', -2], [60, .17, .3, .45, 'soft', -1], [67, .52, .3, .22], [72, .64, .55, .26]],
     // পাঠ শেষ
     finish: () => [[72, 0, .5, .45], [76, .14, .5, .45], [79, .28, .5, .45], [84, .42, .5, .5], [81, .62, .4, .4], [84, .76, .4, .45], [88, .92, .9, .5], [60, 1, 1.8, .2], [67, 1, 1.8, .2], [72, 1, 1.8, .2], [76, 1, 1.8, .18]],
+    // সাউন্ড চালু: উজ্জ্বল উঠতি “টিং-টিং!” · বন্ধ: নরম নেমে যাওয়া
+    on: () => [[72, 0, .18, .45], [79, .09, .18, .45], [84, .18, .45, .5], [96, .24, .35, .12]],
+    off: () => [[79, 0, .16, .35, 'soft'], [72, .1, .3, .3, 'soft', -2]],
     silent: () => [[60, 0, .05, 0]]
   };
   const cache = {}; let lastErr = '';
   const snd = (name, c) => { const k = name + (c || 0); return cache[k] || (cache[k] = render(RECIPES[name](c || 0))); };
-  function play(name, c) { const ok = OUT.play(snd(name, c)); if (!ok) lastErr = 'audio-failed'; return ok; }
+  function play(name, c) { if (window.HSK_MUTED) return true; const ok = OUT.play(snd(name, c)); if (!ok) lastErr = 'audio-failed'; return ok; }
   function unlock() { OUT.unlock(); }
   setTimeout(() => { ['good', 'bad', 'fanfare', 'finish'].forEach(n => snd(n, 1)); }, 300); // আগে থেকে তৈরি রাখা
   const SOUNDS = {
