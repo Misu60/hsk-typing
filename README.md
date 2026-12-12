@@ -22,6 +22,9 @@
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
+### 📲 Install it like an app
+Open the website in any browser and tap the **📲 Install app** button (bottom right). Chrome, Edge, Samsung Internet and Opera install in one tap; for iPhone/iPad, Firefox, Mac Safari and in-app browsers (WeChat, Facebook) the app shows step-by-step instructions. Once installed it opens full-screen from the home screen, works offline, and long-pressing the icon gives shortcuts.
+
 ### 📝 New: Full HSK 1–6 exams in three difficulty levels
 Mock exams follow the real HSK 2.0 structure — listening, reading, and (HSK 3–6) writing; each section out of 100, pass 120/200 or 180/300. Choose **Easy** (40% of the questions, extra time, unlimited replays, pinyin), **Intermediate** (70%, audio twice) or **Hard** (full question count, less than real time, audio once, no pinyin, look-alike options, 20% next-level words). Question types include word and sentence listening, true/false, dialogues, fill-in-the-blank, spot the correct sentence, sentence and passage ordering and character choice. You get a score report, a review of every answer with audio, and a history of attempts. Questions are generated fresh from the app’s word and sentence bank (official papers are copyrighted).
 
@@ -104,6 +107,9 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
+
+### 📲 অ্যাপের মতো ইনস্টল করো
+যেকোনো ব্রাউজারে ওয়েবসাইট খুলে নিচে ডানে **📲 অ্যাপ হিসেবে ইনস্টল** বোতামে চাপো। Chrome, Edge, Samsung Internet, Opera-তে এক চাপে ইনস্টল হয়; iPhone/iPad, Firefox, Mac Safari আর WeChat-Facebook-এর ভেতরের ব্রাউজারে ধাপে ধাপে নির্দেশনা দেখায়। ইনস্টলের পর হোম স্ক্রিন থেকে পুরো পর্দায় খোলে, নেট ছাড়াও চলে, আর আইকনে চেপে ধরলে শর্টকাট আসে।
 
 ### 📝 নতুন: HSK ১–৬ পূর্ণ পরীক্ষা, তিন ধাপে
 আসল HSK ২.০-এর গঠনে — শোনা, পড়া আর (HSK ৩–৬-এ) লেখা; প্রতিটা অংশ ১০০, পাস ১২০/২০০ বা ১৮০/৩০০। **সাধারণ** (৪০% প্রশ্ন, বেশি সময়, অডিও যতবার খুশি, পিনইন), **মোটামুটি কঠিন** (৭০%, অডিও দুবার) আর **একেবারে হার্ড** (পুরো প্রশ্নসংখ্যা, আসলের চেয়ে কম সময়, অডিও একবার, পিনইন নেই, কাছাকাছি দেখতে বিকল্প, ২০% পরের লেভেলের শব্দ)। শেষে নম্বরপত্র, প্রতিটা উত্তরের ব্যাখ্যা ও অডিও, আর আগের ফলাফলের তালিকা। প্রশ্ন প্রতিবার অ্যাপের শব্দ ও বাক্য-ভান্ডার থেকে নতুন করে তৈরি হয় (আসল প্রশ্নপত্র কপিরাইটযুক্ত)।

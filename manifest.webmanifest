@@ -86,5 +86,107 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "shortcuts": [
+    {
+      "name": "HSK পরীক্ষা",
+      "short_name": "HSK পরীক্ষা",
+      "description": "HSK ১–৬ পূর্ণ পরীক্ষা",
+      "url": "./#exam",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "চাইনিজ টাইপিং",
+      "short_name": "চাইনিজ টাইপিং",
+      "description": "অক্ষর দেখে পিনইন টাইপ",
+      "url": "./#pinyin",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "রিভিউ (SRS)",
+      "short_name": "রিভিউ (SRS)",
+      "description": "ভুলে যাওয়ার আগে রিভিশন",
+      "url": "./#review",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "অক্ষরের ইতিহাস",
+      "short_name": "অক্ষরের ইতিহাস",
+      "description": "汉字-এর জন্মকথা",
+      "url": "./#hanzi",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/narrow-1.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "HSK টাইপিং"
+    },
+    {
+      "src": "screenshots/narrow-2.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "HSK টাইপিং"
+    },
+    {
+      "src": "screenshots/narrow-3.png",
+      "sizes": "1080x2340",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "HSK টাইপিং"
+    },
+    {
+      "src": "screenshots/wide-1.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "HSK টাইপিং"
+    },
+    {
+      "src": "screenshots/wide-2.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "HSK টাইপিং"
+    },
+    {
+      "src": "screenshots/wide-3.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "HSK টাইপিং"
+    }
+  ],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
 }
