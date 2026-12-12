@@ -22,6 +22,14 @@
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
+### 🏮 New: History of Chinese characters & a cleaner menu
+- **Script history:** tap a dynasty (Xia → Shang → Zhou → Qin → Han → … → PRC) to see that era’s script — oracle bone, bronze, small seal (Li Si’s standard), clerical, regular, simplified — and key events (Cangjie legend, Shuowen Jiezi, movable type, Kangxi Dictionary, pinyin 1958).
+- **Pictures to characters:** 26 pictographs shown as the real thing → an animated ancient-style sketch (the app’s own approximation, with a Wiktionary link to real ancient forms) → today’s character, plus 12 compound characters (休 = person + tree).
+- **Six principles (六书)** with a sound-family builder (青 → 清 晴 请 情 睛 精).
+- **Word stories:** 28 words decoded from their parts (电脑 = electric + brain → computer).
+- **Memory tricks** and a place to save your own memory stories.
+- **New menu:** five group buttons (Home · Typing · Practice · Learn · Explore); tap one and a drop-down list appears beneath.
+
 ### 🔊 Real human pronunciation (new)
 - **7,496 HSK words** and **all 1,679 syllables in every tone** are recorded by native speakers, not robot voices — they play even on phones without a Chinese text-to-speech voice. Recordings: [audio-cmn](https://github.com/hugolpz/audio-cmn) (CC BY-SA), cleaned and loudness-boosted for phone speakers.
 - Words without a recording are built from syllables with **tone-change rules** (3+3 → 2+3, 一, 不).
@@ -93,6 +101,14 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
+
+### 🏮 নতুন: অক্ষরের ইতিহাস আর সাজানো মেনু
+- **লিপির ইতিহাস:** একটা রাজবংশে চাপো (শিয়া → শাং → চৌ → ছিন → হান → … → গণচীন) — সেই যুগের লিপি (ওরাকল হাড়, ব্রোঞ্জ, লি সি-র ছোট সিল, কেরানি, নিয়মিত, সরলীকৃত) আর বড় ঘটনা (ছাংজিয়ের কিংবদন্তি, শুওয়েন জিয়েজি, চলমান টাইপ, খাংশি অভিধান, ১৯৫৮-র পিনইন)।
+- **ছবি থেকে অক্ষর:** ২৬টা অক্ষর — আসল জিনিস → প্রাচীন রূপের অ্যানিমেটেড আনুমানিক রেখাচিত্র (আসল নমুনার জন্য উইকশনারির লিংক) → আজকের অক্ষর। সাথে ১২টা যুক্ত অক্ষর (休 = মানুষ + গাছ)।
+- **গঠনের ৬ নিয়ম (六书)** আর শব্দ-পরিবার বানানোর খেলা (青 → 清 晴 请 情 睛 精)।
+- **শব্দের গল্প:** ২৮টা শব্দ টুকরো ধরে (电脑 = বিদ্যুৎ + মস্তিষ্ক → কম্পিউটার)।
+- **মনে রাখার কৌশল** আর নিজের গল্প লিখে রাখার জায়গা।
+- **নতুন মেনু:** ওপরে ৫টা দলের বোতাম (হোম · টাইপিং · অনুশীলন · শেখো · জানো) — চাপলে নিচে ড্রপ-ডাউন তালিকা আসে।
 
 ### 🔊 মানুষের কণ্ঠে আসল উচ্চারণ (নতুন)
 - **৭,৪৯৬টি HSK শব্দ** আর **চার টোনসহ সব ১,৬৭৯টি সিলেবল** চীনা ভাষাভাষী মানুষের কণ্ঠে রেকর্ড করা — যন্ত্রের কণ্ঠ নয়। ফোনে চীনা ভয়েস না থাকলেও বাজে। উৎস: [audio-cmn](https://github.com/hugolpz/audio-cmn) (CC BY-SA), ফোনের স্পিকারের জন্য জোরালো ও পরিষ্কার করা।

@@ -115,7 +115,7 @@
   // ---------- উচ্চারণ কার্ড ----------
   const css = document.createElement('style');
   css.textContent = `.zaCard{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(140%);z-index:80;background:var(--card,#fff);color:var(--ink,#1d2340);border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:14px 16px 12px;width:min(92vw,420px);transition:transform .35s cubic-bezier(.3,1.5,.5,1);border:3px solid #ffd84a}
-.zaCard.on{transform:translateX(-50%) translateY(0)}.zaCard .zaH{font-size:64px;line-height:1.05;text-align:center;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}.zaCard .zaP{text-align:center;font-size:24px;font-weight:800;letter-spacing:1px}
+.zaCard:not(.on){visibility:hidden;transition:transform .3s,visibility 0s .3s}.zaCard.on{transform:translateX(-50%) translateY(0);visibility:visible}.zaCard .zaH{font-size:64px;line-height:1.05;text-align:center;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}.zaCard .zaP{text-align:center;font-size:24px;font-weight:800;letter-spacing:1px}
 .zaCard .zaRow{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}.zaCard button{border:0;border-radius:999px;padding:9px 14px;font-weight:800;font-size:15px;background:#fff3bf;color:#1d2340;cursor:pointer;font-family:inherit}
 .zaCard .zaX{position:absolute;right:10px;top:8px;background:transparent;font-size:20px;padding:4px 8px}.zaCurve{width:100%;max-height:96px;display:block;margin:4px auto}.zaCard .zaM{font-size:13px;text-align:center;opacity:.75;margin-top:4px}
 .zaPulse{animation:zaPulse .5s}@keyframes zaPulse{40%{transform:scale(1.12)}}.zaHit{background:#fff3bf;border-radius:6px;transition:background .6s}
@@ -163,9 +163,9 @@
     if (e.defaultPrevented || card.contains(e.target)) return;
     if (e.target.closest('input,textarea,select,[contenteditable],[data-nosay],.zaCard,canvas')) return;
     const x = e.clientX, y = e.clientY, t0 = Date.now(), el = e.target;
+    const hit = charAt(x, y); if (!hit) return; // ট্যাপের মুহূর্তেই অক্ষর ধরা — পরে পাতা বদলালেও ভুল অক্ষর নয়
     setTimeout(() => {
-      if (lastSpeak >= t0 - 50) return; // অ্যাপ নিজেই উচ্চারণ করেছে — দ্বিগুণ না
-      const hit = charAt(x, y); if (!hit) return;
+      if (lastSpeak >= t0 - 50 || !el.isConnected) return; // অ্যাপ নিজেই উচ্চারণ করেছে, বা পাতা বদলে গেছে
       const whole = clean(el.textContent || ''); let text = hit.ch;
       if (whole.length > 1 && whole.length <= 6 && [...whole].every(c => HAN.test(c)) && whole.includes(hit.ch) && (WORDS.has(whole) || WP[whole])) text = whole;
       const py = pyOf(text); if (!py) { VOICE.speak(text); return; }
