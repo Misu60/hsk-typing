@@ -6,18 +6,19 @@
  * এই ফাইল data/words.js-এর ঠিক পরে আর app.js-এর আগে লোড হতে হবে।
  */
 (function () {
-  var v = 2;
-  try { v = localStorage.getItem('hsk_ver') === '3' ? 3 : 2; } catch (e) {}
-  window.HSK_VER = v;
-  window.HSK_LEVELS = v === 3 ? [1, 2, 3, 4, 5, 6, 7] : [1, 2, 3, 4, 5, 6];
+  var want = 2;
+  try { want = localStorage.getItem('hsk_ver') === '3' ? 3 : 2; } catch (e) {}
+  // আসল সংস্করণ version-swap.js ঠিক করে (3.0 তালিকা সত্যিই লোড হলে তবেই 3)
+  window.HSK_VER = 2; window.HSK_LEVELS = [1, 2, 3, 4, 5, 6];
   window.HSK_LVN = function (l) { var b = ['', '১', '২', '৩', '৪', '৫', '৬', '৭–৯']; return window.HSK_LANG === 'en' ? (l === 7 ? '7–9' : String(l)) : b[l]; };
   window.HSK_SETVER = function (n) { try { localStorage.setItem('hsk_ver', String(n)); } catch (e) {} location.reload(); };
-  if (v === 3) {
-    var ver = (document.querySelector('meta[name="app-version"]') || {}).content || '';
-    document.write('<script src="data/hsk3.js?v=' + ver + '"><\/script><script src="js/version-swap.js?v=' + ver + '"><\/script>');
+  if (want === 3) {
+    var ver = (document.querySelector('meta[name="app-version"]') || {}).content || '', D = 'data/hsk3' + '.js', S = 'js/version-swap' + '.js';
+    document.write('<script src="' + D + '?v=' + ver + '"><\/script><script src="' + S + '?v=' + ver + '"><\/script>');
   }
   // হেডারে সংস্করণ-চিপ
   function chip() {
+    var v = window.HSK_VER;
     var pill = document.querySelector('header .pill'); if (!pill || document.getElementById('verBtn')) return;
     var L = function (bn, en) { return window.HSK_LANG === 'en' ? en : bn; };
     var b = document.createElement('button'); b.id = 'verBtn'; b.className = 'verBtn v' + v; b.setAttribute('data-keep-bn', '');
