@@ -266,6 +266,6 @@ addEventListener('hashchange',route);
 window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,LVS,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header(),dayNum:()=>dayNum(today()),today:()=>today(),days:()=>days,notes:()=>notes};
 fillLevels($('#tLevel'));fillLevels($('#qLevel'));fillLevels($('#sLevel'),1);fillLevels($('#wLevel'),1);
 route();
-if(window.HSK_WORDS&&window.HSK_SENTENCES){W=window.HSK_WORDS;S=window.HSK_SENTENCES;W.forEach(x=>byH[x[1]]=x);$('#totalW').textContent=bnNum(W.length);if(window.HSK_VER===3){const h=$('#v-home h1');if(h)h.innerHTML=`নতুন HSK ৩.০-এর <span id="totalW">${bnNum(W.length)}</span>টি শব্দ — লেভেল ১–৬ বাংলা অর্থসহ, ৭–৯ ইংরেজি অর্থসহ`}route()}
+if(window.HSK_WORDS&&window.HSK_SENTENCES){W=window.HSK_WORDS;S=window.HSK_SENTENCES;W.forEach(x=>byH[x[1]]=x);$('#totalW').textContent=bnNum(W.length);if(window.HSK_VER===3){const h=$('#v-home h1');if(h)h.innerHTML='নতুন HSK ৩.০-এর প্রতিটি শব্দ — পিনইন ও বাংলা অর্থসহ<span id="totalW" hidden></span>'}route()}
 else $('main').insertAdjacentHTML('afterbegin','<div class="card" style="border-color:var(--red)">শব্দ তালিকা লোড হয়নি — data/words.js ও data/sentences.js ফাইল আছে কি না দেখো।</div>');
 }

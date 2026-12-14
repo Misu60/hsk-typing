@@ -19,7 +19,10 @@
   try { if (window.opener) window.opener = null; } catch (e) {}
 
   // ৩) জমা ডেটা যাচাই
-  const PLAIN = new Set(['hsk_ver', 'hsk_live', 'hsk_liveUrl', 'hsk_mt']);
+  const PLAIN = new Set(['hsk_ver', 'hsk_live', 'hsk_liveUrl', 'hsk_mt', 'glab_live', 'glab_liveUrl', 'glab_mt']);
+  const PFX = /^(hsk_|glab_)/;
+  // যেগুলো তালিকা (array) হওয়ার কথা — অন্য আকারের হলে অ্যাপ ভাঙতে পারে, তাই সরানো হয়
+  const ARR = new Set(['glab_fav', 'glab_recent', 'glab_notes', 'glab_hours', 'hsk_myWords', 'hsk_hours']);
   const BAD = new Set(['__proto__', 'constructor', 'prototype']);
   const MAX = 4e6; // একটা চাবিতে সর্বোচ্চ ~৪ MB
   function cleanObj(o, depth) {
@@ -32,12 +35,12 @@
     return dirty;
   }
   function check(k) {
-    if (!k || k.indexOf('hsk_') !== 0) return;
+    if (!k || !PFX.test(k)) return;
     let v; try { v = localStorage.getItem(k); } catch (e) { return; }
     if (v == null) return;
     if (v.length > MAX) { try { localStorage.removeItem(k); } catch (e) {} return; }
     if (PLAIN.has(k)) {
-      if (k === 'hsk_liveUrl' && !/^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(v)) try { localStorage.removeItem(k); } catch (e) {}
+      if (/_liveUrl$/.test(k) && !/^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(v)) try { localStorage.removeItem(k); } catch (e) {}
       if (v.length > 200) try { localStorage.removeItem(k); } catch (e) {}
       return;
     }
@@ -46,6 +49,7 @@
       if (/[<>]/.test(v)) try { localStorage.removeItem(k); } catch (x) {}
       return;
     }
+    if (ARR.has(k) && !Array.isArray(o)) { try { localStorage.removeItem(k); } catch (e) {} return; }
     if (o && typeof o === 'object' && cleanObj(o, 0)) try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {}
   }
   try { for (let i = localStorage.length - 1; i >= 0; i--) check(localStorage.key(i)); } catch (e) {}

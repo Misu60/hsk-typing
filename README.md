@@ -18,7 +18,7 @@
 
 ## 🇬🇧 English
 
-**HSK Typing** is a free, open-source web app for learning Mandarin Chinese, made for **Bangla (Bengali) speakers**. It covers all **4,991 words of HSK levels 1–6** (HSK 2.0). Every word comes with tone-coloured **pinyin**, a **Bangla meaning** and an **English meaning**. You learn by typing, listening and spaced repetition. The interface is in Bangla; the word data is trilingual (Chinese, Bangla, English).
+**HSK Typing** is a free, open-source web app for learning Mandarin Chinese, made for **Bangla (Bengali) speakers**. It covers **every word of HSK levels 1–6** (HSK 2.0 and the new HSK 3.0). Every word comes with tone-coloured **pinyin**, a **Bangla meaning** and an **English meaning**. You learn by typing, listening and spaced repetition. The interface is in Bangla; the word data is trilingual (Chinese, Bangla, English).
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
@@ -120,7 +120,7 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 
 ## 🇧🇩 বাংলা
 
-HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
+HSK ১ থেকে ৬ পর্যন্ত **প্রতিটি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
 
