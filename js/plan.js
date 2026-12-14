@@ -62,7 +62,11 @@
     v.querySelector('.plCal').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; const i = +b.dataset.d; if (i > ci) return A().react && A().react(false, true); open(i); };
     if (!S || S.i !== ci) open(ci, true); else today_();
   }
-  function open(i, quiet) { const D = days(); S = { i, ws: D[i] || [], view: i !== curIdx() }; step = 0; today_(); if (!quiet) $('#plToday').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  // অসম্পূর্ণ দিনের অগ্রগতি জমা রাখা — কাল খুললে ঠিক সেখান থেকে শুরু
+  function savePart() { if (!S || S.view) return; P.part = { i: S.i, step, done: S.t ? S.t.q.slice(0, S.t.i).map(w => w[1]) : [], date: today() }; P.last = today(); put(key(), P); }
+  function open(i, quiet) { const D = days(); S = { i, ws: D[i] || [], view: i !== curIdx() }; step = 0;
+    if (!S.view && P.part && P.part.i === i) { step = Math.min(2, P.part.step || 0); if (step >= 1) { const done = new Set(P.part.done || []); const a = S.ws.filter(w => done.has(w[1])); S.t = { q: a.concat(shuf(S.ws.filter(w => !done.has(w[1])))), i: a.length, ok: a.length, miss: 0, wrong: 0 }; } S.resumed = P.part.date !== today(); }
+    today_(); if (!quiet) $('#plToday').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   // ---------- আজকের কাজ ----------
   function today_() {
@@ -74,6 +78,7 @@
     }
     const steps = [L('① দেখো ও শোনো', '① Look & listen'), L('② টাইপ করো', '② Type'), L('③ ছোট পরীক্ষা', '③ Mini test')];
     box.innerHTML = `<div class="card plCard"><div class="meta"><b>${L('দিন', 'Day')} ${N(S.i + 1)} / ${N(D.length)} · HSK ${LVN(cfg.l)} · ${N(S.ws.length)} ${L('শব্দ', 'words')}${S.view ? ' · ' + L('আবার দেখা', 'revisit') : ''}</b></div>
+      ${S.resumed ? `<p class="plResume">↩️ ${L(`আগের দিনের অসম্পূর্ণ লক্ষ্য — যেখানে থেমেছিলে সেখান থেকে (${N((P.part && P.part.done || []).length)}/${N(S.ws.length)} শব্দ টাইপ হয়েছিল)।`, `Unfinished target from before — continuing where you stopped (${(P.part && P.part.done || []).length}/${S.ws.length} words typed).`)}</p>` : ''}
       <div class="plSteps">${steps.map((t, k) => `<button data-s="${k}" class="${k === step ? 'on' : ''} ${k < step ? 'ok' : ''}">${t}</button>`).join('')}</div><div id="plBody"></div></div>`;
     box.querySelector('.plSteps').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const k = +b.dataset.s; if (k <= step || S.view) { step = k; today_(); } };
     [look, type, test][step]();
@@ -87,11 +92,11 @@
     b.querySelector('.plWords').ondblclick = e => { const c = e.target.closest('.plW'); if (c) A().openWord(c.dataset.h); };
     let playing = 0; $('#plAll').onclick = () => { const me = ++playing; let i = 0; const cards = [...b.querySelectorAll('.plW')];
       const go = () => { if (me !== playing || !document.contains(b) || i >= cards.length) { cards.forEach(c => c.classList.remove('on')); return; } cards.forEach(c => c.classList.remove('on')); const c = cards[i++]; c.classList.add('on', 'seen'); const ok = A().speak(c.dataset.h, 'zh-CN', () => setTimeout(go, 700)); if (ok === false) setTimeout(go, 1400); }; go(); };
-    $('#plNext').onclick = () => { step = 1; S.t = null; fx('on'); today_(); };
+    $('#plNext').onclick = () => { step = 1; S.t = null; fx('on'); savePart(); today_(); };
   }
   function type() {
     const b = $('#plBody'); if (!S.t) S.t = { q: shuf(S.ws), i: 0, ok: 0, miss: 0, wrong: 0 };
-    const T = S.t; if (T.i >= T.q.length) { b.innerHTML = `<div class="plRes"><b>${L('টাইপিং শেষ!', 'Typing done!')}</b> ${L('প্রথমবারেই ঠিক', 'Right first time')}: ${N(T.ok)}/${N(T.q.length)}</div><button class="btn pri" id="plNext">${L('পরীক্ষা দাও →', 'Take the test →')}</button>`; $('#plNext').onclick = () => { step = 2; S.q = null; today_(); }; return; }
+    const T = S.t; if (T.i >= T.q.length) { b.innerHTML = `<div class="plRes"><b>${L('টাইপিং শেষ!', 'Typing done!')}</b> ${L('প্রথমবারেই ঠিক', 'Right first time')}: ${N(T.ok)}/${N(T.q.length)}</div><button class="btn pri" id="plNext">${L('পরীক্ষা দাও →', 'Take the test →')}</button>`; $('#plNext').onclick = () => { step = 2; S.q = null; savePart(); today_(); }; return; }
     const w = T.q[T.i];
     b.innerHTML = `<div class="plType"><div class="meta"><span>${N(T.i + 1)}/${N(T.q.length)}</span><button class="btn sm" id="plSay">🔊</button></div>
       <div class="zh plBig">${esc(w[1])}</div><div class="plMean">${esc(mean(w))}</div>
@@ -100,7 +105,7 @@
       <div class="bar" style="justify-content:center;margin-top:10px"><button class="btn" id="plSkip">${L('দেখাও', 'Show')}</button><button class="btn pri" id="plOk">${L('যাচাই', 'Check')}</button></div></div>`;
     const inp = $('#plIn'); setTimeout(() => inp.focus(), 30);
     const check = () => { const a = strip(inp.value), t = strip(w[2]); if (!a) return;
-      if (a === t || a.replace(/v/g, 'u') === t.replace(/v/g, 'u')) { if (!T.wrong) T.ok++; A().react(true, true); A().speak(w[1]); T.i++; T.wrong = 0; setTimeout(type, 450); }
+      if (a === t || a.replace(/v/g, 'u') === t.replace(/v/g, 'u')) { if (!T.wrong) T.ok++; A().react(true, true); A().speak(w[1]); T.i++; T.wrong = 0; savePart(); setTimeout(type, 450); }
       else { T.wrong++; A().react(false, true); $('#plHint').innerHTML = A().colorPy(w[2]); inp.select(); } };
     inp.onkeydown = e => { if (e.key === 'Enter') check(); };
     $('#plOk').onclick = check; $('#plSay').onclick = () => A().speak(w[1]);
@@ -125,7 +130,7 @@
   function result() {
     const Q = S.q, pct = Math.round(100 * Q.ok / Q.list.length), pass = pct >= 70, b = $('#plBody');
     if (!Q.graded) { Q.graded = 1; Q.res.forEach(([w, ok]) => { try { A().grade(w[1], ok ? 4 : 2); } catch (e) {} });
-      if (pass && !S.view) { P.done[S.i] = today(); put(key(), P); } fx(pass ? 'fanfare' : 'off'); }
+      if (!S.view) { P.tries = P.tries || {}; P.tries[S.i] = (P.tries[S.i] || 0) + 1; P.score = P.score || {}; P.score[S.i] = pct; P.last = today(); if (pass) { P.done[S.i] = today(); delete P.part; } put(key(), P); } fx(pass ? 'fanfare' : 'off'); }
     const bad = Q.res.filter(r => !r[1]).map(r => r[0]);
     b.innerHTML = `<div class="plRes ${pass ? 'pass' : 'fail'}"><div class="zh plBig">${pass ? '过关' : '再来'}</div><b>${N(Q.ok)}/${N(Q.list.length)} (${N(pct)}%)</b>
       <p>${pass ? (S.view ? L('আবার দেখা হলো, দারুণ!', 'Nice revisit!') : L('দিনটা শেষ! কাল নতুন শব্দ আসবে।', 'Day complete! New words tomorrow.')) : L('৭০% লাগবে। ভুলগুলো আরেকবার দেখে আবার চেষ্টা করো।', 'You need 70%. Look at the misses and try again.')}</p>
@@ -136,6 +141,7 @@
     else { $('#plRe').onclick = () => { S.q = null; test(); }; $('#plBack').onclick = () => { step = 0; S.q = null; today_(); }; }
   }
   // হোম পাতায় ছোট কার্ড
-  window.PLAN = { summary() { load(); const D = days(), ci = curIdx(); return { day: ci + 1, of: D.length, doneToday: !!doneToday(), l: cfg.l, n: cfg.n }; } };
+  window.PLAN = { summary() { load(); const D = days(), ci = curIdx(); return { day: ci + 1, of: D.length, doneToday: !!doneToday(), l: cfg.l, n: cfg.n, part: P.part && P.part.i === ci ? P.part : null, score: P.score || {}, tries: P.tries || {}, done: P.done, last: P.last || '', streak: streak() }; },
+    setN(n) { cfg.n = n; put('planCfg', cfg); S = null; step = 0; } };
   window.MORE_VIEWS = Object.assign(window.MORE_VIEWS || {}, { plan: show });
 })();

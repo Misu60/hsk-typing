@@ -37,6 +37,7 @@
   const pPub = (topic, payload, retain) => { const p = TE.encode(payload); return pkt(0x30 | (retain ? 1 : 0), [...str(topic), ...p]); };
 
   const peers = new Map(); // id -> {t, c}
+  const MAXP = 20000; // ভুয়া বার্তার বন্যা ঠেকাতে সীমা
   let ws = null, bi = 0, hb = null, ping = null, buf = new Uint8Array(0), up = false, tries = 0, stopped = false;
   const send = p => { try { if (ws && ws.readyState === 1) ws.send(p); } catch (e) {} };
   const beat = () => send(pPub(BASE + ID, JSON.stringify({ t: Date.now(), c: CONT }), true));
@@ -59,13 +60,14 @@
         try { const o = JSON.parse(TD.decode(pl)); const t = +o.t; if (!t) continue;
           // পুরোনো (retained) চিহ্ন হলে পাঠানোর সময় দেখে বিচার; নতুন বার্তা হলে এখনকার সময় ধরো
           const seen = (h & 1) ? Math.min(t, Date.now()) : Date.now();
+          if (peers.size >= MAXP && !peers.has(id)) continue;
           peers.set(id, { t: seen, c: typeof o.c === 'string' ? o.c.slice(0, 12) : '' }); } catch (e) {}
       }
     }
   }
   function connect() {
     if (stopped) return;
-    const url = get('hsk_liveUrl') || BROKERS[bi % BROKERS.length];
+    const lu = get('hsk_liveUrl'), url = lu && /^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(lu) ? lu : BROKERS[bi % BROKERS.length];
     try { ws = new WebSocket(url, 'mqtt'); } catch (e) { return retry(); }
     ws.binaryType = 'arraybuffer'; buf = new Uint8Array(0); up = false;
     const to = setTimeout(() => { if (!up) try { ws.close(); } catch (e) {} }, 8000);

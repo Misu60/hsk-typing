@@ -59,6 +59,7 @@ function home(){
   $('#dueN').textContent=bnNum(W.filter(w=>isDue(w[1])).length);
   $('#lvBars').innerHTML=LVS().map(l=>{const ws=W.filter(w=>w[0]===l),m=ws.filter(w=>state(w[1])===2).length,s=ws.filter(w=>state(w[1])===1).length;
     return `<div class="lv"><span>HSK ${LV[l]}</span><div class="tr"><i style="width:${100*m/ws.length}%;background:var(--ok)"></i><i style="width:${100*s/ws.length}%;background:var(--gold)"></i></div><small>${bnNum(m+s)}/${bnNum(ws.length)}</small></div>`}).join('');
+  try{window.COACH&&COACH.home()}catch(e){}
   try{const P=window.PLAN&&PLAN.summary();if(P&&P.of){$('#homePlan').innerHTML=`<a class="homePlan ${P.doneToday?'ok':''}" href="#plan"><span class="zh">每日</span><b>${P.doneToday?'আজকের শব্দ-লক্ষ্য পূরণ ✓':'আজকের লক্ষ্য: দিন '+bnNum(P.day)+' — '+bnNum(P.n)+'টা নতুন শব্দ'}</b><small>HSK ${window.HSK_VER===3?'৩.০':'২.০'} · লেভেল ${LV[P.l]} · ${bnNum(Math.min(P.day,P.of))}/${bnNum(P.of)} দিন</small><i>→</i></a>`}}catch(e){}
   const g=+(opt.goal||20);$('#goalSel').value=g;$('#goalBar').style.width=Math.min(100,100*(T.ok)/g)+'%';$('#goalTxt').textContent=bnNum(T.ok)+' / '+bnNum(g)+' সঠিক উত্তর';
   const cells=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const n=days[k]?days[k].ok+days[k].bad:0;
@@ -262,7 +263,7 @@ function route(){let v=location.hash.slice(1)||'home';const LV2=['sounds','gramm
   if(MV.includes(v))MORE_VIEWS[v]();
   scrollTo(0,0)}
 addEventListener('hashchange',route);
-window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,LVS,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header()};
+window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,LVS,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header(),dayNum:()=>dayNum(today()),today:()=>today(),days:()=>days,notes:()=>notes};
 fillLevels($('#tLevel'));fillLevels($('#qLevel'));fillLevels($('#sLevel'),1);fillLevels($('#wLevel'),1);
 route();
 if(window.HSK_WORDS&&window.HSK_SENTENCES){W=window.HSK_WORDS;S=window.HSK_SENTENCES;W.forEach(x=>byH[x[1]]=x);$('#totalW').textContent=bnNum(W.length);if(window.HSK_VER===3){const h=$('#v-home h1');if(h)h.innerHTML=`নতুন HSK ৩.০-এর <span id="totalW">${bnNum(W.length)}</span>টি শব্দ — লেভেল ১–৬ বাংলা অর্থসহ, ৭–৯ ইংরেজি অর্থসহ`}route()}

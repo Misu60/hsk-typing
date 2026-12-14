@@ -10,11 +10,12 @@
   const GROUPS = [
     { id: 'home', ic: '🏠', bn: 'হোম', en: 'Home', items: ['home'] },
     { id: 'type', ic: '⌨️', bn: 'টাইপিং', en: 'Typing', items: ['pinyin', 'english', 'write'] },
-    { id: 'prac', ic: '🎯', bn: 'অনুশীলন', en: 'Practice', items: ['plan', 'exam', 'review', 'quiz', 'sentence', 'mock'] },
-    { id: 'learn', ic: '📚', bn: 'শেখো', en: 'Learn', items: ['sounds', 'words', 'grammar', 'radicals', 'hsk3'] },
+    { id: 'prac', ic: '🎯', bn: 'অনুশীলন', en: 'Practice', items: ['coach', 'plan', 'exam', 'review', 'quiz', 'sentence', 'mock'] },
+    { id: 'learn', ic: '📚', bn: 'শেখো', en: 'Learn', items: ['scan', 'voice', 'sounds', 'words', 'grammar', 'radicals', 'hsk3'] },
     { id: 'know', ic: '🏮', bn: 'জানো', en: 'Explore', items: ['daily', 'hanzi', 'stories', 'china', 'methods'] }
   ];
   const INFO = { // আইকন আর এক লাইনের বর্ণনা
+    coach: ['🧠', 'আজ কী করবে — কোচ সাজিয়ে দেবে', 'What to do today — your coach'], scan: ['📷', 'ক্যামেরায় চীনা লেখা পড়ো', 'Read Chinese with the camera'], voice: ['🎤', 'বলো — লেখা হবে, অনুবাদও', 'Speak — typed and translated'],
     plan: ['📅', 'রোজ নতুন শব্দ: দেখো, টাইপ, পরীক্ষা', 'New words daily: look, type, test'], daily: ['☀️', 'সকাল থেকে রাত — রোজকার কথোপকথন', 'Everyday talk, morning to night'],
     home: ['🏠', 'আজকের লক্ষ্য, অগ্রগতি', 'Today’s goal and progress'], pinyin: ['拼', 'অক্ষর দেখে পিনইন টাইপ', 'Type pinyin for characters'], english: ['Aa', 'বাংলা দেখে ইংরেজি টাইপ', 'Type English from Bangla'], write: ['✍️', 'আঙুল দিয়ে অক্ষর লেখো', 'Write characters by hand'],
     exam: ['考', 'HSK ২.০ ও ৩.০ পূর্ণ পরীক্ষা, তিন ধাপে', 'Full HSK 2.0 & 3.0 exams, 3 levels'], review: ['🔁', 'ভুলে যাওয়ার আগেই রিভিশন', 'Spaced-repetition review'], quiz: ['❓', 'অর্থ, অক্ষর, উচ্চারণ', 'Meaning, character, sound'], sentence: ['句', 'শ্রুতিলিখন, বাক্য সাজাও', 'Dictation and word order'], mock: ['📝', 'সময় ধরে ৩০ প্রশ্ন', '30 timed questions'],

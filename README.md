@@ -22,6 +22,12 @@
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
+### 🧠 New: smart coach, camera scan, voice typing, stronger security
+- **Smart coach** (`#coach`): lines up today’s work from your own progress — unfinished target from yesterday first (it resumes exactly where you stopped), then today’s target, due reviews and a quick drill of words you keep forgetting. Suggests a better words-per-day from your test results and a reminder time from when you usually study. **Daily reminders** (notification in the Android app; on the web a notification while open plus an “Add to calendar” .ics). A **language helper** answers “water in Chinese?”, “学习 meaning?” by typing or voice. Rule-based and fully on-device — no external AI.
+- **Camera scan** (`#scan`): point the camera at Chinese text (or pick a photo); it is read with OCR on your device, split into words with pinyin and Bangla meanings, and the ticked words go to **My words** (HSK words also enter today’s review).
+- **Voice typing** (`#voice`): tap the mic and speak Chinese, Bangla or English; text appears and is translated instantly (offline dictionary; optional online full-sentence translation).
+- **Security**: strict Content-Security-Policy, frame-busting, storage validation against prototype pollution, OCR isolated in a sandboxed frame, hardened Android build, CodeQL + Dependabot. See [SECURITY.md](SECURITY.md).
+
 ### 🟢 New: live “people online now” count
 The green chip in the header shows how many people anywhere in the world have the app open right now. Only a random one-time ID and the continent are sent to a public MQTT server; tap the chip to turn it off. See the [privacy policy](privacy.html).
 
@@ -76,7 +82,7 @@ Every correct answer gets a cheerful sound and a smiling panda (“很好！”)
 ### Highlights
 - 🌐 **English interface.** Tap **EN** at the top to switch menus, buttons and instructions to English. Word meanings, grammar notes and story translations stay in Bangla — they are the app’s core content.
 - 📴 **Offline & installable.** It is a PWA you can install on PC, Android and iPhone. A single-file `hsk-typing-offline.html` opens anywhere.
-- 🔒 **No ads, no accounts, no tracking** (only an anonymous, optional live-count signal) ([privacy policy](privacy.html)).
+- 🔒 **No ads, no accounts, no tracking** (only an anonymous, optional live-count signal; camera, mic and online translation only when you tap them) ([privacy policy](privacy.html)).
 - 🧩 **No build step.** Plain HTML, CSS and JavaScript.
 - 🚀 **Automatic versioning.** Every push to `main` creates a GitHub Release and an Android APK build.
 
@@ -117,6 +123,12 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
+
+### 🧠 নতুন: স্মার্ট কোচ, ক্যামেরা স্ক্যান, ভয়েস টাইপিং, আরও শক্ত নিরাপত্তা
+- **স্মার্ট কোচ** (`#coach`): তোমার নিজের অগ্রগতি দেখে আজকের কাজ সাজায় — আগে গতকালের অসম্পূর্ণ লক্ষ্য (ঠিক যেখানে থেমেছিলে সেখান থেকে), তারপর আজকের লক্ষ্য, বাকি রিভিউ আর বারবার ভুল হওয়া শব্দের ঝটপট অনুশীলন। পরীক্ষার ফল দেখে দিনে কটা শব্দ নেওয়া উচিত আর কখন পড়ো দেখে রিমাইন্ডারের সময়ও বলে দেয়। **রোজকার রিমাইন্ডার** (অ্যান্ড্রয়েড অ্যাপে নোটিফিকেশন; ওয়েবে অ্যাপ খোলা থাকলে নোটিফিকেশন আর “ক্যালেন্ডারে যোগ করো”)। **ভাষা-সহায়ক**: “পানি চীনা ভাষায় কী?”, “学习 মানে কী?” — লিখে বা বলে। সব হিসাব ফোনের ভেতরে, নিয়ম-ভিত্তিক; বাইরের কোনো AI নয়।
+- **ক্যামেরা স্ক্যান** (`#scan`): চীনা লেখার দিকে ক্যামেরা ধরো (বা ছবি বাছো) — ফোনের ভেতরেই লেখা পড়ে (OCR), শব্দে ভাগ করে পিনইন আর বাংলা অর্থ দেখায়; টিক দেওয়া শব্দ **আমার শব্দ**-এ জমা হয় (HSK শব্দ হলে আজকের রিভিউতেও ওঠে)।
+- **ভয়েস টাইপিং** (`#voice`): মাইকে চাপ দিয়ে চীনা, বাংলা বা ইংরেজিতে বলো — লেখা ওঠে আর সাথে সাথে অনুবাদ (অফলাইন অভিধান; চাইলে অনলাইনে পুরো বাক্য)।
+- **নিরাপত্তা**: কঠোর Content-Security-Policy, ফ্রেমে ভরা ঠেকানো, জমা ডেটা যাচাই (prototype pollution ঠেকানো), OCR আলাদা sandbox ফ্রেমে, শক্ত অ্যান্ড্রয়েড বিল্ড, CodeQL ও Dependabot। বিস্তারিত [SECURITY.md](SECURITY.md)।
 
 ### 🟢 নতুন: এখন কতজন লাইভ
 ওপরের সবুজ চিপে দেখায় পৃথিবীর যেকোনো জায়গা থেকে এই মুহূর্তে কতজন অ্যাপটা খুলে রেখেছে। শুধু একটা এলোমেলো একবারের আইডি আর মহাদেশের নাম একটা খোলা MQTT সার্ভারে যায়; চিপে চেপে বন্ধও করা যায়। বিস্তারিত [প্রাইভেসি পলিসিতে](privacy.html)।

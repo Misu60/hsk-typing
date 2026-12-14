@@ -2,6 +2,8 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2/eMF2o1jThfUvJwhEnRJ/acjCQ0au63Jjto5R9PahE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HSK টাইপিং — প্রাইভেসি পলিসি / Privacy Policy</title>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -26,8 +28,11 @@ h1{font-size:26px}h2{font-size:20px;margin-top:28px;border-top:2px solid #eee;pa
 <p>কোনো ব্যক্তিগত তথ্য পাঠানো হয় না। অ্যাপ খুললে শুধু অ্যাপের নিজের ফাইল (আর নতুন ভার্সন আছে কিনা জানতে <code>version.json</code>) ডাউনলোড হয়। লেখার সুন্দর ফন্ট দেখানোর জন্য Google Fonts থেকে ফন্ট ফাইল আসে। এই সার্ভারগুলো সাধারণ ওয়েবসাইটের মতো তোমার IP ঠিকানা দেখতে পারে, কিন্তু আমরা কোনো লগ রাখি না।</p>
 <p><b>লাইভ কতজন আছে:</b> ওপরের সবুজ চিপে দেখায় এই মুহূর্তে কতজন অ্যাপ খুলে রেখেছে। এর জন্য প্রতিটা খোলা ট্যাব একটা এলোমেলো, একবারের আইডি আর মহাদেশের নাম (ব্রাউজারের সময়-অঞ্চল থেকে, যেমন “Asia”) একটা খোলা MQTT সার্ভারে (broker.emqx.io, না পেলে broker.hivemq.com বা test.mosquitto.org) পাঠায়। নাম, দেশ, শহর, অগ্রগতি বা তুমি যা লেখো — কিছুই যায় না, আর আইডি ডিভাইসে জমা থাকে না। সেই সার্ভার সংযোগের IP দেখতে পারে। গোনায় থাকতে না চাইলে চিপে চেপে “আমাকে গোনায় ধরো না” দাও — তখন কোনো সংযোগই হয় না।</p>
 <p>পাসওয়ার্ড, হ্যাশ বা লেখা পরীক্ষার টুলে তুমি যা লেখো, তা শুধু তোমার ডিভাইসেই হিসাব হয় — কোথাও পাঠানো হয় না।</p>
-<h2>৩. কণ্ঠ ও শব্দ</h2>
-<p>“পড়ে শোনাও” ফিচার তোমার ডিভাইসের নিজস্ব টেক্সট-টু-স্পিচ ব্যবহার করে। মাইক্রোফোন, ক্যামেরা, অবস্থান (লোকেশন) বা কন্টাক্ট — কোনোটাই অ্যাপ ব্যবহার করে না।</p>
+<h2>৩. কণ্ঠ, ক্যামেরা ও মাইক্রোফোন</h2>
+<p>“পড়ে শোনাও” ফিচার তোমার ডিভাইসের নিজস্ব টেক্সট-টু-স্পিচ ব্যবহার করে। লোকেশন বা কন্টাক্ট অ্যাপ কখনো ব্যবহার করে না।</p>
+<p><b>ক্যামেরা স্ক্যান:</b> তুমি “ক্যামেরা চালু” বা “ছবি বাছো” চাপলে তবেই ক্যামেরা/ছবি ব্যবহার হয়। ছবি ডিভাইসের ভেতরেই পড়া হয়, কোথাও আপলোড হয় না; পাতা ছাড়লে ক্যামেরা সাথে সাথে বন্ধ হয়। লেখা চেনার প্রোগ্রাম (tesseract.js) প্রথমবার jsDelivr থেকে নামে এবং একটা আলাদা তালাবদ্ধ (sandbox) ফ্রেমে চলে — অ্যাপের ডেটা সে দেখতে পায় না।</p>
+<p><b>ভয়েস টাইপিং:</b> তুমি মাইক চাপলে তবেই মাইক্রোফোন চালু হয়। কথা থেকে লেখা বানানো ব্রাউজারের নিজের সুবিধা — কিছু ব্রাউজার (যেমন Chrome) অডিও তাদের সার্ভারে পাঠিয়ে লেখা বানায়। লেখার অর্থ খোঁজা হয় ডিভাইসের ভেতরের অভিধানে। “পুরো বাক্য অনুবাদ (অনলাইন)” নিজে চালু করলে তবেই শুধু লেখাটা MyMemory অনুবাদ সার্ভিসে যায়।</p>
+<p><b>রিমাইন্ডার ও কোচ:</b> কোচের সব হিসাব (কখন পড়ো, কোন শব্দ দুর্বল) শুধু এই ডিভাইসে হয়। রিমাইন্ডার চালু করলে ডিভাইসের নিজের নোটিফিকেশন বা ক্যালেন্ডার ব্যবহার হয়।</p>
 <h2>৪. শিশুদের গোপনীয়তা</h2>
 <p>অ্যাপটি শিশুদের জন্যও তৈরি। আমরা জেনেশুনে কোনো শিশুর কাছ থেকে ব্যক্তিগত তথ্য সংগ্রহ করি না। অ্যাপে চ্যাট, অন্য ব্যবহারকারীর সাথে যোগাযোগ, কেনাকাটা বা বিজ্ঞাপন নেই।</p>
 <h2>৫. ওপেন সোর্স</h2>
@@ -45,8 +50,11 @@ h1{font-size:26px}h2{font-size:20px;margin-top:28px;border-top:2px solid #eee;pa
 <p>No personal information is sent. Opening the app only downloads the app’s own files (and <code>version.json</code> to check for updates). Font files are loaded from Google Fonts to display text nicely. Like any website, these servers can see your IP address, but we keep no logs.</p>
 <p><b>Live count:</b> the green chip at the top shows how many people have the app open right now. For this, each open tab sends a random one-time ID and its continent (from the browser’s time zone, e.g. “Asia”) to a public MQTT server (broker.emqx.io, falling back to broker.hivemq.com or test.mosquitto.org). No name, country, city, progress or anything you type is sent, and the ID is not stored on your device. That server can see the connection’s IP. Tap the chip and choose “Don’t count me” to turn it off — then no connection is made at all.</p>
 <p>Anything you type into the password, hash or writing tools is processed only on your device and never sent anywhere.</p>
-<h2>3. Voice and sound</h2>
-<p>“Read aloud” uses your device’s built-in text-to-speech. The app does not use the microphone, camera, location or contacts.</p>
+<h2>3. Voice, camera and microphone</h2>
+<p>“Read aloud” uses your device’s built-in text-to-speech. The app never uses location or contacts.</p>
+<p><b>Camera scan:</b> the camera or a photo is used only when you tap “Start camera” or “Pick a photo”. The image is read on your device and never uploaded; the camera stops as soon as you leave the page. The OCR program (tesseract.js) downloads from jsDelivr the first time and runs in a separate sandboxed frame that cannot see your app data.</p>
+<p><b>Voice typing:</b> the microphone is used only when you tap the mic. Speech-to-text is the browser’s own feature — some browsers (e.g. Chrome) send the audio to their servers. Meanings are looked up in the on-device dictionary. Only if you turn on “full-sentence translation (online)” is the text sent to the MyMemory translation service.</p>
+<p><b>Reminders and coach:</b> all coach analysis (when you study, which words are weak) happens on this device. Reminders use your device’s own notifications or calendar.</p>
 <h2>4. Children’s privacy</h2>
 <p>The app is designed for children too. We do not knowingly collect personal information from children. There is no chat, no contact with other users, no purchases and no advertising.</p>
 <h2>5. Open source</h2>
