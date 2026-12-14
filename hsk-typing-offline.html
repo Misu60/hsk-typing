@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.7.0">
+<meta name="app-version" content="1.8.0">
 <meta name="application-name" content="HSK টাইপিং">
 <meta name="apple-mobile-web-app-title" content="HSK টাইপিং">
 <meta name="pwa-site" content="https://misu60.github.io/hsk-typing/">
@@ -330,6 +330,83 @@ nav.ng{display:block;overflow:visible;padding:6px max(4vw,10px) 8px;position:rel
 @keyframes exGrow{from{width:0!important}}
 .exRev details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0}.exRev details.no{border-left:4px solid var(--red)}.exRev details.ok{border-left:4px solid var(--ok)}.exRev summary{cursor:pointer}
 
+/* ================= v1.8 নতুন রূপ (UI refresh) ================= */
+:root{--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px light-dark(rgba(60,30,20,.07),rgba(0,0,0,.35));--r:18px;--grad:linear-gradient(135deg,#e0362b,#b3201a 60%,#8a1712)}
+body{background:radial-gradient(1200px 500px at 90% -10%,light-dark(#fff1ee,#2a1613),transparent 60%),var(--bg)}
+header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.seal{background:var(--grad);border-radius:10px;box-shadow:0 4px 12px rgba(200,40,30,.35)}
+.card,.kpi,.mode{border-radius:var(--r);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line) 75%,transparent)}
+.mode{transition:transform .18s,box-shadow .18s,border-color .18s}
+.mode:hover{transform:translateY(-3px);box-shadow:0 14px 30px light-dark(rgba(120,30,20,.12),rgba(0,0,0,.5))}
+.kpi b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border-radius:12px;transition:transform .12s,box-shadow .15s}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grad);box-shadow:0 6px 16px rgba(200,40,30,.28);border-color:transparent}
+.hero{background:linear-gradient(135deg,light-dark(#fff7f4,#22140f),light-dark(#fffdf9,#1a1512));border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:24px;padding:clamp(16px,3vw,28px);box-shadow:var(--shadow)}
+.ngBtn{border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.ngBtn.on{box-shadow:0 4px 14px rgba(200,40,30,.18)}
+/* ফোনে নিচে নেভিগেশন বার (অ্যাপের মতো) */
+@media(max-width:700px){
+  nav.ng .ngRow{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:none;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  nav.ng .ngBtn{border:0;background:none;box-shadow:none;min-height:52px}
+  nav.ng .ngBtn.on{background:var(--redbg)}
+  nav.ng .ngPanel{position:fixed;top:auto;bottom:calc(66px + env(safe-area-inset-bottom));z-index:29;transform:translateY(8px)}
+  nav.ng .ngPanel.in{transform:none}
+  nav.ng .ngList{max-height:62vh;overflow:auto}
+  nav.ng{padding:0}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+/* সংস্করণ চিপ */
+.verBtn{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#475569,#334155);min-height:28px}
+.verBtn.v3{background:linear-gradient(135deg,#7c3aed,#c026d3)}.verBtn span{opacity:.8}
+.verDlg{border:0;border-radius:22px;padding:22px;max-width:520px;width:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.verDlg::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+.verOpts{display:grid;gap:10px}.verOpts button{text-align:left;border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--paper);display:flex;flex-direction:column;gap:4px}
+.verOpts button b{font-size:20px}.verOpts button span{color:var(--mute);font-size:14px}.verOpts button.on{border-color:var(--red);background:var(--redbg)}
+/* হোমের দৈনিক লক্ষ্য কার্ড */
+.homePlan{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-decoration:none;color:inherit;border-radius:16px;padding:12px 14px;margin:0 0 12px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.homePlan .zh{grid-row:1/3;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:900;font-size:15px}
+.homePlan small{color:var(--mute)}.homePlan i{grid-row:1/3;grid-column:3;font-style:normal;font-size:22px;color:var(--red)}
+.homePlan.ok .zh{background:linear-gradient(135deg,#22a06b,#167a50)}
+/* দৈনিক লক্ষ্য */
+.plSet{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:12px}.plSet label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.plStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}@media(max-width:560px){.plStats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plStats div{background:var(--paper);border-radius:16px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}.plStats b{font-size:22px}.plStats span{font-size:13px;color:var(--mute)}
+.plSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 14px}.plSteps button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 4px;font-size:14px;font-weight:600;min-height:44px}
+.plSteps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.plSteps button.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.plWords{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0 14px}
+.plW{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:14px;padding:10px 6px;background:var(--bg);transition:transform .15s,border-color .2s}
+.plW b{font-size:28px;line-height:1.2}.plW small{color:var(--mute);font-size:13px;text-align:center}.plW.seen{border-color:var(--gold)}.plW.on{transform:scale(1.05);border-color:var(--red);background:var(--redbg)}
+.plType{max-width:520px;margin:auto;text-align:center}.plBig{font-size:clamp(48px,10vw,72px);line-height:1.15;font-weight:900}.plMean{color:var(--mute);font-size:18px;margin-bottom:8px}.plHint{min-height:28px;font-size:20px;margin-bottom:8px}
+.plOpts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plOpts button{border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:12px;min-height:56px;font-size:16px}.plOpts button.zh{font-size:26px}
+.plOpts .ok{border-color:var(--ok);background:var(--okbg)}.plOpts .bad{border-color:var(--red);background:var(--redbg)}.plOpts .dim{opacity:.45}
+.plRes{text-align:center}.plRes.pass .plBig{color:var(--ok)}.plRes.fail .plBig{color:var(--red)}
+.plDone{text-align:center}
+.plCal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px}.plCal button{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:13px;padding:0}
+.plCal .ok{background:var(--ok);color:#fff;border-color:var(--ok)}.plCal .cur{border:2px solid var(--red);color:var(--red);font-weight:700}
+/* সারাদিনের কথা */
+.dlLine{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;position:relative}
+.dlCard{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:10px;text-align:left;border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--paper);box-shadow:var(--shadow);transition:transform .15s}
+.dlCard:hover{transform:translateY(-2px)}.dlCard time{grid-column:1/3;font-size:12px;color:var(--red);font-weight:700;font-variant-numeric:tabular-nums}
+.dlIc{grid-row:2/4;font-size:30px;align-self:center}.dlCard b{font-size:19px}.dlCard span:not(.dlIc){font-size:14px}.dlCard small{grid-column:2;color:var(--mute);font-size:12px}.dlCard.seen{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.dlPh{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.dlP{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:8px 2px;text-align:left}.dlP .zh{font-size:20px}.dlP small{color:var(--mute)}
+.dlKeys{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 12px}
+.dlCtl .btn.on{background:var(--ink);color:var(--bg)}
+.dlLines{display:flex;flex-direction:column;gap:8px;max-width:760px}
+.dlL{display:grid;grid-template-columns:64px 1fr;column-gap:10px;text-align:left;border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:10px 12px;background:var(--paper);max-width:88%;transition:background .2s,border-color .2s}
+.dlL.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:light-dark(#fff3f1,#2a1815)}
+.dlL i{grid-row:1/4;font-style:normal;font-size:13px;color:var(--mute);align-self:start;padding-top:6px}
+.dlZ{font-size:22px;line-height:1.4}.dlL small{color:var(--mute)}
+.dlL.on{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 20%,transparent)}
+.dlL.you{border-color:var(--gold);border-style:dashed}.dlL.you::after{content:'🎤 এবার তুমি বলো…';grid-column:2;color:var(--gold);font-weight:700;font-size:14px}
+:root[lang=en] .dlL.you::after{content:'🎤 Your turn…'}
+.dlLines.nopy .py{visibility:hidden}.dlLines.notr small{visibility:hidden}
+@media(max-width:700px){header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}}
+.dlL .py,.dlP .py,.plW .py{font-size:15px;line-height:1.4;font-weight:600}
+.dlL .py{font-size:16px}
+.verBtn{white-space:nowrap;flex:none}
+@media(max-width:560px){.logo span{display:none}.pill{gap:8px}}
+
 </style>
 </head>
 <body>
@@ -340,7 +417,7 @@ nav.ng{display:block;overflow:visible;padding:6px max(4vw,10px) 8px;position:rel
   </div>
   <nav id="nav">
     <a href="#home">হোম</a><a href="#pinyin">চাইনিজ টাইপিং</a><a href="#english">ইংলিশ টাইপিং</a><a href="#review">রিভিউ (SRS)</a><a href="#quiz">কুইজ</a><a href="#sentence">বাক্য অনুশীলন</a><a href="#words">শব্দভাণ্ডার</a><a href="#sounds">পিনইন ও টোন</a><a href="#grammar">গ্রামার</a><a href="#stories">গল্প ও কথোপকথন</a><a href="#methods">শেখার কৌশল</a>
-  <a href="#hsk3">HSK ৩.০</a><a href="#radicals">রেডিকেল</a><a href="#china">চীনে জীবন</a><a href="#mock">মডেল টেস্ট</a><a href="#write">লিখে শেখো</a>
+  <a href="#hsk3">HSK ৩.০</a><a href="#radicals">রেডিকেল</a><a href="#china">চীনে জীবন</a><a href="#mock">মডেল টেস্ট</a><a href="#write">লিখে শেখো</a><a href="#plan">দৈনিক লক্ষ্য</a><a href="#daily">সারাদিনের কথা</a>
   </nav>
 </header>
 <main>
@@ -350,6 +427,7 @@ nav.ng{display:block;overflow:visible;padding:6px max(4vw,10px) 8px;position:rel
     <div>
       <h1>HSK ১–৬ এর <span id="totalW">৪৯৯১</span>টি শব্দ, প্রতিটি পিনইন ও বাংলা অর্থসহ</h1>
       <p class="sub">টাইপ করে শেখো, ব্যবধানযুক্ত পুনরাবৃত্তিতে (SRS) মনে রাখো, বাক্যে ব্যবহার দেখো। দিনে ১৫ মিনিটই যথেষ্ট।</p>
+      <div id="homePlan"></div>
       <div class="bar"><a class="btn pri" href="#pinyin" style="text-decoration:none;display:inline-grid;place-items:center">আজকের অনুশীলন শুরু করো</a><a class="btn" href="#review" style="text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap">রিভিউ বাকি: <b id="dueN" style="margin-left:6px">0</b></a></div>
     </div>
     <div class="card">
@@ -555,6 +633,8 @@ nav.ng{display:block;overflow:visible;padding:6px max(4vw,10px) 8px;position:rel
   <div id="mkBox" style="margin-top:14px;max-width:760px"></div>
 </section>
 <section class="view" id="v-hanzi"></section>
+<section class="view" id="v-plan"></section>
+<section class="view" id="v-daily"></section>
 <section class="view" id="v-exam" data-nosay></section>
 <section class="view" id="v-write">
   <h1>লিখে শেখো</h1>
@@ -5627,6 +5707,54 @@ window.HSK_WORDS=[
 ];
 
 </script>
+<script>/* js/version.js */
+/*
+ * version.js — HSK 2.0 আর নতুন HSK 3.0, দুই শব্দতালিকার মধ্যে বদল।
+ *  - বাছাই localStorage-এ (hsk_ver) থাকে, ডিভাইসের বাইরে যায় না।
+ *  - 3.0 বাছলে data/hsk3.js লোড হয়, আর পুরো অ্যাপ (টাইপিং, রিভিউ, কুইজ, পরীক্ষা, দৈনিক প্ল্যান…) সেই তালিকায় চলে।
+ *  - SRS অগ্রগতি অক্ষর ধরে রাখা হয়, তাই দুই তালিকায় একই শব্দের অগ্রগতি একসাথে থাকে।
+ * এই ফাইল data/words.js-এর ঠিক পরে আর app.js-এর আগে লোড হতে হবে।
+ */
+(function () {
+  var want = 2;
+  try { want = localStorage.getItem('hsk_ver') === '3' ? 3 : 2; } catch (e) {}
+  // আসল সংস্করণ version-swap.js ঠিক করে (3.0 তালিকা সত্যিই লোড হলে তবেই 3)
+  window.HSK_VER = 2; window.HSK_LEVELS = [1, 2, 3, 4, 5, 6];
+  window.HSK_LVN = function (l) { var b = ['', '১', '২', '৩', '৪', '৫', '৬', '৭–৯']; return window.HSK_LANG === 'en' ? (l === 7 ? '7–9' : String(l)) : b[l]; };
+  window.HSK_SETVER = function (n) { try { localStorage.setItem('hsk_ver', String(n)); } catch (e) {} location.reload(); };
+  if (want === 3) {
+    var ver = (document.querySelector('meta[name="app-version"]') || {}).content || '', D = 'data/hsk3' + '.js', S = 'js/version-swap' + '.js';
+    document.write('<script src="' + D + '?v=' + ver + '"><\/script><script src="' + S + '?v=' + ver + '"><\/script>');
+  }
+  // হেডারে সংস্করণ-চিপ
+  function chip() {
+    var v = window.HSK_VER;
+    var pill = document.querySelector('header .pill'); if (!pill || document.getElementById('verBtn')) return;
+    var L = function (bn, en) { return window.HSK_LANG === 'en' ? en : bn; };
+    var b = document.createElement('button'); b.id = 'verBtn'; b.className = 'verBtn v' + v; b.setAttribute('data-keep-bn', '');
+    b.title = L('শব্দতালিকা বদলাও: HSK 2.0 বা নতুন HSK 3.0', 'Switch word list: HSK 2.0 or the new HSK 3.0');
+    b.innerHTML = '<span>HSK</span><b>' + (v === 3 ? '3.0' : '2.0') + '</b>';
+    pill.insertBefore(b, pill.firstChild);
+    b.onclick = function () {
+      var d = document.getElementById('verDlg');
+      if (!d) {
+        d = document.createElement('dialog'); d.id = 'verDlg'; d.className = 'verDlg';
+        d.innerHTML = '<h2 style="margin:0 0 6px">' + L('কোন শব্দতালিকায় শিখবে?', 'Which word list?') + '</h2>' +
+          '<p class="sub">' + L('পুরো অ্যাপ — টাইপিং, রিভিউ, কুইজ, পরীক্ষা, দৈনিক প্ল্যান — এই তালিকা ধরে চলবে। তোমার অগ্রগতি মুছবে না।', 'The whole app — typing, review, quiz, exams, daily plan — follows this list. Your progress is kept.') + '</p>' +
+          '<div class="verOpts">' +
+          '<button data-v="2" class="' + (v === 2 ? 'on' : '') + '"><b>HSK 2.0</b><span>' + L('৬ লেভেল · প্রায় ৫০০০ শব্দ · ২০১০ সাল থেকে চলা পরিচিত পরীক্ষা', '6 levels · ~5000 words · the familiar test since 2010') + '</span></button>' +
+          '<button data-v="3" class="' + (v === 3 ? 'on' : '') + '"><b>HSK 3.0 ✨</b><span>' + L('নতুন মান (GF0025-2021) · ৯ ধাপ · লেভেল ১–৬-এ ৫৩৬৫টি শব্দ, বাংলা অর্থসহ; ৭–৯-এ আরও ৫৬০৬টি', 'New standard (GF0025-2021) · 9 bands · 5365 words in levels 1–6 with Bangla; 5606 more in 7–9') + '</span></button></div>' +
+          '<button class="btn" id="verX" style="margin-top:12px">' + L('বন্ধ', 'Close') + '</button>';
+        document.body.appendChild(d);
+        d.onclick = function (e) { var o = e.target.closest('[data-v]'); if (o) { if (+o.dataset.v !== v) window.HSK_SETVER(+o.dataset.v); else d.close(); } else if (e.target === d || e.target.id === 'verX') d.close(); };
+      }
+      d.showModal();
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chip); else chip();
+})();
+
+</script>
 <script>/* data/sentences.js */
 // উদাহরণ বাক্য। প্রতিটি লাইন: [লেভেল, [চীনা খণ্ড], [পিনইন খণ্ড], [English খণ্ড], বাংলা অনুবাদ]
 // চীনা ও পিনইন খণ্ডের সংখ্যা সমান হতে হবে। নতুন বাক্য যোগ করতে একই ধাঁচে একটা লাইন লেখো।
@@ -6651,7 +6779,7 @@ window.HSK_STORIES=[
   const A = () => window.APP;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-  const LV = ['', '১', '২', '৩', '৪', '৫', '৬'];
+  const LV = ['', '১', '২', '৩', '৪', '৫', '৬', '৭–৯'];
   const store = { get(k, d) { try { const v = localStorage.getItem('hsk_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('hsk_' + k, JSON.stringify(v)); } catch (e) {} } };
   const say = (t, cb) => A() ? A().speak(t, 'zh-CN', cb) : false;
   const toneOf = s => { const m = s.normalize('NFD').match(/[̄́̌̀]/); return m ? { '̄': 1, '́': 2, '̌': 3, '̀': 4 }[m[0]] : 5; };
@@ -6994,7 +7122,7 @@ window.HSK_CHINA=[
 
   // ---------------- মডেল টেস্ট ----------------
   let M = null;
-  function mock() { const box = $('#mkBox'); tabs($('#mkTabs'), [1, 2, 3, 4, 5, 6].map(l => [l, 'HSK ' + bn(l)]), M ? M.l : 1, v => start(+v));
+  function mock() { const box = $('#mkBox'); tabs($('#mkTabs'), (window.HSK_LEVELS || [1, 2, 3, 4, 5, 6]).map(l => [l, 'HSK ' + (l === 7 ? '৭–৯' : bn(l))]), M ? M.l : 1, v => start(+v));
     if (!M) box.innerHTML = `<div class="card"><p>${T('আসল HSK-এর মতো তিন ভাগ: 🎧 শোনা, 📖 পড়া, ✍️ বাক্য সাজানো — মোট ৩০ প্রশ্ন, ২০ মিনিট। ৬০%-এর বেশি পেলে পাস (আসল পরীক্ষাতেও মোটামুটি ৬০% লাগে)।', 'Three parts like the real HSK: 🎧 listening, 📖 reading, ✍️ sentence order — 30 questions in 20 minutes. Pass at 60% (roughly the real pass mark).')}</p><p class="keys">${T('এটা অনুশীলনের জন্য বানানো — আসল পরীক্ষার প্রশ্নের ধরন ও সংখ্যা আলাদা।', 'This is practice only — the real exam’s question types and counts differ.')}</p><button class="btn pri" id="mkGo">${T('শুরু করো', 'Start')}</button></div>`;
     if (!M) $('#mkGo').onclick = () => start(1); }
   function start(l) { const ws = W().filter(w => w[0] <= l), lvW = W().filter(w => w[0] === l), S = (window.HSK_SENTENCES || []).filter(s => s[0] <= l);
@@ -7020,7 +7148,7 @@ window.HSK_CHINA=[
 
   // ---------------- লিখে শেখো ----------------
   let wrW = null, wrLv = 1, strokes = [];
-  function write() { tabs($('#wrTabs'), [1, 2, 3, 4, 5, 6].map(l => [l, 'HSK ' + bn(l)]), wrLv, v => { wrLv = +v; pick(); }); if (!wrW) pick(); else draw(); }
+  function write() { tabs($('#wrTabs'), (window.HSK_LEVELS || [1, 2, 3, 4, 5, 6]).map(l => [l, 'HSK ' + (l === 7 ? '৭–৯' : bn(l))]), wrLv, v => { wrLv = +v; pick(); }); if (!wrW) pick(); else draw(); }
   function pick() { const L = W().filter(w => w[0] === wrLv && [...w[1]].length <= 2); wrW = L[Math.random() * L.length | 0]; strokes = []; draw(); say(wrW[1]); }
   function draw() { const box = $('#wrBox'), chars = [...wrW[1]];
     box.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:22px">${cpy(wrW[2])} · ${esc(meaning(wrW))}</div><div class="bar" style="justify-content:center"><button class="btn" id="wrSay">🔊</button><button class="btn" id="wrGuide">${T('ছায়া লুকাও/দেখাও', 'Hide/show guide')}</button><button class="btn" id="wrClr">${T('মুছে ফেলো', 'Clear')}</button><button class="btn pri" id="wrChk">${T('মিলিয়ে দেখো', 'Check')}</button><button class="btn" id="wrNext">${T('পরেরটা', 'Next')}</button></div><canvas id="wrC" style="width:min(92vw,${chars.length * 300}px);aspect-ratio:${chars.length}/1;touch-action:none;background:#fffdf7;border:2px solid var(--line, #ddd);border-radius:16px"></canvas><div id="wrR" style="font-size:20px;min-height:30px"></div><p class="keys">${T('লেখার নিয়ম: ওপর থেকে নিচে, বাঁ থেকে ডানে; আগে আড়াআড়ি (一) তারপর খাড়া (丨); আগে বাইরের ঘর, তারপর ভেতর, শেষে ঘর বন্ধ (国)। ধূসর ছায়ার ওপর আঙুল দিয়ে লেখো।', 'Stroke rules: top to bottom, left to right; horizontal before vertical; outside before inside, close the box last (国). Trace over the grey guide with your finger.')}</p></div>`;
@@ -7075,6 +7203,9 @@ window.HSK_CHINA=[
     5: { L: 45, R: 45, W: 10, min: [30, 45, 40], total: 300, pass: 180, words: 2500 },
     6: { L: 50, R: 50, W: 1, min: [35, 50, 45], total: 300, pass: 180, words: 5000 }
   };
+  // HSK 3.0: শব্দসংখ্যা নতুন তালিকা থেকে গোনা হয়; প্রশ্নের অংশ-গঠন অনুশীলনের জন্য ২.০-এর মতোই রাখা (৭ = ৭–৯)
+  const V3 = window.HSK_VER === 3, LVLS = window.HSK_LEVELS || [1, 2, 3, 4, 5, 6], LN = l => (l === 7 ? L('৭–৯', '7–9') : N(l));
+  if (V3) { FORMAT[7] = { L: 50, R: 50, W: 1, min: [40, 60, 50], total: 300, pass: 180, words: 0 }; let c = 0; LVLS.forEach(l => { c += (window.HSK_WORDS || []).filter(w => w[0] === l).length; FORMAT[l] = Object.assign({}, FORMAT[l], { words: c }); }); }
   // কোন অংশে কোন ধরনের প্রশ্ন কত ভাগ
   const MIX = {
     1: { L: { lword: .5, ltf: .5 }, R: { rmean: .4, rtrans: .3, rfill: .3 } },
@@ -7084,6 +7215,7 @@ window.HSK_CHINA=[
     5: { L: { lsent: .4, ldlg: .6 }, R: { rfill: .4, rtrans: .3, rpick: .3 }, W: { worder: .8, wpara: .2 } },
     6: { L: { lsent: .4, ldlg: .6 }, R: { rpick: .4, rfill: .3, rtrans: .3 }, W: { wpara: 1 } }
   };
+  MIX[7] = { L: { lsent: .3, ldlg: .7 }, R: { rpick: .4, rfill: .4, rtrans: .2 }, W: { wpara: 1 } };
   const TIERS = [
     { id: 0, ic: '🌱', bn: 'সাধারণ', en: 'Easy', part: .4, time: 1.4, plays: 99, py: true, next: 0,
       dbn: 'আসল পরীক্ষার ৪০% প্রশ্ন, বেশি সময়। অডিও যতবার খুশি শোনা যায়, পিনইন দেখা যায়।', den: '40% of the real number of questions with extra time. Replay audio freely; pinyin shown.' },
@@ -7098,11 +7230,11 @@ window.HSK_CHINA=[
   let DB = null;
   function build() {
     if (DB) return DB;
-    const W = window.HSK_WORDS || [], WL = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }, WSET = new Set(), SYLCH = {};
+    const W = window.HSK_WORDS || [], WL = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] }, WSET = new Set(), SYLCH = {};
     W.forEach(w => { const o = { l: w[0], h: w[1], py: w[2], num: w[3], en: (w[4] || '').split(';')[0], bn: (w[5] || '').split(';')[0] || (w[4] || '').split(';')[0] }; if (WL[o.l]) WL[o.l].push(o); WSET.add(o.h);
       if ([...o.h].length === 1) { const s = o.num.replace(/[1-5]$/, ''); (SYLCH[s] = SYLCH[s] || []).push(o.h); } });
     const seg = zh => { const t = zh.replace(/[，。！？、；：,.!?“”"…（）()\s]/g, '|').split('|').filter(Boolean), out = []; t.forEach(p => { let i = 0; const c = [...p]; while (i < c.length) { let k = Math.min(4, c.length - i); while (k > 1 && !WSET.has(c.slice(i, i + k).join(''))) k--; out.push(c.slice(i, i + k).join('')); i += k; } }); return out; };
-    const SL = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }, DLG = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }, PARA = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+    const SL = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] }, DLG = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] }, PARA = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
     const add = (l, o) => { if (!SL[l] || !o.zh || [...o.zh].length < 3) return; if (SL[l].some(x => x.zh === o.zh)) return; SL[l].push(o); };
     (window.HSK_SENTENCES || []).forEach(s => add(s[0], { zh: s[1].join(''), seg: s[1], py: s[2].join(' '), bn: s[4], en: s[3].join(' ') }));
     (window.HSK_GRAMMAR || []).forEach(g => g.eg.forEach(e => { const sg = e[0].split('/'); add(g.l, { zh: sg.join(''), seg: sg, py: e[1].split('/').join(' '), bn: e[2], en: null }); }));
@@ -7119,10 +7251,10 @@ window.HSK_CHINA=[
   // লেভেল l-এর বাক্য (দরকারে আশপাশের লেভেল থেকে)
   function sentPool(l, need, filt) {
     const { SL } = build(); let out = SL[l].filter(filt || (() => true));
-    for (let d = 1; out.length < need && d < 6; d++) { [l - d, l + d].forEach(k => { if (SL[k]) out = out.concat(SL[k].filter(filt || (() => true))); }); }
+    for (let d = 1; out.length < need && d < 7; d++) { [l - d, l + d].forEach(k => { if (SL[k]) out = out.concat(SL[k].filter(filt || (() => true))); }); }
     return shuf(out);
   }
-  function wordPool(l, tier) { const { WL } = build(); let ws = WL[l].slice(); if (tier.next && l < 6) ws = ws.concat(shuf(WL[l + 1]).slice(0, Math.round(ws.length * tier.next))); return shuf(ws); }
+  function wordPool(l, tier) { const { WL } = build(); let ws = WL[l].slice(); if (tier.next && WL[l + 1] && WL[l + 1].length) ws = ws.concat(shuf(WL[l + 1]).slice(0, Math.round(ws.length * tier.next))); return shuf(ws); }
   // ভুল বিকল্প বাছাই — ধাপ যত কঠিন, তত কাছাকাছি
   function distract(target, pool, k, tier, key) {
     let c = pool.filter(x => x !== target && key(x) !== key(target));
@@ -7172,7 +7304,7 @@ window.HSK_CHINA=[
   function makeExam(l, tid) {
     const tier = TIERS[tid], F = FORMAT[l], used = new Set(), secs = [];
     ['L', 'R', 'W'].forEach(sec => {
-      if (!F[sec]) return; let n = sec === 'W' && l === 6 ? 1 : Math.max(3, Math.round(F[sec] * tier.part)); const mix = MIX[l][sec], types = [];
+      if (!F[sec]) return; let n = sec === 'W' && l >= 6 ? 1 : Math.max(3, Math.round(F[sec] * tier.part)); const mix = MIX[l][sec], types = [];
       Object.entries(mix).forEach(([t, f]) => { for (let i = 0; i < Math.round(n * f); i++) types.push(t); }); while (types.length < n) types.push(Object.keys(mix)[0]); types.length = n;
       const qs = []; const order = sec === 'L' || sec === 'R' ? types : types; // HSK-এর মতো ধরন অনুযায়ী অংশে অংশে
       for (const t of order) { let q = null; for (let k = 0; !q && k < 6; k++) q = makeQ(t, l, tier, used); if (!q) { const alts = Object.keys(mix).filter(x => x !== t); for (const a of alts) { q = makeQ(a, l, tier, used); if (q) break; } } if (!q && sec !== 'W') { q = makeQ(sec === 'L' ? 'lword' : 'rmean', l, tier, used); } if (q) { q.sec = sec; qs.push(q); } }
@@ -7191,17 +7323,17 @@ window.HSK_CHINA=[
   function show() { if (E && !E.done) return render(); home(); }
   function home() {
     clearInterval(timer); const v = V(); if (!v) return; const F = FORMAT[sel.l], T = TIERS[sel.t], H = hist();
-    const cnt = s => s === 'W' && sel.l === 6 ? 1 : Math.max(3, Math.round(F[s] * T.part)), tot = cnt('L') + cnt('R') + (F.W ? cnt('W') : 0);
+    if (!LVLS.includes(sel.l)) sel.l = 1; const cnt = s => s === 'W' && sel.l >= 6 ? 1 : Math.max(3, Math.round(F[s] * T.part)), tot = cnt('L') + cnt('R') + (F.W ? cnt('W') : 0);
     v.innerHTML = `<h1>${L('HSK পরীক্ষা', 'HSK Exam')} <span class="zh" style="color:var(--red)">汉语水平考试</span></h1>
-      <p class="sub">${L('HSK ২.০-এর আসল গঠনে সাজানো পূর্ণাঙ্গ পরীক্ষা — শোনা, পড়া আর লেখা। প্রতিবার নতুন প্রশ্ন। প্রতিটা অংশ ১০০ নম্বর।', 'Full mock exams in the real HSK 2.0 format — listening, reading and writing. New questions every time. Each section is out of 100.')}</p>
-      <div class="exLv">${[1, 2, 3, 4, 5, 6].map(l => `<button data-l="${l}" class="${sel.l === l ? 'on' : ''}"><b>HSK ${N(l)}</b><small>${N(FORMAT[l].words)} ${L('শব্দ', 'words')}</small></button>`).join('')}</div>
+      <p class="sub">${V3 ? L('নতুন HSK ৩.০ শব্দতালিকা থেকে প্রশ্ন (লেভেল ১–৬ আর ৭–৯)। অংশগুলো শোনা, পড়া আর লেখা — গঠন ২.০-এর মতো রাখা হয়েছে, যাতে তুলনা সহজ হয়; প্রতিবার নতুন প্রশ্ন।', 'Questions from the new HSK 3.0 word list (levels 1–6 and 7–9), in listening, reading and writing sections laid out like 2.0 for easy comparison; new questions every time.') + ' ' : ''}${L('HSK ২.০-এর আসল গঠনে সাজানো পূর্ণাঙ্গ পরীক্ষা — শোনা, পড়া আর লেখা। প্রতিবার নতুন প্রশ্ন। প্রতিটা অংশ ১০০ নম্বর।', 'Full mock exams in the real HSK 2.0 format — listening, reading and writing. New questions every time. Each section is out of 100.')}</p>
+      <div class="exLv">${LVLS.map(l => `<button data-l="${l}" class="${sel.l === l ? 'on' : ''}"><b>HSK ${LN(l)}</b><small>${N(FORMAT[l].words)} ${L('শব্দ', 'words')}</small></button>`).join('')}</div>
       <div class="exTier">${TIERS.map(t => `<button data-t="${t.id}" class="${sel.t === t.id ? 'on' : ''} t${t.id}"><span>${t.ic}</span><b>${L(t.bn, t.en)}</b><small>${L(t.dbn, t.den)}</small></button>`).join('')}</div>
-      <div class="card exPlan"><b>HSK ${N(sel.l)} · ${T.ic} ${L(T.bn, T.en)}</b>
+      <div class="card exPlan"><b>HSK ${V3 ? '3.0 · ' : ''}${LN(sel.l)} · ${T.ic} ${L(T.bn, T.en)}</b>
         <div class="exSecs">${['L', 'R', 'W'].filter(s => F[s]).map(s => `<div><span>${SEC[s][3]}</span><b>${L(SEC[s][1], SEC[s][2])}</b><small class="zh">${SEC[s][0]}</small><em>${N(cnt(s))} ${L('প্রশ্ন', 'Q')}</em><small>${L('আসলে', 'real')}: ${N(F[s])}</small></div>`).join('')}</div>
-        <p class="keys">${L(`মোট ${N(tot)}টা প্রশ্ন · পূর্ণমান ${N(F.total)} · পাস ${N(F.pass)} (৬০%)${sel.l >= 3 ? '' : ' · HSK ১–২-তে লেখার অংশ নেই'}${sel.l === 6 ? ' · HSK ৬-এর আসল লেখা অংশ রচনা; এখানে তার বদলে অনুচ্ছেদ সাজানো (রচনা স্বয়ংক্রিয়ভাবে মূল্যায়ন করা যায় না)' : ''}`, `${tot} questions · out of ${F.total} · pass ${F.pass} (60%)${sel.l >= 3 ? '' : ' · no writing section at HSK 1–2'}${sel.l === 6 ? ' · the real HSK 6 writing is an essay; here it is passage ordering, since essays can’t be auto-marked' : ''}`)}</p>
+        <p class="keys">${L(`মোট ${N(tot)}টা প্রশ্ন · পূর্ণমান ${N(F.total)} · পাস ${N(F.pass)} (৬০%)${sel.l >= 3 ? '' : ' · HSK ১–২-তে লেখার অংশ নেই'}${sel.l >= 6 ? ' · HSK ৬-এর আসল লেখা অংশ রচনা; এখানে তার বদলে অনুচ্ছেদ সাজানো (রচনা স্বয়ংক্রিয়ভাবে মূল্যায়ন করা যায় না)' : ''}`, `${tot} questions · out of ${F.total} · pass ${F.pass} (60%)${sel.l >= 3 ? '' : ' · no writing section at HSK 1–2'}${sel.l >= 6 ? ' · the real HSK 6 writing is an essay; here it is passage ordering, since essays can’t be auto-marked' : ''}`)}</p>
         ${window.HSK_MUTED ? `<p style="color:var(--red);font-weight:700">🔇 ${L('সাউন্ড বন্ধ আছে! শোনার অংশের জন্য ওপরের 🔇 বোতামে চেপে চালু করো।', 'Sound is muted! Turn it on (top 🔇 button) for the listening section.')}</p>` : ''}
         <button class="btn exGo" id="exGo">▶ ${L('পরীক্ষা শুরু করো', 'Start the exam')}</button></div>
-      ${H.length ? `<div class="card"><b>📊 ${L('আগের ফলাফল', 'Past results')}</b><div class="exHist">${H.slice(0, 8).map(h => `<div><span>HSK ${N(h.l)} ${TIERS[h.t].ic}</span><b style="color:${h.pass ? 'var(--ok)' : 'var(--red)'}">${N(h.s)}/${N(h.tot)}</b><small>${new Date(h.d).toLocaleDateString(EN() ? 'en-GB' : 'bn-BD')}</small></div>`).join('')}</div></div>` : ''}
+      ${H.length ? `<div class="card"><b>📊 ${L('আগের ফলাফল', 'Past results')}</b><div class="exHist">${H.slice(0, 8).map(h => `<div><span>HSK ${h.v === 3 ? '3.0·' : ''}${LN(h.l)} ${TIERS[h.t].ic}</span><b style="color:${h.pass ? 'var(--ok)' : 'var(--red)'}">${N(h.s)}/${N(h.tot)}</b><small>${new Date(h.d).toLocaleDateString(EN() ? 'en-GB' : 'bn-BD')}</small></div>`).join('')}</div></div>` : ''}
       <p class="keys">${L('ℹ️ আসল HSK-এর প্রশ্ন কপিরাইটযুক্ত, তাই এখানে নেই। এগুলো অ্যাপের শব্দ আর বাক্য-ভান্ডার থেকে বানানো অনুশীলন-প্রশ্ন; গঠন, সময় আর নম্বর আসল পরীক্ষার মতো। আসল নমুনা প্রশ্নপত্র পাওয়া যায় chinesetest.cn-এ। নতুন HSK ৩.০ পরীক্ষার গঠন আলাদা।', 'ℹ️ Real HSK papers are copyrighted, so these are practice questions generated from the app’s word and sentence bank, in the real structure, timing and scoring. Official sample papers are at chinesetest.cn. The new HSK 3.0 test has a different format.')}</p>`;
     v.querySelector('.exLv').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; sel.l = +b.dataset.l; localStorage.setItem('hsk_exL', sel.l); fx('tick'); home(); };
     v.querySelector('.exTier').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; sel.t = +b.dataset.t; localStorage.setItem('hsk_exT', sel.t); fx('tick'); home(); };
@@ -7230,7 +7362,7 @@ window.HSK_CHINA=[
     if (q.tiles) { const cur = a || []; body += `<div class="exSlot ${q.para ? 'para' : ''}">${cur.map((t, i) => `<button class="zh" data-r="${i}">${esc(q.tiles[t])}</button>`).join('') || `<span class="keys">${L('নিচের টুকরোগুলোয় ক্রমানুসারে চাপো ↓', 'Tap the pieces below in order ↓')}</span>`}</div><div class="exTiles ${q.para ? 'para' : ''}">${q.tiles.map((t, i) => `<button class="zh" data-k="${i}" ${cur.includes(i) ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`; }
     else body += `<div class="exOpts ${q.zhOpts ? 'zhO' : ''}">${q.opts.map((o, i) => `<button data-o="${i}" class="${a === i ? 'on' : ''}"><span class="exLet">${'ABCD'[i]}</span><span class="${q.zhOpts ? 'zh' : ''}">${esc(o)}${q.pyMap && q.pyMap[o] ? `<small>${esc(q.pyMap[o])}</small>` : ''}</span></button>`).join('')}</div>`;
     const canBack = S.sec !== 'L';
-    v.innerHTML = `<div class="exTop"><span><b>${SEC[S.sec][3]} ${L(SEC[S.sec][1], SEC[S.sec][2])}</b> · HSK ${N(E.l)} ${E.tier.ic}</span><span id="exClock" class="exClock">${fmt(left)}</span></div>
+    v.innerHTML = `<div class="exTop"><span><b>${SEC[S.sec][3]} ${L(SEC[S.sec][1], SEC[S.sec][2])}</b> · HSK ${LN(E.l)} ${E.tier.ic}</span><span id="exClock" class="exClock">${fmt(left)}</span></div>
       <div class="exProg"><i style="width:${done / S.qs.length * 100}%"></i></div>
       <div class="card exQ" data-nosay><div class="keys">${L('প্রশ্ন', 'Question')} ${N(E.qi + 1)} / ${N(S.qs.length)}</div>${body}</div>
       <div class="exNav">${canBack ? `<button class="btn" id="exPrev" ${E.qi ? '' : 'disabled'}>← ${L('আগের', 'Back')}</button>` : '<span></span>'}<button class="btn" id="exNext" style="background:var(--ink);color:var(--bg)">${E.qi < S.qs.length - 1 ? L('পরের', 'Next') + ' →' : (E.si < E.secs.length - 1 ? L('পরের অংশ', 'Next part') + ' ⏭' : L('জমা দাও', 'Submit') + ' ✓')}</button></div>
@@ -7251,10 +7383,10 @@ window.HSK_CHINA=[
     clearInterval(timer); E.done = true; const F = FORMAT[E.l];
     const sc = E.secs.map((S, si) => { const c = S.qs.filter((q, i) => correct(q, E.ans[si][i])).length; return { sec: S.sec, c, n: S.qs.length, s: Math.round(c / S.qs.length * 100) }; });
     const tot = sc.reduce((a, x) => a + x.s, 0), pass = tot >= F.pass;
-    const H = hist(); H.unshift({ l: E.l, t: E.tier.id, s: tot, tot: F.total, pass, d: Date.now() }); try { localStorage.setItem('hsk_examHist', JSON.stringify(H.slice(0, 30))); } catch (e) {}
+    const H = hist(); H.unshift({ v: V3 ? 3 : 2, l: E.l, t: E.tier.id, s: tot, tot: F.total, pass, d: Date.now() }); try { localStorage.setItem('hsk_examHist', JSON.stringify(H.slice(0, 30))); } catch (e) {}
     const v = V(); fx(pass ? 'win' : 'off'); scrollTo(0, 0);
     const weak = sc.slice().sort((a, b) => a.s - b.s)[0];
-    v.innerHTML = `<div class="card exCert ${pass ? 'pass' : 'fail'}"><div class="exSeal zh">${pass ? '合格' : '加油'}</div><h2>HSK ${N(E.l)} · ${E.tier.ic} ${L(E.tier.bn, E.tier.en)}</h2>
+    v.innerHTML = `<div class="card exCert ${pass ? 'pass' : 'fail'}"><div class="exSeal zh">${pass ? '合格' : '加油'}</div><h2>HSK ${LN(E.l)} · ${E.tier.ic} ${L(E.tier.bn, E.tier.en)}</h2>
       <div class="exScore"><b>${N(tot)}</b><span>/ ${N(F.total)}</span></div><p style="font-size:20px;font-weight:700;color:${pass ? 'var(--ok)' : 'var(--red)'}">${pass ? L('🎉 পাস! অভিনন্দন!', '🎉 Passed! Congratulations!') : L(`পাসের জন্য দরকার ${N(F.pass)} — আর ${N(F.pass - tot)} নম্বর!`, `Pass mark is ${F.pass} — ${F.pass - tot} more to go!`)}</p>
       <div class="exBars">${sc.map(x => `<div><span>${SEC[x.sec][3]} ${L(SEC[x.sec][1], SEC[x.sec][2])}</span><i><b style="width:${x.s}%;background:${x.s >= 60 ? 'var(--ok)' : 'var(--red)'}"></b></i><em>${N(x.s)}/১০০</em><small>${N(x.c)}/${N(x.n)} ${L('ঠিক', 'correct')}</small></div>`.replace('/১০০', EN() ? '/100' : '/১০০')).join('')}</div>
       <p class="keys">💡 ${L(`সবচেয়ে দুর্বল অংশ: ${SEC[weak.sec][1]}। ${weak.sec === 'L' ? '“শেখো → পিনইন ও টোন” আর “গল্প ও কথোপকথন”-এ শ্যাডোয়িং করো।' : weak.sec === 'R' ? '“শেখো → গ্রামার” আর “অনুশীলন → বাক্য অনুশীলন” করো।' : '“অনুশীলন → বাক্য অনুশীলন”-এর খণ্ড সাজাও অংশ আর “টাইপিং → লিখে শেখো” করো।'}`, `Weakest part: ${SEC[weak.sec][2]}. ${weak.sec === 'L' ? 'Practise “Learn → Pinyin & tones” and shadow the stories.' : weak.sec === 'R' ? 'Work through “Learn → Grammar” and sentence practice.' : 'Use sentence ordering practice and “Typing → Write”.'}`)}</p>
@@ -7492,12 +7624,404 @@ window.HSK_CHINA=[
 })();
 
 </script>
+<script>/* data/daily-life.js */
+// সারাদিনের চীনা কথাবার্তা — সকালে ঘুম থেকে ওঠা থেকে রাতে ঘুমানো পর্যন্ত।
+// এই প্রকল্পের নিজের লেখা (কোনো বই বা ওয়েবসাইট থেকে কপি নয়)। লাইসেন্স: রিপোজিটরির LICENSE।
+// প্রতিটা দৃশ্য: { id, ic, time, zh, bn, en, lines: [[বক্তা, চীনা, পিনইন, বাংলা, English], ...], keys: [[চীনা, পিনইন, বাংলা, English], ...] }
+// পিনইনে 一 আর 不-এর টোন বদল (sandhi) পাঠ্যবইয়ের মতো দেখানো হয়েছে।
+window.HSK_DAILY = [
+{ id: 'wake', ic: '⏰', time: '06:30', zh: '早上起床', bn: 'সকালে ঘুম থেকে ওঠা', en: 'Waking up', lines: [
+  ['妈妈', '快起床吧，已经六点半了。', 'Kuài qǐchuáng ba, yǐjīng liù diǎn bàn le.', 'তাড়াতাড়ি ওঠো, সাড়ে ছটা বেজে গেছে।', 'Get up, it’s already half past six.'],
+  ['我', '再让我睡五分钟。', 'Zài ràng wǒ shuì wǔ fēnzhōng.', 'আর পাঁচ মিনিট ঘুমাতে দাও।', 'Let me sleep five more minutes.'],
+  ['妈妈', '不行，你今天有考试。', 'Bù xíng, nǐ jīntiān yǒu kǎoshì.', 'না, আজ তোমার পরীক্ষা আছে।', 'No, you have an exam today.'],
+  ['我', '哎呀，我差点儿忘了！', 'Āiyā, wǒ chàdiǎnr wàng le!', 'আরে, প্রায় ভুলেই গিয়েছিলাম!', 'Oh no, I almost forgot!'],
+  ['妈妈', '先去刷牙洗脸，早饭马上好。', 'Xiān qù shuāyá xǐliǎn, zǎofàn mǎshàng hǎo.', 'আগে দাঁত মেজে মুখ ধুয়ে নাও, নাশতা এখনই হয়ে যাবে।', 'Brush your teeth and wash your face first; breakfast is almost ready.'],
+  ['我', '今天外面冷吗？', 'Jīntiān wàimiàn lěng ma?', 'আজ বাইরে কি ঠান্ডা?', 'Is it cold outside today?'],
+  ['妈妈', '有点儿冷，多穿一件衣服。', 'Yǒudiǎnr lěng, duō chuān yí jiàn yīfu.', 'একটু ঠান্ডা, একটা কাপড় বেশি পরো।', 'A bit cold — put on an extra layer.'] ],
+  keys: [['起床', 'qǐchuáng', 'ঘুম থেকে ওঠা', 'get up'], ['刷牙', 'shuāyá', 'দাঁত মাজা', 'brush teeth'], ['洗脸', 'xǐliǎn', 'মুখ ধোয়া', 'wash face'], ['差点儿', 'chàdiǎnr', 'প্রায়, অল্পের জন্য', 'almost']] },
+
+{ id: 'breakfast', ic: '🥣', time: '07:00', zh: '吃早饭', bn: 'সকালের নাশতা', en: 'Breakfast', lines: [
+  ['爸爸', '早上好！今天吃什么？', 'Zǎoshang hǎo! Jīntiān chī shénme?', 'সুপ্রভাত! আজ কী খাওয়া হবে?', 'Good morning! What’s for breakfast?'],
+  ['妈妈', '有包子、鸡蛋和牛奶。', 'Yǒu bāozi, jīdàn hé niúnǎi.', 'বাওজি (ভাপা পিঠা), ডিম আর দুধ আছে।', 'There are steamed buns, eggs and milk.'],
+  ['我', '我想喝一杯热茶。', 'Wǒ xiǎng hē yì bēi rè chá.', 'আমি এক কাপ গরম চা খেতে চাই।', 'I’d like a cup of hot tea.'],
+  ['爸爸', '水刚开，我给你倒。', 'Shuǐ gāng kāi, wǒ gěi nǐ dào.', 'পানি এইমাত্র ফুটেছে, আমি ঢেলে দিচ্ছি।', 'The water just boiled — I’ll pour it for you.'],
+  ['我', '谢谢爸爸。这个包子真好吃！', 'Xièxie bàba. Zhège bāozi zhēn hǎochī!', 'ধন্যবাদ বাবা। এই বাওজিটা দারুণ মজার!', 'Thanks, Dad. This bun is really tasty!'],
+  ['妈妈', '慢点儿吃，别着急。', 'Màn diǎnr chī, bié zháojí.', 'আস্তে খাও, তাড়াহুড়ো কোরো না।', 'Eat slowly, don’t rush.'],
+  ['我', '我吃饱了，我走了！', 'Wǒ chībǎo le, wǒ zǒu le!', 'আমার পেট ভরে গেছে, আমি যাচ্ছি!', 'I’m full — I’m off!'] ],
+  keys: [['早饭', 'zǎofàn', 'সকালের নাশতা', 'breakfast'], ['包子', 'bāozi', 'বাওজি, ভাপা পুর-ভরা পিঠা', 'steamed bun'], ['吃饱', 'chībǎo', 'পেট ভরে খাওয়া', 'be full'], ['别着急', 'bié zháojí', 'তাড়াহুড়ো কোরো না', 'don’t rush']] },
+
+{ id: 'metro', ic: '🚇', time: '07:40', zh: '坐地铁', bn: 'মেট্রোতে যাওয়া', en: 'Taking the metro', lines: [
+  ['我', '请问，去北京大学坐几号线？', 'Qǐngwèn, qù Běijīng Dàxué zuò jǐ hào xiàn?', 'শুনছেন, পিকিং বিশ্ববিদ্যালয়ে যেতে কোন লাইনে উঠব?', 'Excuse me, which line goes to Peking University?'],
+  ['工作人员', '坐四号线，在北京大学东门站下车。', 'Zuò sì hào xiàn, zài Běijīng Dàxué Dōngmén zhàn xià chē.', 'চার নম্বর লাইনে উঠুন, পিকিং বিশ্ববিদ্যালয় পূর্ব গেট স্টেশনে নামবেন।', 'Take Line 4 and get off at East Gate of Peking University.'],
+  ['我', '要换车吗？', 'Yào huàn chē ma?', 'লাইন বদলাতে হবে?', 'Do I need to change trains?'],
+  ['工作人员', '不用换，直接坐过去就行。', 'Búyòng huàn, zhíjiē zuò guòqu jiù xíng.', 'বদলাতে হবে না, সোজা চলে গেলেই হবে।', 'No need — it goes straight there.'],
+  ['我', '大概要多长时间？', 'Dàgài yào duō cháng shíjiān?', 'মোটামুটি কতক্ষণ লাগবে?', 'About how long does it take?'],
+  ['工作人员', '二十分钟左右。', 'Èrshí fēnzhōng zuǒyòu.', 'বিশ মিনিটের মতো।', 'About twenty minutes.'],
+  ['广播', '下一站，北京大学东门。请从右边车门下车。', 'Xià yí zhàn, Běijīng Dàxué Dōngmén. Qǐng cóng yòubian chēmén xià chē.', 'পরের স্টেশন পিকিং বিশ্ববিদ্যালয় পূর্ব গেট। ডান দিকের দরজা দিয়ে নামুন।', 'Next stop: East Gate of Peking University. Please exit from the right-side doors.'] ],
+  keys: [['几号线', 'jǐ hào xiàn', 'কত নম্বর লাইন', 'which line'], ['换车', 'huàn chē', 'গাড়ি/লাইন বদলানো', 'change trains'], ['下车', 'xià chē', 'গাড়ি থেকে নামা', 'get off'], ['下一站', 'xià yí zhàn', 'পরের স্টেশন', 'next stop']] },
+
+{ id: 'taxi', ic: '🚕', time: '08:10', zh: '打车', bn: 'ট্যাক্সি নেওয়া', en: 'Taking a taxi', lines: [
+  ['司机', '您好，去哪儿？', 'Nín hǎo, qù nǎr?', 'নমস্কার, কোথায় যাবেন?', 'Hello, where to?'],
+  ['我', '师傅，去火车站，谢谢。', 'Shīfu, qù huǒchēzhàn, xièxie.', 'ভাই, রেলস্টেশনে যাব, ধন্যবাদ।', 'To the train station, please.'],
+  ['司机', '现在有点儿堵车，可能要半个小时。', 'Xiànzài yǒudiǎnr dǔchē, kěnéng yào bàn ge xiǎoshí.', 'এখন একটু জ্যাম, হয়তো আধা ঘণ্টা লাগবে।', 'There’s some traffic now; it may take half an hour.'],
+  ['我', '我九点的火车，来得及吗？', 'Wǒ jiǔ diǎn de huǒchē, láidejí ma?', 'আমার নটার ট্রেন, সময়মতো পৌঁছাতে পারব?', 'My train is at nine — will I make it?'],
+  ['司机', '放心吧，我走小路。', 'Fàngxīn ba, wǒ zǒu xiǎolù.', 'নিশ্চিন্ত থাকুন, আমি ছোট রাস্তা দিয়ে যাচ্ছি।', 'Don’t worry, I’ll take the side roads.'],
+  ['我', '到了，多少钱？可以用手机付吗？', 'Dào le, duōshao qián? Kěyǐ yòng shǒujī fù ma?', 'পৌঁছে গেছি, কত টাকা? মোবাইলে দেওয়া যাবে?', 'We’re here — how much? Can I pay by phone?'],
+  ['司机', '三十五块，扫这个码就行。', 'Sānshíwǔ kuài, sǎo zhège mǎ jiù xíng.', 'পঁয়ত্রিশ ইউয়ান, এই কোডটা স্ক্যান করলেই হবে।', 'Thirty-five yuan — just scan this code.'] ],
+  keys: [['师傅', 'shīfu', 'ভাই/ওস্তাদ (চালক বা কারিগরকে ডাকা)', 'driver/master (address)'], ['堵车', 'dǔchē', 'যানজট', 'traffic jam'], ['来得及', 'láidejí', 'সময়মতো পারা', 'be in time'], ['扫码', 'sǎo mǎ', 'কোড স্ক্যান করা', 'scan a code']] },
+
+{ id: 'office', ic: '🏢', time: '09:00', zh: '到公司', bn: 'অফিসে পৌঁছে', en: 'Arriving at work', lines: [
+  ['同事', '早！你今天来得很早啊。', 'Zǎo! Nǐ jīntiān lái de hěn zǎo a.', 'সুপ্রভাত! আজ তো বেশ আগেই এসেছ।', 'Morning! You’re early today.'],
+  ['我', '早！今天上午有个会，我想先准备一下。', 'Zǎo! Jīntiān shàngwǔ yǒu ge huì, wǒ xiǎng xiān zhǔnbèi yíxià.', 'সুপ্রভাত! আজ সকালে একটা মিটিং আছে, আগে একটু প্রস্তুতি নিতে চাই।', 'Morning! There’s a meeting this morning; I want to prepare first.'],
+  ['同事', '几点开会？在哪个会议室？', 'Jǐ diǎn kāihuì? Zài nǎge huìyìshì?', 'কটায় মিটিং? কোন সভাকক্ষে?', 'What time is the meeting? Which room?'],
+  ['我', '十点，在三楼。经理也来。', 'Shí diǎn, zài sān lóu. Jīnglǐ yě lái.', 'দশটায়, তিনতলায়। ম্যানেজারও আসবেন।', 'At ten, on the third floor. The manager is coming too.'],
+  ['同事', '打印机好像坏了，你要打印的话去二楼吧。', 'Dǎyìnjī hǎoxiàng huài le, nǐ yào dǎyìn de huà qù èr lóu ba.', 'প্রিন্টারটা মনে হয় নষ্ট, প্রিন্ট করতে চাইলে দোতলায় যাও।', 'The printer seems broken; go to the second floor if you need to print.'],
+  ['我', '好的，谢谢提醒！', 'Hǎo de, xièxie tíxǐng!', 'আচ্ছা, মনে করিয়ে দেওয়ার জন্য ধন্যবাদ!', 'OK, thanks for the heads-up!'] ],
+  keys: [['开会', 'kāihuì', 'মিটিং করা', 'have a meeting'], ['准备', 'zhǔnbèi', 'প্রস্তুতি নেওয়া', 'prepare'], ['打印', 'dǎyìn', 'প্রিন্ট করা', 'print'], ['提醒', 'tíxǐng', 'মনে করিয়ে দেওয়া', 'remind']] },
+
+{ id: 'class', ic: '🎓', time: '10:00', zh: '上课', bn: 'ক্লাসে', en: 'In class', lines: [
+  ['老师', '同学们好，我们开始上课。', 'Tóngxuémen hǎo, wǒmen kāishǐ shàngkè.', 'সবাইকে শুভেচ্ছা, ক্লাস শুরু করছি।', 'Hello everyone, let’s start the class.'],
+  ['我', '老师，对不起，我迟到了。', 'Lǎoshī, duìbuqǐ, wǒ chídào le.', 'স্যার/ম্যাডাম, দুঃখিত, দেরি হয়ে গেছে।', 'Sorry, teacher, I’m late.'],
+  ['老师', '没关系，快坐下吧。', 'Méi guānxi, kuài zuòxia ba.', 'ঠিক আছে, তাড়াতাড়ি বসো।', 'That’s fine, sit down quickly.'],
+  ['我', '老师，这个字怎么读？', 'Lǎoshī, zhège zì zěnme dú?', 'এই অক্ষরটা কীভাবে পড়ে?', 'Teacher, how do you read this character?'],
+  ['老师', '读“lǜ”，绿色的绿。', 'Dú “lǜ”, lǜsè de lǜ.', '“lǜ” পড়ে, সবুজ রঙের 绿।', 'It’s read “lǜ”, as in 绿色 (green).'],
+  ['我', '我没听清楚，请您再说一遍。', 'Wǒ méi tīng qīngchu, qǐng nín zài shuō yí biàn.', 'আমি ঠিক শুনতে পাইনি, দয়া করে আরেকবার বলুন।', 'I didn’t catch that, please say it again.'],
+  ['老师', '今天的作业是第五课的练习，明天交。', 'Jīntiān de zuòyè shì dì wǔ kè de liànxí, míngtiān jiāo.', 'আজকের বাড়ির কাজ পাঁচ নম্বর পাঠের অনুশীলন, কাল জমা দেবে।', 'Today’s homework is the Lesson 5 exercises, due tomorrow.'] ],
+  keys: [['上课', 'shàngkè', 'ক্লাস করা', 'attend class'], ['迟到', 'chídào', 'দেরিতে আসা', 'be late'], ['再说一遍', 'zài shuō yí biàn', 'আরেকবার বলুন', 'say it again'], ['作业', 'zuòyè', 'বাড়ির কাজ', 'homework']] },
+
+{ id: 'canteen', ic: '🍱', time: '12:00', zh: '食堂吃午饭', bn: 'ক্যান্টিনে দুপুরের খাবার', en: 'Lunch in the canteen', lines: [
+  ['朋友', '饿死了，我们去食堂吃饭吧。', 'È sǐ le, wǒmen qù shítáng chīfàn ba.', 'খিদেয় মরে যাচ্ছি, চলো ক্যান্টিনে খাই।', 'I’m starving — let’s eat in the canteen.'],
+  ['我', '好啊。今天人好多，要排队。', 'Hǎo a. Jīntiān rén hǎo duō, yào páiduì.', 'চলো। আজ অনেক ভিড়, লাইনে দাঁড়াতে হবে।', 'Sure. Lots of people today, we’ll have to queue.'],
+  ['阿姨', '要什么菜？', 'Yào shénme cài?', 'কোন তরকারি নেবে?', 'Which dishes would you like?'],
+  ['我', '要一份鸡肉，一份青菜，再要一碗米饭。', 'Yào yí fèn jīròu, yí fèn qīngcài, zài yào yì wǎn mǐfàn.', 'এক ভাগ মুরগির মাংস, এক ভাগ সবজি, আর এক বাটি ভাত।', 'One portion of chicken, one of greens, and a bowl of rice.'],
+  ['阿姨', '有辣的，你能吃辣吗？', 'Yǒu là de, nǐ néng chī là ma?', 'এটা ঝাল, তুমি ঝাল খেতে পারো?', 'It’s spicy — can you eat spicy food?'],
+  ['我', '一点点可以，太辣不行。', 'Yìdiǎndiǎn kěyǐ, tài là bù xíng.', 'অল্প পারি, বেশি ঝাল না।', 'A little is fine, not too spicy.'],
+  ['朋友', '我不吃猪肉，这个菜里有没有猪肉？', 'Wǒ bù chī zhūròu, zhège cài li yǒu méiyǒu zhūròu?', 'আমি শূকরের মাংস খাই না, এই তরকারিতে কি শূকরের মাংস আছে?', 'I don’t eat pork — is there pork in this dish?'],
+  ['阿姨', '没有，这是牛肉的。', 'Méiyǒu, zhè shì niúròu de.', 'না, এটা গরুর মাংসের।', 'No, this one is beef.'] ],
+  keys: [['食堂', 'shítáng', 'ক্যান্টিন', 'canteen'], ['排队', 'páiduì', 'লাইনে দাঁড়ানো', 'queue'], ['辣', 'là', 'ঝাল', 'spicy'], ['不吃猪肉', 'bù chī zhūròu', 'শূকরের মাংস খাই না', 'don’t eat pork']] },
+
+{ id: 'restaurant', ic: '🍜', time: '13:00', zh: '在饭馆点菜', bn: 'রেস্তোরাঁয় খাবার অর্ডার', en: 'Ordering at a restaurant', lines: [
+  ['服务员', '欢迎光临！几位？', 'Huānyíng guānglín! Jǐ wèi?', 'স্বাগতম! কজন?', 'Welcome! How many?'],
+  ['我', '两位。有靠窗的位子吗？', 'Liǎng wèi. Yǒu kào chuāng de wèizi ma?', 'দুজন। জানালার পাশে বসার জায়গা আছে?', 'Two. Is there a table by the window?'],
+  ['服务员', '有，这边请。这是菜单。', 'Yǒu, zhèbiān qǐng. Zhè shì càidān.', 'আছে, এদিকে আসুন। এই যে মেনু।', 'Yes, this way please. Here’s the menu.'],
+  ['我', '你们这儿什么菜最有名？', 'Nǐmen zhèr shénme cài zuì yǒumíng?', 'আপনাদের এখানে কোন খাবারটা সবচেয়ে বিখ্যাত?', 'What’s your most famous dish?'],
+  ['服务员', '我们的牛肉面和西红柿炒鸡蛋都很受欢迎。', 'Wǒmen de niúròumiàn hé xīhóngshì chǎo jīdàn dōu hěn shòu huānyíng.', 'আমাদের গরুর মাংসের নুডলস আর টমেটো-ডিম ভাজা দুটোই খুব জনপ্রিয়।', 'Our beef noodles and tomato-and-egg stir-fry are both popular.'],
+  ['我', '那就来一个牛肉面，一个西红柿炒鸡蛋。少放点儿盐。', 'Nà jiù lái yí ge niúròumiàn, yí ge xīhóngshì chǎo jīdàn. Shǎo fàng diǎnr yán.', 'তাহলে একটা গরুর মাংসের নুডলস আর একটা টমেটো-ডিম ভাজা দিন। লবণ একটু কম দেবেন।', 'Then one beef noodles and one tomato-and-egg. Go easy on the salt.'],
+  ['我', '服务员，买单！', 'Fúwùyuán, mǎidān!', 'শুনছেন, বিলটা দিন!', 'Waiter, the bill please!'],
+  ['服务员', '一共八十六块。要打包吗？', 'Yígòng bāshíliù kuài. Yào dǎbāo ma?', 'মোট ছিয়াশি ইউয়ান। প্যাক করে দেব?', 'That’s 86 yuan in total. Would you like a takeaway box?'] ],
+  keys: [['几位', 'jǐ wèi', 'কজন (ভদ্রভাবে)', 'how many people'], ['菜单', 'càidān', 'মেনু', 'menu'], ['买单', 'mǎidān', 'বিল দেওয়া', 'pay the bill'], ['打包', 'dǎbāo', 'প্যাক করে নেওয়া', 'take away']] },
+
+{ id: 'supermarket', ic: '🛒', time: '15:00', zh: '超市买东西', bn: 'সুপারমার্কেটে কেনাকাটা', en: 'At the supermarket', lines: [
+  ['我', '请问，牛奶在哪儿？', 'Qǐngwèn, niúnǎi zài nǎr?', 'শুনছেন, দুধ কোথায়?', 'Excuse me, where is the milk?'],
+  ['店员', '在最里边，冰箱旁边。', 'Zài zuì lǐbian, bīngxiāng pángbiān.', 'একেবারে ভেতরে, ফ্রিজের পাশে।', 'All the way in, next to the fridges.'],
+  ['我', '这个苹果怎么卖？', 'Zhège píngguǒ zěnme mài?', 'এই আপেল কত করে?', 'How much are these apples?'],
+  ['店员', '八块九一斤，今天买二送一。', 'Bā kuài jiǔ yì jīn, jīntiān mǎi èr sòng yī.', 'প্রতি জিন (আধা কেজি) ৮.৯ ইউয়ান, আজ দুটো কিনলে একটা ফ্রি।', '8.9 yuan per jin; buy two, get one free today.'],
+  ['收银员', '要袋子吗？', 'Yào dàizi ma?', 'ব্যাগ লাগবে?', 'Do you need a bag?'],
+  ['我', '不用，我自己带了。', 'Búyòng, wǒ zìjǐ dài le.', 'লাগবে না, নিজেই এনেছি।', 'No thanks, I brought my own.'],
+  ['收银员', '一共五十二块三。微信还是支付宝？', 'Yígòng wǔshí’èr kuài sān. Wēixìn háishi Zhīfùbǎo?', 'মোট ৫২.৩ ইউয়ান। উইচ্যাট না আলিপে?', '52.3 in total. WeChat or Alipay?'],
+  ['我', '微信。我扫你吧。', 'Wēixìn. Wǒ sǎo nǐ ba.', 'উইচ্যাট। আমি আপনারটা স্ক্যান করছি।', 'WeChat. I’ll scan yours.'] ],
+  keys: [['怎么卖', 'zěnme mài', 'কত করে বিক্রি', 'how much is it sold for'], ['斤', 'jīn', 'চীনা ওজন, আধা কেজি', 'half a kilo'], ['袋子', 'dàizi', 'ব্যাগ', 'bag'], ['还是', 'háishi', 'নাকি (প্রশ্নে)', 'or (in questions)']] },
+
+{ id: 'market', ic: '🥬', time: '16:00', zh: '菜市场讲价', bn: 'বাজারে দরদাম', en: 'Bargaining at the market', lines: [
+  ['我', '老板，这个西瓜多少钱？', 'Lǎobǎn, zhège xīguā duōshao qián?', 'ভাই, এই তরমুজটার দাম কত?', 'Boss, how much is this watermelon?'],
+  ['老板', '二十块。很甜的，不甜不要钱。', 'Èrshí kuài. Hěn tián de, bù tián bú yào qián.', 'বিশ ইউয়ান। খুব মিষ্টি, মিষ্টি না হলে টাকা লাগবে না।', '20 yuan. Very sweet — if it’s not, it’s free.'],
+  ['我', '太贵了，便宜一点儿吧。', 'Tài guì le, piányi yìdiǎnr ba.', 'খুব দাম, একটু কমান।', 'Too expensive, a bit cheaper please.'],
+  ['老板', '那十八块，不能再少了。', 'Nà shíbā kuài, bù néng zài shǎo le.', 'তাহলে আঠারো, এর কমে হবে না।', 'Then 18, can’t go lower.'],
+  ['我', '十五块吧，我常来买。', 'Shíwǔ kuài ba, wǒ cháng lái mǎi.', 'পনেরো দিন, আমি তো প্রায়ই কিনতে আসি।', '15 — I come here often.'],
+  ['老板', '好吧好吧，给你。再送你一把葱。', 'Hǎo ba hǎo ba, gěi nǐ. Zài sòng nǐ yì bǎ cōng.', 'আচ্ছা, নাও। সাথে এক আঁটি পেঁয়াজকলি ফ্রি।', 'Fine, fine, here you go. And a bunch of scallions on the house.'] ],
+  keys: [['老板', 'lǎobǎn', 'মালিক/দোকানদার (ডাকার সময়)', 'boss (to a shopkeeper)'], ['便宜一点儿', 'piányi yìdiǎnr', 'একটু কম দামে', 'a bit cheaper'], ['不能再少了', 'bù néng zài shǎo le', 'এর কমে হবে না', 'can’t go lower'], ['送', 'sòng', 'ফ্রি দেওয়া, উপহার দেওয়া', 'give for free']] },
+
+{ id: 'directions', ic: '🧭', time: '16:30', zh: '问路', bn: 'পথ জিজ্ঞেস করা', en: 'Asking the way', lines: [
+  ['我', '你好，请问附近有银行吗？', 'Nǐ hǎo, qǐngwèn fùjìn yǒu yínháng ma?', 'শুনছেন, কাছাকাছি কোনো ব্যাংক আছে?', 'Hi, is there a bank nearby?'],
+  ['路人', '有，一直往前走，到红绿灯往左拐。', 'Yǒu, yìzhí wǎng qián zǒu, dào hónglǜdēng wǎng zuǒ guǎi.', 'আছে, সোজা সামনে যান, সিগন্যালে গিয়ে বাঁয়ে ঘুরুন।', 'Yes, go straight and turn left at the traffic lights.'],
+  ['我', '远不远？走路要多久？', 'Yuǎn bu yuǎn? Zǒulù yào duō jiǔ?', 'দূর কি? হেঁটে কতক্ষণ লাগবে?', 'Is it far? How long on foot?'],
+  ['路人', '不远，走五分钟就到，在一家咖啡店对面。', 'Bù yuǎn, zǒu wǔ fēnzhōng jiù dào, zài yì jiā kāfēidiàn duìmiàn.', 'দূর না, পাঁচ মিনিট হাঁটলেই পৌঁছে যাবেন, একটা কফির দোকানের উল্টো দিকে।', 'Not far, five minutes’ walk, opposite a café.'],
+  ['我', '我是外国人，听不太懂，您能说慢一点儿吗？', 'Wǒ shì wàiguórén, tīng bú tài dǒng, nín néng shuō màn yìdiǎnr ma?', 'আমি বিদেশি, ঠিকমতো বুঝতে পারছি না, একটু আস্তে বলবেন?', 'I’m a foreigner and don’t understand well — could you speak more slowly?'],
+  ['路人', '没问题。我带你过去吧，正好顺路。', 'Méi wèntí. Wǒ dài nǐ guòqu ba, zhènghǎo shùnlù.', 'কোনো সমস্যা নেই। আমি নিয়ে যাচ্ছি, আমার পথেই পড়ে।', 'No problem. I’ll take you there — it’s on my way.'] ],
+  keys: [['附近', 'fùjìn', 'কাছাকাছি', 'nearby'], ['往左拐', 'wǎng zuǒ guǎi', 'বাঁয়ে ঘোরা', 'turn left'], ['红绿灯', 'hónglǜdēng', 'ট্রাফিক সিগন্যাল', 'traffic lights'], ['对面', 'duìmiàn', 'উল্টো দিকে', 'opposite']] },
+
+{ id: 'bank', ic: '🏦', time: '17:00', zh: '在银行', bn: 'ব্যাংকে', en: 'At the bank', lines: [
+  ['我', '你好，我想换钱。', 'Nǐ hǎo, wǒ xiǎng huàn qián.', 'নমস্কার, আমি টাকা ভাঙাতে (মুদ্রা বদল) চাই।', 'Hello, I’d like to exchange money.'],
+  ['职员', '请先取个号，在那边等一下。', 'Qǐng xiān qǔ ge hào, zài nàbiān děng yíxià.', 'আগে একটা নম্বর নিন, ওখানে একটু অপেক্ষা করুন।', 'Please take a number first and wait over there.'],
+  ['职员', '请问您带护照了吗？换多少？', 'Qǐngwèn nín dài hùzhào le ma? Huàn duōshao?', 'পাসপোর্ট এনেছেন? কত বদলাবেন?', 'Did you bring your passport? How much?'],
+  ['我', '带了。我想把一百美元换成人民币。', 'Dài le. Wǒ xiǎng bǎ yìbǎi měiyuán huànchéng rénmínbì.', 'এনেছি। একশো ডলার রেনমিনবিতে বদলাতে চাই।', 'Yes. I’d like to change 100 US dollars into RMB.'],
+  ['我', '另外，我的银行卡不能用了，怎么办？', 'Lìngwài, wǒ de yínhángkǎ bù néng yòng le, zěnme bàn?', 'তাছাড়া আমার ব্যাংক কার্ড চলছে না, কী করব?', 'Also, my bank card stopped working — what should I do?'],
+  ['职员', '可能过期了，我帮您看看。请输入密码。', 'Kěnéng guòqī le, wǒ bāng nín kànkan. Qǐng shūrù mìmǎ.', 'হয়তো মেয়াদ শেষ, আমি দেখে দিচ্ছি। দয়া করে নিজে পিন দিন।', 'It may have expired; let me check. Please enter your PIN.'] ],
+  keys: [['换钱', 'huàn qián', 'মুদ্রা বদল', 'exchange money'], ['取号', 'qǔ hào', 'নম্বর নেওয়া', 'take a number'], ['护照', 'hùzhào', 'পাসপোর্ট', 'passport'], ['密码', 'mìmǎ', 'পাসওয়ার্ড/পিন (কাউকে বলবে না!)', 'password/PIN (never share)']] },
+
+{ id: 'doctor', ic: '🩺', time: '17:40', zh: '看病', bn: 'ডাক্তার দেখানো', en: 'Seeing a doctor', lines: [
+  ['医生', '你哪儿不舒服？', 'Nǐ nǎr bù shūfu?', 'তোমার কোথায় অসুবিধা?', 'What’s bothering you?'],
+  ['我', '我头疼，嗓子也疼，还有点儿发烧。', 'Wǒ tóuténg, sǎngzi yě téng, hái yǒudiǎnr fāshāo.', 'মাথাব্যথা, গলাও ব্যথা, আর একটু জ্বরও আছে।', 'I have a headache, a sore throat and a slight fever.'],
+  ['医生', '这样多长时间了？', 'Zhèyàng duō cháng shíjiān le?', 'কতদিন ধরে এমন?', 'How long has it been like this?'],
+  ['我', '从昨天晚上开始的。', 'Cóng zuótiān wǎnshang kāishǐ de.', 'গতকাল রাত থেকে শুরু হয়েছে।', 'Since last night.'],
+  ['医生', '你对什么药过敏吗？', 'Nǐ duì shénme yào guòmǐn ma?', 'কোনো ওষুধে অ্যালার্জি আছে?', 'Are you allergic to any medicine?'],
+  ['我', '没有。', 'Méiyǒu.', 'না, নেই।', 'No.'],
+  ['医生', '是感冒。多喝水，好好休息。这个药一天三次，饭后吃。', 'Shì gǎnmào. Duō hē shuǐ, hǎohǎo xiūxi. Zhège yào yì tiān sān cì, fàn hòu chī.', 'সর্দি-জ্বর। বেশি পানি খাও, ভালো করে বিশ্রাম নাও। এই ওষুধ দিনে তিনবার, খাওয়ার পরে।', 'It’s a cold. Drink plenty of water and rest. Take this three times a day after meals.'] ],
+  keys: [['不舒服', 'bù shūfu', 'অসুস্থ বোধ', 'feel unwell'], ['发烧', 'fāshāo', 'জ্বর', 'have a fever'], ['过敏', 'guòmǐn', 'অ্যালার্জি', 'allergic'], ['感冒', 'gǎnmào', 'সর্দি-জ্বর', 'a cold']] },
+
+{ id: 'delivery', ic: '📦', time: '18:30', zh: '取快递', bn: 'পার্সেল নেওয়া', en: 'Picking up a parcel', lines: [
+  ['快递员', '喂，你好，你的快递到了。你在家吗？', 'Wéi, nǐ hǎo, nǐ de kuàidì dào le. Nǐ zài jiā ma?', 'হ্যালো, আপনার পার্সেল এসেছে। বাসায় আছেন?', 'Hello, your parcel has arrived. Are you home?'],
+  ['我', '我还在路上，大概二十分钟到家。', 'Wǒ hái zài lùshang, dàgài èrshí fēnzhōng dào jiā.', 'আমি এখনো পথে, মোটামুটি বিশ মিনিটে বাসায় পৌঁছাব।', 'I’m still on the way, home in about twenty minutes.'],
+  ['快递员', '那我放在门口的快递柜里，好吗？', 'Nà wǒ fàng zài ménkǒu de kuàidìguì li, hǎo ma?', 'তাহলে দরজার কাছের পার্সেল-লকারে রেখে দিই?', 'Then shall I put it in the parcel locker by the entrance?'],
+  ['我', '好的，麻烦你了。', 'Hǎo de, máfan nǐ le.', 'ঠিক আছে, কষ্ট দিলাম।', 'OK, sorry for the trouble.'],
+  ['快递员', '取件码发到你手机上了。', 'Qǔjiànmǎ fā dào nǐ shǒujī shang le.', 'পার্সেল তোলার কোড আপনার মোবাইলে পাঠিয়ে দিয়েছি।', 'The pickup code has been sent to your phone.'],
+  ['我', '收到了，谢谢！', 'Shōudào le, xièxie!', 'পেয়েছি, ধন্যবাদ!', 'Got it, thanks!'] ],
+  keys: [['快递', 'kuàidì', 'কুরিয়ার/পার্সেল', 'parcel/courier'], ['喂', 'wéi', 'হ্যালো (ফোনে)', 'hello (phone)'], ['麻烦你了', 'máfan nǐ le', 'কষ্ট দিলাম/ধন্যবাদ', 'sorry for the trouble'], ['收到', 'shōudào', 'পেয়েছি', 'received']] },
+
+{ id: 'haircut', ic: '💈', time: '19:00', zh: '理发', bn: 'চুল কাটা', en: 'Getting a haircut', lines: [
+  ['理发师', '您想怎么剪？', 'Nín xiǎng zěnme jiǎn?', 'কীভাবে কাটাতে চান?', 'How would you like it cut?'],
+  ['我', '剪短一点儿，旁边短一些，上面不要太短。', 'Jiǎn duǎn yìdiǎnr, pángbiān duǎn yìxiē, shàngmiàn bú yào tài duǎn.', 'একটু ছোট করে দিন, দুই পাশে বেশি ছোট, ওপরে খুব ছোট না।', 'A bit shorter — shorter on the sides, not too short on top.'],
+  ['理发师', '要洗头吗？', 'Yào xǐ tóu ma?', 'চুল ধুয়ে দেব?', 'Would you like a wash?'],
+  ['我', '要。水别太热。', 'Yào. Shuǐ bié tài rè.', 'হ্যাঁ। পানি যেন বেশি গরম না হয়।', 'Yes. Not too hot, please.'],
+  ['理发师', '您看看，这样可以吗？', 'Nín kànkan, zhèyàng kěyǐ ma?', 'দেখুন তো, এমন হলে চলবে?', 'Have a look — is this OK?'],
+  ['我', '很好，比以前精神多了！', 'Hěn hǎo, bǐ yǐqián jīngshen duō le!', 'খুব ভালো, আগের চেয়ে অনেক ফিটফাট লাগছে!', 'Great — I look much sharper than before!'] ],
+  keys: [['剪', 'jiǎn', 'কাটা (কাঁচি দিয়ে)', 'cut'], ['短', 'duǎn', 'ছোট', 'short'], ['洗头', 'xǐ tóu', 'চুল ধোয়া', 'wash hair'], ['精神', 'jīngshen', 'চনমনে, ফিটফাট', 'smart, lively']] },
+
+{ id: 'evening', ic: '🏠', time: '20:00', zh: '晚上回家', bn: 'সন্ধ্যায় বাসায় ফেরা', en: 'Home in the evening', lines: [
+  ['我', '我回来了！', 'Wǒ huílai le!', 'আমি ফিরেছি!', 'I’m home!'],
+  ['妈妈', '回来啦！今天累不累？', 'Huílai la! Jīntiān lèi bu lèi?', 'ফিরেছ! আজ ক্লান্ত লাগছে?', 'Welcome back! Tired today?'],
+  ['我', '有点儿累，不过考试考得不错。', 'Yǒudiǎnr lèi, búguò kǎoshì kǎo de búcuò.', 'একটু ক্লান্ত, তবে পরীক্ষা ভালো হয়েছে।', 'A little, but the exam went well.'],
+  ['妈妈', '太好了！先洗手，马上吃晚饭。', 'Tài hǎo le! Xiān xǐ shǒu, mǎshàng chī wǎnfàn.', 'দারুণ! আগে হাত ধুয়ে নাও, এখনই রাতের খাবার।', 'Great! Wash your hands; dinner is ready soon.'],
+  ['爸爸', '吃完饭我们一起看电视吧。', 'Chīwán fàn wǒmen yìqǐ kàn diànshì ba.', 'খাওয়ার পরে চলো একসাথে টিভি দেখি।', 'After dinner let’s watch TV together.'],
+  ['我', '我得先写作业，写完再看。', 'Wǒ děi xiān xiě zuòyè, xiěwán zài kàn.', 'আমাকে আগে বাড়ির কাজ করতে হবে, শেষ করে দেখব।', 'I have to do my homework first, then I’ll watch.'] ],
+  keys: [['回来', 'huílai', 'ফিরে আসা', 'come back'], ['累', 'lèi', 'ক্লান্ত', 'tired'], ['不过', 'búguò', 'তবে', 'but'], ['得', 'děi', 'করতেই হবে', 'have to']] },
+
+{ id: 'bedtime', ic: '🌙', time: '22:30', zh: '睡觉前', bn: 'ঘুমানোর আগে', en: 'Before bed', lines: [
+  ['妈妈', '十点半了，该睡觉了。', 'Shí diǎn bàn le, gāi shuìjiào le.', 'সাড়ে দশটা বেজে গেছে, এখন ঘুমানোর সময়।', 'It’s half past ten — time for bed.'],
+  ['我', '我再看一会儿手机。', 'Wǒ zài kàn yíhuìr shǒujī.', 'আর একটু মোবাইল দেখি।', 'I’ll look at my phone a bit longer.'],
+  ['妈妈', '别玩儿了，明天还要早起呢。', 'Bié wánr le, míngtiān hái yào zǎo qǐ ne.', 'আর খেলো না, কাল আবার ভোরে উঠতে হবে।', 'Stop playing, you need to get up early tomorrow.'],
+  ['我', '好吧。请帮我把闹钟定到六点。', 'Hǎo ba. Qǐng bāng wǒ bǎ nàozhōng dìng dào liù diǎn.', 'আচ্ছা। অ্যালার্মটা ছটায় দিয়ে দাও তো।', 'OK. Please set my alarm for six.'],
+  ['妈妈', '定好了。记得关灯。', 'Dìng hǎo le. Jìde guān dēng.', 'দিয়ে দিয়েছি। বাতি নেভাতে ভুলো না।', 'Done. Remember to turn off the light.'],
+  ['我', '晚安，妈妈。', 'Wǎn’ān, māma.', 'শুভরাত্রি, মা।', 'Good night, Mom.'],
+  ['妈妈', '晚安，做个好梦。', 'Wǎn’ān, zuò ge hǎo mèng.', 'শুভরাত্রি, ভালো স্বপ্ন দেখো।', 'Good night, sweet dreams.'] ],
+  keys: [['该…了', 'gāi … le', 'এখন … করার সময়', 'it’s time to …'], ['闹钟', 'nàozhōng', 'অ্যালার্ম ঘড়ি', 'alarm clock'], ['关灯', 'guān dēng', 'বাতি নেভানো', 'turn off the light'], ['晚安', 'wǎn’ān', 'শুভরাত্রি', 'good night']] }
+];
+// সবসময় কাজে লাগে এমন ছোট বাক্য
+window.HSK_DAILY_PHRASES = [
+  ['🙏', 'ভদ্রতা', 'Politeness', [['谢谢！', 'Xièxie!', 'ধন্যবাদ!', 'Thank you!'], ['不客气。', 'Bú kèqi.', 'স্বাগতম/কিছু না।', 'You’re welcome.'], ['对不起。', 'Duìbuqǐ.', 'দুঃখিত।', 'Sorry.'], ['没关系。', 'Méi guānxi.', 'ঠিক আছে।', 'It’s OK.'], ['麻烦你了。', 'Máfan nǐ le.', 'কষ্ট দিলাম।', 'Sorry to trouble you.'], ['辛苦了！', 'Xīnkǔ le!', 'অনেক খাটলেন!', 'Thanks for your hard work!']]],
+  ['❓', 'না বুঝলে', 'When you don’t understand', [['我听不懂。', 'Wǒ tīng bù dǒng.', 'আমি বুঝতে পারছি না।', 'I don’t understand.'], ['请说慢一点儿。', 'Qǐng shuō màn yìdiǎnr.', 'দয়া করে আস্তে বলুন।', 'Please speak slowly.'], ['请再说一遍。', 'Qǐng zài shuō yí biàn.', 'আরেকবার বলুন।', 'Please say it again.'], ['这个用中文怎么说？', 'Zhège yòng Zhōngwén zěnme shuō?', 'এটা চীনা ভাষায় কীভাবে বলে?', 'How do you say this in Chinese?'], ['你能写下来吗？', 'Nǐ néng xiě xialai ma?', 'লিখে দিতে পারবেন?', 'Can you write it down?']]],
+  ['🤝', 'পরিচয়', 'Introductions', [['我叫……', 'Wǒ jiào …', 'আমার নাম …', 'My name is …'], ['我是孟加拉国人。', 'Wǒ shì Mèngjiālāguó rén.', 'আমি বাংলাদেশি।', 'I’m from Bangladesh.'], ['认识你很高兴。', 'Rènshi nǐ hěn gāoxìng.', 'তোমার সাথে পরিচিত হয়ে ভালো লাগল।', 'Nice to meet you.'], ['我在学中文。', 'Wǒ zài xué Zhōngwén.', 'আমি চীনা ভাষা শিখছি।', 'I’m learning Chinese.'], ['加个微信吧。', 'Jiā ge Wēixìn ba.', 'চলো উইচ্যাটে যুক্ত হই।', 'Let’s add each other on WeChat.']]],
+  ['🆘', 'জরুরি অবস্থা', 'Emergencies', [['救命！', 'Jiùmìng!', 'বাঁচাও!', 'Help!'], ['我迷路了。', 'Wǒ mílù le.', 'আমি পথ হারিয়ে ফেলেছি।', 'I’m lost.'], ['我的钱包丢了。', 'Wǒ de qiánbāo diū le.', 'আমার মানিব্যাগ হারিয়ে গেছে।', 'I lost my wallet.'], ['请叫救护车！', 'Qǐng jiào jiùhùchē!', 'অ্যাম্বুলেন্স ডাকুন!', 'Call an ambulance!'], ['厕所在哪儿？', 'Cèsuǒ zài nǎr?', 'টয়লেট কোথায়?', 'Where’s the toilet?']]]
+];
+
+</script>
+<script>/* js/daily.js */
+/*
+ * daily.js — সারাদিনের কথা (#daily)
+ *  সকালে ঘুম থেকে ওঠা থেকে রাতে ঘুমানো পর্যন্ত রোজকার চীনা কথোপকথন (data/daily-life.js)।
+ *  - প্রতিটা লাইনে চাপলে শোনা যায়; “সব শোনো”, শ্যাডোয়িং (শুনে নিজে বলার বিরতি), আর রোল-প্লে:
+ *    “我”-এর লাইন বাজে না — তুমি নিজে বলো, তারপর মিলিয়ে দেখো।
+ *  - পিনইন বা অনুবাদ লুকিয়ে নিজেকে যাচাই করা যায়।
+ *  মাইক্রোফোন ব্যবহার করা হয় না (গোপনীয়তা) — বলাটা তুমি নিজে শুনে মেলাও।
+ */
+(function () {
+  const $ = s => document.querySelector(s);
+  const A = () => window.APP;
+  const EN = () => window.HSK_LANG === 'en';
+  const L = (bn, en) => (EN() ? en : bn);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const N = n => (EN() ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]));
+  const toneOf = s => { const m = s.normalize('NFD').match(/[̄́̌̀]/); return m ? { '̄': 1, '́': 2, '̌': 3, '̀': 4 }[m[0]] : 5; };
+  const cpy = p => esc(p).split(/(\s+)/).map(w => /\s/.test(w) ? w : `<span class="t${toneOf(w)}">${w}</span>`).join('');
+  const seen = () => { try { return JSON.parse(localStorage.getItem('hsk_dailySeen') || '{}'); } catch (e) { return {}; } };
+  const mark = id => { const s = seen(); s[id] = 1; try { localStorage.setItem('hsk_dailySeen', JSON.stringify(s)); } catch (e) {} };
+  let cur = null, play = 0, hidePy = false, hideTr = false;
+
+  function show() { const v = $('#v-daily'); if (!v) return; if (cur) return scene(cur); list(); }
+  function list() {
+    const v = $('#v-daily'), D = window.HSK_DAILY || [], P = window.HSK_DAILY_PHRASES || [], sn = seen(); play++;
+    v.innerHTML = `<h1>${L('সারাদিনের কথা', 'A day in Chinese')} <span class="zh" style="color:var(--red)">一天的中文</span></h1>
+      <p class="sub">${L('ঘুম থেকে ওঠা, নাশতা, মেট্রো, ক্লাস-অফিস, দোকান, ডাক্তার… — একজন মানুষ সারাদিন যা যা বলে, সেই কথোপকথনগুলো সময় ধরে সাজানো। প্রতিটা লাইন শোনো, শ্যাডোয়িং করো, রোল-প্লেতে নিজে বলো।', 'Waking up, breakfast, the metro, class and work, shops, the doctor… the conversations a person has through a day, in time order. Listen, shadow, and speak your part in role-play.')}</p>
+      <div class="dlLine">${D.map(s => `<button class="dlCard ${sn[s.id] ? 'seen' : ''}" data-id="${s.id}"><time>${s.time}</time><span class="dlIc">${s.ic}</span><b class="zh">${esc(s.zh)}</b><span>${esc(EN() ? s.en : s.bn)}</span><small>${N(s.lines.length)} ${L('লাইন', 'lines')}${sn[s.id] ? ' · ✓' : ''}</small></button>`).join('')}</div>
+      <h2>${L('সবসময় কাজে লাগে', 'Always useful')}</h2>
+      <div class="dlPh">${P.map(g => `<div class="card"><b>${g[0]} ${esc(EN() ? g[2] : g[1])}</b>${g[3].map(p => `<button class="dlP" data-zh="${esc(p[0])}"><span class="zh">${esc(p[0])}</span><span class="py">${cpy(p[1])}</span><small>${esc(EN() ? p[3] : p[2])}</small></button>`).join('')}</div>`).join('')}</div>`;
+    v.querySelector('.dlLine').onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; cur = b.dataset.id; scene(cur); scrollTo(0, 0); };
+    v.querySelector('.dlPh').onclick = e => { const b = e.target.closest('[data-zh]'); if (b) A().speak(b.dataset.zh.replace(/……/g, '')); };
+  }
+  function scene(id) {
+    const v = $('#v-daily'), D = window.HSK_DAILY || [], i = D.findIndex(s => s.id === id), s = D[i]; if (!s) { cur = null; return list(); } play++;
+    const me = '我';
+    v.innerHTML = `<div class="bar"><button class="btn sm" id="dlBack">← ${L('সব দৃশ্য', 'All scenes')}</button><span class="keys">${s.time} · ${N(i + 1)}/${N(D.length)}</span></div>
+      <h1>${s.ic} <span class="zh">${esc(s.zh)}</span></h1><p class="sub">${esc(EN() ? s.en : s.bn)}</p>
+      <div class="bar dlCtl"><button class="btn pri" id="dlAll">▶ ${L('সব শোনো', 'Play all')}</button><button class="btn" id="dlSh">🗣 ${L('শ্যাডোয়িং', 'Shadowing')}</button><button class="btn" id="dlRole">🎭 ${L('রোল-প্লে: তুমি “我”', 'Role-play: you are “我”')}</button>
+        <button class="btn sm ${hidePy ? 'on' : ''}" id="dlPy">${L('পিনইন লুকাও', 'Hide pinyin')}</button><button class="btn sm ${hideTr ? 'on' : ''}" id="dlTr">${L('অনুবাদ লুকাও', 'Hide translation')}</button></div>
+      <div class="dlLines ${hidePy ? 'nopy' : ''} ${hideTr ? 'notr' : ''}" id="dlLines">${s.lines.map((l, k) => `<button class="dlL ${l[0] === me ? 'me' : ''}" data-k="${k}"><i class="zh">${esc(l[0])}</i><span class="zh dlZ">${esc(l[1])}</span><span class="py">${cpy(l[2])}</span><small>${esc(EN() ? l[4] : l[3])}</small></button>`).join('')}</div>
+      <h2>${L('মূল শব্দ ও কাঠামো', 'Key words & patterns')}</h2>
+      <div class="dlKeys">${s.keys.map(k => `<button class="dlP" data-zh="${esc(k[0].replace(/…/g, ''))}"><span class="zh">${esc(k[0])}</span><span class="py">${cpy(k[1])}</span><small>${esc(EN() ? k[3] : k[2])}</small></button>`).join('')}</div>
+      <div class="bar" style="margin-top:16px">${i > 0 ? `<button class="btn" data-go="${D[i - 1].id}">← ${esc(D[i - 1].zh)}</button>` : ''}${i < D.length - 1 ? `<button class="btn pri" data-go="${D[i + 1].id}" style="margin-left:auto">${esc(D[i + 1].zh)} →</button>` : ''}</div>`;
+    mark(id);
+    const lines = [...v.querySelectorAll('.dlL')];
+    $('#dlBack').onclick = () => { cur = null; list(); scrollTo(0, 0); };
+    v.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { cur = b.dataset.go; scene(cur); scrollTo(0, 0); });
+    $('#dlLines').onclick = e => { const b = e.target.closest('.dlL'); if (!b) return; play++; lines.forEach(x => x.classList.remove('on', 'you')); b.classList.add('on'); A().speak(s.lines[+b.dataset.k][1]); };
+    v.querySelector('.dlKeys').onclick = e => { const b = e.target.closest('[data-zh]'); if (b) A().speak(b.dataset.zh); };
+    $('#dlPy').onclick = () => { hidePy = !hidePy; $('#dlLines').classList.toggle('nopy', hidePy); $('#dlPy').classList.toggle('on', hidePy); };
+    $('#dlTr').onclick = () => { hideTr = !hideTr; $('#dlLines').classList.toggle('notr', hideTr); $('#dlTr').classList.toggle('on', hideTr); };
+    const run = mode => { const id0 = ++play; let k = 0;
+      const step = () => { if (id0 !== play || !document.contains(lines[0]) || k >= lines.length) { lines.forEach(x => x.classList.remove('on', 'you')); return; }
+        lines.forEach(x => x.classList.remove('on', 'you')); const el = lines[k], l = s.lines[k], text = l[1]; k++;
+        el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        if (mode === 'role' && l[0] === me) { el.classList.add('you'); setTimeout(() => { if (id0 !== play) return; el.classList.add('on'); A().speak(text, 'zh-CN', () => setTimeout(step, 500)); }, 1500 + [...text].length * 380); return; }
+        el.classList.add('on'); const gap = mode === 'shadow' ? 800 + [...text].length * 300 : 350;
+        const ok = A().speak(text, 'zh-CN', () => setTimeout(step, gap)); if (ok === false) setTimeout(step, 1200 + [...text].length * 200); };
+      step(); };
+    $('#dlAll').onclick = () => run('all'); $('#dlSh').onclick = () => run('shadow'); $('#dlRole').onclick = () => run('role');
+  }
+  window.MORE_VIEWS = Object.assign(window.MORE_VIEWS || {}, { daily: show });
+})();
+
+</script>
+<script>/* js/plan.js */
+/*
+ * plan.js — দৈনিক শব্দ-লক্ষ্য (#plan)
+ *  - লেভেল আর দিনে কটা শব্দ বাছো; পুরো লেভেল দিন-দিন ভাগ হয়ে যায়।
+ *  - প্রতিদিন তিন ধাপ: ① দেখো ও শোনো → ② টাইপ করো → ③ ছোট পরীক্ষা (আজকের শব্দ + আগের দিনের কয়েকটা রিভিশন)।
+ *  - পরীক্ষায় ৭০% পেলে দিনটা শেষ হয়; ফল SRS-এ যায়, তাই পরে রিভিউতেও শব্দগুলো ফিরে আসে।
+ *  - কোনো দিন বাদ গেলে পরিকল্পনা পিছিয়ে যায় না — যেখানে থেমেছ সেখান থেকেই শুরু।
+ * সব তথ্য শুধু এই ডিভাইসের localStorage-এ।
+ */
+(function () {
+  const $ = s => document.querySelector(s);
+  const A = () => window.APP;
+  const EN = () => window.HSK_LANG === 'en';
+  const L = (bn, en) => (EN() ? en : bn);
+  const N = n => (EN() ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const get = (k, d) => { try { const v = localStorage.getItem('hsk_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem('hsk_' + k, JSON.stringify(v)); } catch (e) {} };
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const fx = n => { try { window.FX && FX.play(n); } catch (e) {} };
+  const LVN = l => (window.HSK_LVN ? window.HSK_LVN(l) : N(l));
+  const VER = () => window.HSK_VER || 2;
+  const mean = w => (EN() ? w[4] : w[5] || w[4]).split(/[;；]/)[0].trim();
+  const strip = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ü|u:/g, 'v').replace(/[^a-z]/g, '');
+
+  let cfg = get('planCfg', { l: 1, n: 10 });
+  const key = () => `plan_${VER()}_${cfg.l}_${cfg.n}`;
+  let P = null, step = 0, S = null;
+  function load() { if (!(window.HSK_LEVELS || [1, 2, 3, 4, 5, 6]).includes(cfg.l)) cfg.l = 1; P = get(key(), { done: {} }); }
+  const words = () => (A() ? A().words() : []).filter(w => w[0] === cfg.l);
+  const days = () => { const ws = words(), out = []; for (let i = 0; i < ws.length; i += cfg.n) out.push(ws.slice(i, i + cfg.n)); return out; };
+  const curIdx = () => { const D = days(); for (let i = 0; i < D.length; i++) if (!P.done[i]) return i; return D.length; };
+  const doneToday = () => Object.values(P.done).filter(d => d === today()).length;
+  function streak() { const set = new Set(Object.values(P.done)); let n = 0; const d = new Date(); if (!set.has(today())) d.setDate(d.getDate() - 1);
+    for (;;) { const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (set.has(k)) { n++; d.setDate(d.getDate() - 1); } else break; } return n; }
+
+  function show() { load(); render(); }
+  function render() {
+    const v = $('#v-plan'); if (!v) return; const D = days(), ci = curIdx(), dn = Object.keys(P.done).length, left = D.length - dn;
+    const fin = new Date(); fin.setDate(fin.getDate() + Math.max(0, left - (doneToday() ? 0 : 1)));
+    const lvls = window.HSK_LEVELS || [1, 2, 3, 4, 5, 6];
+    v.innerHTML = `<h1>${L('দৈনিক লক্ষ্য', 'Daily target')} <span class="zh" style="color:var(--red)">每日计划</span></h1>
+      <p class="sub">${L('প্রতিদিন অল্প অল্প নতুন শব্দ: দেখো-শোনো, টাইপ করো, তারপর ছোট পরীক্ষা। কোনো দিন বাদ গেলেও সমস্যা নেই — যেখানে থেমেছিলে সেখান থেকেই চলবে।', 'A few new words every day: look and listen, type, then a short test. Miss a day? No problem — you continue where you stopped.')}</p>
+      <div class="plSet card">
+        <label>${L('তালিকা', 'List')}<button class="btn sm" id="plVer">HSK ${VER() === 3 ? '3.0' : '2.0'} ⇄</button></label>
+        <label>${L('লেভেল', 'Level')}<select id="plLv">${lvls.map(l => `<option value="${l}" ${l === cfg.l ? 'selected' : ''}>HSK ${LVN(l)}</option>`).join('')}</select></label>
+        <label>${L('দিনে শব্দ', 'Words/day')}<select id="plN">${[5, 8, 10, 15, 20, 30].map(n => `<option value="${n}" ${n === cfg.n ? 'selected' : ''}>${N(n)}</option>`).join('')}</select></label>
+      </div>
+      <div class="plStats">
+        <div><b>${N(dn)}/${N(D.length)}</b><span>${L('দিন শেষ', 'days done')}</span></div>
+        <div><b>${N(Math.min(dn * cfg.n, words().length))}</b><span>${L('শব্দ শেখা', 'words learned')}</span></div>
+        <div><b>🔥 ${N(streak())}</b><span>${L('টানা দিন', 'day streak')}</span></div>
+        <div><b>${left ? fin.toLocaleDateString(EN() ? 'en-GB' : 'bn-BD', { day: 'numeric', month: 'short' }) : '🏁'}</b><span>${L('শেষ হবে (রোজ করলে)', 'finish date (daily)')}</span></div>
+      </div>
+      <div id="plToday"></div>
+      <h2>${L('দিনের ছক', 'Day map')}</h2>
+      <div class="plCal">${D.map((d, i) => `<button data-d="${i}" class="${P.done[i] ? 'ok' : i === ci ? 'cur' : ''}" title="${esc(d.map(w => w[1]).join(' '))}">${N(i + 1)}</button>`).join('')}</div>
+      <p class="keys">${L('সবুজ = শেষ, লাল ফ্রেম = আজকের দিন। শেষ হওয়া যেকোনো দিনে চাপলে সেই শব্দগুলো আবার দেখা যায়।', 'Green = done, red frame = today. Tap any finished day to revisit its words.')}</p>`;
+    $('#plVer').onclick = () => { const b = document.getElementById('verBtn'); if (b) b.click(); };
+    $('#plLv').onchange = e => { cfg.l = +e.target.value; put('planCfg', cfg); step = 0; S = null; show(); };
+    $('#plN').onchange = e => { cfg.n = +e.target.value; put('planCfg', cfg); step = 0; S = null; show(); };
+    v.querySelector('.plCal').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; const i = +b.dataset.d; if (i > ci) return A().react && A().react(false, true); open(i); };
+    if (!S || S.i !== ci) open(ci, true); else today_();
+  }
+  function open(i, quiet) { const D = days(); S = { i, ws: D[i] || [], view: i !== curIdx() }; step = 0; today_(); if (!quiet) $('#plToday').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+  // ---------- আজকের কাজ ----------
+  function today_() {
+    const box = $('#plToday'); if (!box) return; const D = days();
+    if (!S.ws.length) { box.innerHTML = `<div class="card plDone"><div class="zh plBig">🏆</div><h2>${L('পুরো লেভেল শেষ!', 'Whole level finished!')}</h2><p>${L('এবার পরের লেভেল বাছো, অথবা রিভিউ (SRS) চালিয়ে যাও।', 'Pick the next level, or keep up your SRS reviews.')}</p><a class="btn pri" href="#review" style="text-decoration:none;display:inline-grid;place-items:center">${L('রিভিউতে যাও', 'Go to review')}</a></div>`; return; }
+    if (!S.view && doneToday() && step === 0 && !S.go) {
+      box.innerHTML = `<div class="card plDone"><div class="zh plBig">好!</div><h2>${L('আজকের লক্ষ্য পূরণ হয়েছে 🎉', 'Today’s target is done 🎉')}</h2><p>${L(`কাল আবার দিন ${N(S.i + 1)} থেকে। চাইলে এখনই পরের দিনটাও করে ফেলতে পারো।`, `Tomorrow continues with day ${S.i + 1}. You can also do the next day now.`)}</p><button class="btn pri" id="plMore">${L('আরেকটা দিন এগিয়ে যাও →', 'Do one more day →')}</button></div>`;
+      $('#plMore').onclick = () => { S.go = 1; today_(); }; return;
+    }
+    const steps = [L('① দেখো ও শোনো', '① Look & listen'), L('② টাইপ করো', '② Type'), L('③ ছোট পরীক্ষা', '③ Mini test')];
+    box.innerHTML = `<div class="card plCard"><div class="meta"><b>${L('দিন', 'Day')} ${N(S.i + 1)} / ${N(D.length)} · HSK ${LVN(cfg.l)} · ${N(S.ws.length)} ${L('শব্দ', 'words')}${S.view ? ' · ' + L('আবার দেখা', 'revisit') : ''}</b></div>
+      <div class="plSteps">${steps.map((t, k) => `<button data-s="${k}" class="${k === step ? 'on' : ''} ${k < step ? 'ok' : ''}">${t}</button>`).join('')}</div><div id="plBody"></div></div>`;
+    box.querySelector('.plSteps').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const k = +b.dataset.s; if (k <= step || S.view) { step = k; today_(); } };
+    [look, type, test][step]();
+  }
+  function look() {
+    const b = $('#plBody');
+    b.innerHTML = `<div class="bar"><button class="btn" id="plAll">🔊 ${L('সব শোনো', 'Play all')}</button><span class="keys">${L('প্রতিটা কার্ডে চাপলে শোনা যায় আর বিস্তারিত খোলে।', 'Tap a card to hear it and open details.')}</span></div>
+      <div class="plWords">${S.ws.map(w => `<button class="plW" data-h="${esc(w[1])}"><b class="zh">${esc(w[1])}</b><span class="py">${A().colorPy(w[2])}</span><small>${esc(mean(w))}</small></button>`).join('')}</div>
+      <button class="btn pri" id="plNext">${L('মনে হচ্ছে শিখেছি → টাইপ করি', 'Got them → let’s type')}</button>`;
+    b.querySelector('.plWords').onclick = e => { const c = e.target.closest('.plW'); if (!c) return; A().speak(c.dataset.h); c.classList.add('seen'); if (e.detail === 2 || e.shiftKey) A().openWord(c.dataset.h); };
+    b.querySelector('.plWords').ondblclick = e => { const c = e.target.closest('.plW'); if (c) A().openWord(c.dataset.h); };
+    let playing = 0; $('#plAll').onclick = () => { const me = ++playing; let i = 0; const cards = [...b.querySelectorAll('.plW')];
+      const go = () => { if (me !== playing || !document.contains(b) || i >= cards.length) { cards.forEach(c => c.classList.remove('on')); return; } cards.forEach(c => c.classList.remove('on')); const c = cards[i++]; c.classList.add('on', 'seen'); const ok = A().speak(c.dataset.h, 'zh-CN', () => setTimeout(go, 700)); if (ok === false) setTimeout(go, 1400); }; go(); };
+    $('#plNext').onclick = () => { step = 1; S.t = null; fx('on'); today_(); };
+  }
+  function type() {
+    const b = $('#plBody'); if (!S.t) S.t = { q: shuf(S.ws), i: 0, ok: 0, miss: 0, wrong: 0 };
+    const T = S.t; if (T.i >= T.q.length) { b.innerHTML = `<div class="plRes"><b>${L('টাইপিং শেষ!', 'Typing done!')}</b> ${L('প্রথমবারেই ঠিক', 'Right first time')}: ${N(T.ok)}/${N(T.q.length)}</div><button class="btn pri" id="plNext">${L('পরীক্ষা দাও →', 'Take the test →')}</button>`; $('#plNext').onclick = () => { step = 2; S.q = null; today_(); }; return; }
+    const w = T.q[T.i];
+    b.innerHTML = `<div class="plType"><div class="meta"><span>${N(T.i + 1)}/${N(T.q.length)}</span><button class="btn sm" id="plSay">🔊</button></div>
+      <div class="zh plBig">${esc(w[1])}</div><div class="plMean">${esc(mean(w))}</div>
+      <div id="plHint" class="py plHint">${T.wrong ? A().colorPy(w[2]) : ''}</div>
+      <input id="plIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L('পিনইন লেখো (টোন ছাড়া চলবে)', 'Type pinyin (tones optional)')}" style="width:100%;font-size:20px;text-align:center">
+      <div class="bar" style="justify-content:center;margin-top:10px"><button class="btn" id="plSkip">${L('দেখাও', 'Show')}</button><button class="btn pri" id="plOk">${L('যাচাই', 'Check')}</button></div></div>`;
+    const inp = $('#plIn'); setTimeout(() => inp.focus(), 30);
+    const check = () => { const a = strip(inp.value), t = strip(w[2]); if (!a) return;
+      if (a === t || a.replace(/v/g, 'u') === t.replace(/v/g, 'u')) { if (!T.wrong) T.ok++; A().react(true, true); A().speak(w[1]); T.i++; T.wrong = 0; setTimeout(type, 450); }
+      else { T.wrong++; A().react(false, true); $('#plHint').innerHTML = A().colorPy(w[2]); inp.select(); } };
+    inp.onkeydown = e => { if (e.key === 'Enter') check(); };
+    $('#plOk').onclick = check; $('#plSay').onclick = () => A().speak(w[1]);
+    $('#plSkip').onclick = () => { T.wrong++; $('#plHint').innerHTML = A().colorPy(w[2]); A().speak(w[1]); inp.focus(); };
+  }
+  function test() {
+    const b = $('#plBody');
+    if (!S.q) { const prev = days().slice(0, S.i).flat(), rev = shuf(prev).slice(0, Math.min(5, prev.length)), all = words();
+      S.q = { list: shuf(S.ws.concat(rev)).map(w => { const k = Math.random() < .5 ? 'm' : 'h'; const pool = shuf(all.filter(x => x !== w && mean(x) !== mean(w))).slice(0, 3); return { w, k, o: shuf([w].concat(pool)), rev: !S.ws.includes(w) }; }), i: 0, ok: 0, res: [] }; }
+    const Q = S.q;
+    if (Q.i >= Q.list.length) return result();
+    const q = Q.list[Q.i], ask = q.k === 'm' ? `<div class="zh plBig">${esc(q.w[1])}</div>` : `<div class="plMean" style="font-size:22px">${esc(mean(q.w))}</div>`;
+    b.innerHTML = `<div class="plType"><div class="meta"><span>${N(Q.i + 1)}/${N(Q.list.length)}${q.rev ? ' · ' + L('রিভিশন', 'review') : ''}</span><span>✓ ${N(Q.ok)}</span></div>${ask}
+      <p class="keys" style="text-align:center">${q.k === 'm' ? L('এর অর্থ কী?', 'What does it mean?') : L('কোন চীনা শব্দটা?', 'Which Chinese word?')}</p>
+      <div class="plOpts">${q.o.map((o, i) => `<button data-i="${i}" class="${q.k === 'h' ? 'zh' : ''}">${esc(q.k === 'm' ? mean(o) : o[1])}</button>`).join('')}</div></div>`;
+    if (q.k === 'm') A().speak(q.w[1]);
+    b.querySelector('.plOpts').onclick = e => { const c = e.target.closest('[data-i]'); if (!c || Q.lock) return; Q.lock = 1; const right = q.o[+c.dataset.i] === q.w;
+      [...b.querySelectorAll('.plOpts button')].forEach((x, i) => x.classList.add(q.o[i] === q.w ? 'ok' : x === c ? 'bad' : 'dim'));
+      if (right) Q.ok++; Q.res.push([q.w, right]); A().react(right, true); if (q.k === 'h') A().speak(q.w[1]);
+      setTimeout(() => { Q.lock = 0; Q.i++; test(); }, right ? 650 : 1500); };
+  }
+  function result() {
+    const Q = S.q, pct = Math.round(100 * Q.ok / Q.list.length), pass = pct >= 70, b = $('#plBody');
+    if (!Q.graded) { Q.graded = 1; Q.res.forEach(([w, ok]) => { try { A().grade(w[1], ok ? 4 : 2); } catch (e) {} });
+      if (pass && !S.view) { P.done[S.i] = today(); put(key(), P); } fx(pass ? 'fanfare' : 'off'); }
+    const bad = Q.res.filter(r => !r[1]).map(r => r[0]);
+    b.innerHTML = `<div class="plRes ${pass ? 'pass' : 'fail'}"><div class="zh plBig">${pass ? '过关' : '再来'}</div><b>${N(Q.ok)}/${N(Q.list.length)} (${N(pct)}%)</b>
+      <p>${pass ? (S.view ? L('আবার দেখা হলো, দারুণ!', 'Nice revisit!') : L('দিনটা শেষ! কাল নতুন শব্দ আসবে।', 'Day complete! New words tomorrow.')) : L('৭০% লাগবে। ভুলগুলো আরেকবার দেখে আবার চেষ্টা করো।', 'You need 70%. Look at the misses and try again.')}</p>
+      ${bad.length ? `<div class="plWords">${bad.map(w => `<button class="plW" data-h="${esc(w[1])}"><b class="zh">${esc(w[1])}</b><span class="py">${A().colorPy(w[2])}</span><small>${esc(mean(w))}</small></button>`).join('')}</div>` : ''}
+      <div class="bar" style="justify-content:center">${pass ? `<button class="btn pri" id="plFin">${L('ঠিক আছে', 'Done')}</button>` : `<button class="btn" id="plBack">${L('আবার দেখো', 'Review')}</button><button class="btn pri" id="plRe">${L('আবার পরীক্ষা', 'Retake')}</button>`}</div></div>`;
+    b.querySelectorAll('.plW').forEach(c => c.onclick = () => A().speak(c.dataset.h));
+    if (pass) $('#plFin').onclick = () => { S = null; step = 0; render(); };
+    else { $('#plRe').onclick = () => { S.q = null; test(); }; $('#plBack').onclick = () => { step = 0; S.q = null; today_(); }; }
+  }
+  // হোম পাতায় ছোট কার্ড
+  window.PLAN = { summary() { load(); const D = days(), ci = curIdx(); return { day: ci + 1, of: D.length, doneToday: !!doneToday(), l: cfg.l, n: cfg.n }; } };
+  window.MORE_VIEWS = Object.assign(window.MORE_VIEWS || {}, { plan: show });
+})();
+
+</script>
 <script>/* js/app.js */
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bnNum=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-const LV=['','১','২','৩','৪','৫','৬'];
+const LV=['','১','২','৩','৪','৫','৬','৭–৯'];
+const LVS=()=>window.HSK_LEVELS||[1,2,3,4,5,6];
 let W=[],S=[],byH={};
 // ---------- storage ----------
 const store={get(k,d){try{const v=localStorage.getItem('hsk_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hsk_'+k,JSON.stringify(v))}catch(e){}}};
@@ -7551,14 +8075,15 @@ function home(){
   $('#kLearned').textContent=bnNum(L);$('#kMastered').textContent=bnNum(M);$('#kXP').textContent=bnNum(totalXP());
   $('#kAcc').textContent=T.ok+T.bad?bnNum(Math.round(100*T.ok/(T.ok+T.bad)))+'%':'–';
   $('#dueN').textContent=bnNum(W.filter(w=>isDue(w[1])).length);
-  $('#lvBars').innerHTML=[1,2,3,4,5,6].map(l=>{const ws=W.filter(w=>w[0]===l),m=ws.filter(w=>state(w[1])===2).length,s=ws.filter(w=>state(w[1])===1).length;
+  $('#lvBars').innerHTML=LVS().map(l=>{const ws=W.filter(w=>w[0]===l),m=ws.filter(w=>state(w[1])===2).length,s=ws.filter(w=>state(w[1])===1).length;
     return `<div class="lv"><span>HSK ${LV[l]}</span><div class="tr"><i style="width:${100*m/ws.length}%;background:var(--ok)"></i><i style="width:${100*s/ws.length}%;background:var(--gold)"></i></div><small>${bnNum(m+s)}/${bnNum(ws.length)}</small></div>`}).join('');
+  try{const P=window.PLAN&&PLAN.summary();if(P&&P.of){$('#homePlan').innerHTML=`<a class="homePlan ${P.doneToday?'ok':''}" href="#plan"><span class="zh">每日</span><b>${P.doneToday?'আজকের শব্দ-লক্ষ্য পূরণ ✓':'আজকের লক্ষ্য: দিন '+bnNum(P.day)+' — '+bnNum(P.n)+'টা নতুন শব্দ'}</b><small>HSK ${window.HSK_VER===3?'৩.০':'২.০'} · লেভেল ${LV[P.l]} · ${bnNum(Math.min(P.day,P.of))}/${bnNum(P.of)} দিন</small><i>→</i></a>`}}catch(e){}
   const g=+(opt.goal||20);$('#goalSel').value=g;$('#goalBar').style.width=Math.min(100,100*(T.ok)/g)+'%';$('#goalTxt').textContent=bnNum(T.ok)+' / '+bnNum(g)+' সঠিক উত্তর';
   const cells=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const n=days[k]?days[k].ok+days[k].bad:0;
     cells.push(`<i title="${k}: ${n}" style="${n?`background:var(--red);opacity:${Math.min(1,.25+n/60)}`:''}"></i>`)}$('#heat').innerHTML=cells.join('');header()}
 $('#goalSel').onchange=e=>{opt.goal=+e.target.value;save();home()};
 // ---------- level selects ----------
-function fillLevels(sel,all){sel.innerHTML=(all?'<option value="0">সব লেভেল</option>':'')+[1,2,3,4,5,6].map(l=>`<option value="${l}">HSK ${LV[l]}</option>`).join('')}
+function fillLevels(sel,all){sel.innerHTML=(all?'<option value="0">সব লেভেল</option>':'')+LVS().map(l=>`<option value="${l}">HSK ${LV[l]}</option>`).join('')}
 // ---------- typing ----------
 let T={mode:'zh',list:[],i:0,miss:[],ok:0,bad:0,tries:0,start:0,done:false,show:1};
 const LESSON=20;
@@ -7677,7 +8202,7 @@ function renderQ(){const q=Q.qs[Q.i];if(!q){$('#qBox').innerHTML=`<div class="em
 $('#qStart').onclick=startQuiz;
 // ---------- sentences ----------
 let SS={mode:'dict',lang:'zh',i:0,list:[]};
-function startSent(){const l=+$('#sLevel').value;SS.list=S.filter(s=>!l||s[0]===l).sort(()=>Math.random()-.5);SS.i=0;renderSent()}
+function startSent(){const l=+$('#sLevel').value;SS.list=S.filter(s=>!l||s[0]===l||(l===7&&s[0]===6)).sort(()=>Math.random()-.5);SS.i=0;renderSent()}
 const sText=s=>SS.lang==='zh'?s[1].join(''):s[3].join(' ');
 function sentHead(s){return `<div class="meta"><span>বাক্য ${bnNum(SS.i+1)}/${bnNum(SS.list.length)} · HSK ${LV[s[0]]}</span><button class="btn sm" id="sPlay">🔊 শোনো</button></div>`}
 function renderSent(){const s=SS.list[SS.i];if(!s){$('#sBox').innerHTML='<div class="empty">এই লেভেলে বাক্য নেই</div>';return}
@@ -7755,10 +8280,10 @@ function route(){let v=location.hash.slice(1)||'home';const LV2=['sounds','gramm
   if(MV.includes(v))MORE_VIEWS[v]();
   scrollTo(0,0)}
 addEventListener('hashchange',route);
-window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header()};
+window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,LVS,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header()};
 fillLevels($('#tLevel'));fillLevels($('#qLevel'));fillLevels($('#sLevel'),1);fillLevels($('#wLevel'),1);
 route();
-if(window.HSK_WORDS&&window.HSK_SENTENCES){W=window.HSK_WORDS;S=window.HSK_SENTENCES;W.forEach(x=>byH[x[1]]=x);$('#totalW').textContent=bnNum(W.length);route()}
+if(window.HSK_WORDS&&window.HSK_SENTENCES){W=window.HSK_WORDS;S=window.HSK_SENTENCES;W.forEach(x=>byH[x[1]]=x);$('#totalW').textContent=bnNum(W.length);if(window.HSK_VER===3){const h=$('#v-home h1');if(h)h.innerHTML=`নতুন HSK ৩.০-এর <span id="totalW">${bnNum(W.length)}</span>টি শব্দ — লেভেল ১–৬ বাংলা অর্থসহ, ৭–৯ ইংরেজি অর্থসহ`}route()}
 else $('main').insertAdjacentHTML('afterbegin','<div class="card" style="border-color:var(--red)">শব্দ তালিকা লোড হয়নি — data/words.js ও data/sentences.js ফাইল আছে কি না দেখো।</div>');
 }
 
@@ -7776,13 +8301,14 @@ else $('main').insertAdjacentHTML('afterbegin','<div class="card" style="border-
   const GROUPS = [
     { id: 'home', ic: '🏠', bn: 'হোম', en: 'Home', items: ['home'] },
     { id: 'type', ic: '⌨️', bn: 'টাইপিং', en: 'Typing', items: ['pinyin', 'english', 'write'] },
-    { id: 'prac', ic: '🎯', bn: 'অনুশীলন', en: 'Practice', items: ['exam', 'review', 'quiz', 'sentence', 'mock'] },
+    { id: 'prac', ic: '🎯', bn: 'অনুশীলন', en: 'Practice', items: ['plan', 'exam', 'review', 'quiz', 'sentence', 'mock'] },
     { id: 'learn', ic: '📚', bn: 'শেখো', en: 'Learn', items: ['sounds', 'words', 'grammar', 'radicals', 'hsk3'] },
-    { id: 'know', ic: '🏮', bn: 'জানো', en: 'Explore', items: ['hanzi', 'stories', 'china', 'methods'] }
+    { id: 'know', ic: '🏮', bn: 'জানো', en: 'Explore', items: ['daily', 'hanzi', 'stories', 'china', 'methods'] }
   ];
   const INFO = { // আইকন আর এক লাইনের বর্ণনা
+    plan: ['📅', 'রোজ নতুন শব্দ: দেখো, টাইপ, পরীক্ষা', 'New words daily: look, type, test'], daily: ['☀️', 'সকাল থেকে রাত — রোজকার কথোপকথন', 'Everyday talk, morning to night'],
     home: ['🏠', 'আজকের লক্ষ্য, অগ্রগতি', 'Today’s goal and progress'], pinyin: ['拼', 'অক্ষর দেখে পিনইন টাইপ', 'Type pinyin for characters'], english: ['Aa', 'বাংলা দেখে ইংরেজি টাইপ', 'Type English from Bangla'], write: ['✍️', 'আঙুল দিয়ে অক্ষর লেখো', 'Write characters by hand'],
-    exam: ['考', 'HSK ১–৬ পূর্ণ পরীক্ষা, তিন ধাপে', 'Full HSK 1–6 exams, 3 levels'], review: ['🔁', 'ভুলে যাওয়ার আগেই রিভিশন', 'Spaced-repetition review'], quiz: ['❓', 'অর্থ, অক্ষর, উচ্চারণ', 'Meaning, character, sound'], sentence: ['句', 'শ্রুতিলিখন, বাক্য সাজাও', 'Dictation and word order'], mock: ['📝', 'সময় ধরে ৩০ প্রশ্ন', '30 timed questions'],
+    exam: ['考', 'HSK ২.০ ও ৩.০ পূর্ণ পরীক্ষা, তিন ধাপে', 'Full HSK 2.0 & 3.0 exams, 3 levels'], review: ['🔁', 'ভুলে যাওয়ার আগেই রিভিশন', 'Spaced-repetition review'], quiz: ['❓', 'অর্থ, অক্ষর, উচ্চারণ', 'Meaning, character, sound'], sentence: ['句', 'শ্রুতিলিখন, বাক্য সাজাও', 'Dictation and word order'], mock: ['📝', 'সময় ধরে ৩০ প্রশ্ন', '30 timed questions'],
     sounds: ['🔊', 'সব সিলেবল আর চার টোন', 'All syllables and tones'], words: ['📖', 'খোঁজো, শব্দ-পরিবার', 'Search and word families'], grammar: ['语', '৭৪টি পয়েন্ট বাংলায়', '74 points explained'], radicals: ['部', 'অক্ষরের মূল অংশ', 'Building blocks of characters'], hsk3: ['3.0', 'নতুন ৯ লেভেলের তালিকা', 'New 9-level word list'],
     hanzi: ['甲', 'অক্ষরের জন্মকথা, মনে রাখার কৌশল', 'Where characters came from'], stories: ['📚', 'লেভেল অনুযায়ী গল্প', 'Graded stories'], china: ['🇨🇳', 'বাস্তব কথোপকথন', 'Real-life dialogues'], methods: ['🧠', 'বিশ্বের শেখার কৌশল', 'Study methods']
   };
