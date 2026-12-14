@@ -24,6 +24,9 @@
     5: { L: 45, R: 45, W: 10, min: [30, 45, 40], total: 300, pass: 180, words: 2500 },
     6: { L: 50, R: 50, W: 1, min: [35, 50, 45], total: 300, pass: 180, words: 5000 }
   };
+  // HSK 3.0: শব্দসংখ্যা নতুন তালিকা থেকে গোনা হয়; প্রশ্নের অংশ-গঠন অনুশীলনের জন্য ২.০-এর মতোই রাখা (৭ = ৭–৯)
+  const V3 = window.HSK_VER === 3, LVLS = window.HSK_LEVELS || [1, 2, 3, 4, 5, 6], LN = l => (l === 7 ? L('৭–৯', '7–9') : N(l));
+  if (V3) { FORMAT[7] = { L: 50, R: 50, W: 1, min: [40, 60, 50], total: 300, pass: 180, words: 0 }; let c = 0; LVLS.forEach(l => { c += (window.HSK_WORDS || []).filter(w => w[0] === l).length; FORMAT[l] = Object.assign({}, FORMAT[l], { words: c }); }); }
   // কোন অংশে কোন ধরনের প্রশ্ন কত ভাগ
   const MIX = {
     1: { L: { lword: .5, ltf: .5 }, R: { rmean: .4, rtrans: .3, rfill: .3 } },
@@ -33,6 +36,7 @@
     5: { L: { lsent: .4, ldlg: .6 }, R: { rfill: .4, rtrans: .3, rpick: .3 }, W: { worder: .8, wpara: .2 } },
     6: { L: { lsent: .4, ldlg: .6 }, R: { rpick: .4, rfill: .3, rtrans: .3 }, W: { wpara: 1 } }
   };
+  MIX[7] = { L: { lsent: .3, ldlg: .7 }, R: { rpick: .4, rfill: .4, rtrans: .2 }, W: { wpara: 1 } };
   const TIERS = [
     { id: 0, ic: '🌱', bn: 'সাধারণ', en: 'Easy', part: .4, time: 1.4, plays: 99, py: true, next: 0,
       dbn: 'আসল পরীক্ষার ৪০% প্রশ্ন, বেশি সময়। অডিও যতবার খুশি শোনা যায়, পিনইন দেখা যায়।', den: '40% of the real number of questions with extra time. Replay audio freely; pinyin shown.' },
@@ -47,11 +51,11 @@
   let DB = null;
   function build() {
     if (DB) return DB;
-    const W = window.HSK_WORDS || [], WL = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }, WSET = new Set(), SYLCH = {};
+    const W = window.HSK_WORDS || [], WL = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] }, WSET = new Set(), SYLCH = {};
     W.forEach(w => { const o = { l: w[0], h: w[1], py: w[2], num: w[3], en: (w[4] || '').split(';')[0], bn: (w[5] || '').split(';')[0] || (w[4] || '').split(';')[0] }; if (WL[o.l]) WL[o.l].push(o); WSET.add(o.h);
       if ([...o.h].length === 1) { const s = o.num.replace(/[1-5]$/, ''); (SYLCH[s] = SYLCH[s] || []).push(o.h); } });
     const seg = zh => { const t = zh.replace(/[，。！？、；：,.!?“”"…（）()\s]/g, '|').split('|').filter(Boolean), out = []; t.forEach(p => { let i = 0; const c = [...p]; while (i < c.length) { let k = Math.min(4, c.length - i); while (k > 1 && !WSET.has(c.slice(i, i + k).join(''))) k--; out.push(c.slice(i, i + k).join('')); i += k; } }); return out; };
-    const SL = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }, DLG = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }, PARA = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+    const SL = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] }, DLG = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] }, PARA = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
     const add = (l, o) => { if (!SL[l] || !o.zh || [...o.zh].length < 3) return; if (SL[l].some(x => x.zh === o.zh)) return; SL[l].push(o); };
     (window.HSK_SENTENCES || []).forEach(s => add(s[0], { zh: s[1].join(''), seg: s[1], py: s[2].join(' '), bn: s[4], en: s[3].join(' ') }));
     (window.HSK_GRAMMAR || []).forEach(g => g.eg.forEach(e => { const sg = e[0].split('/'); add(g.l, { zh: sg.join(''), seg: sg, py: e[1].split('/').join(' '), bn: e[2], en: null }); }));
@@ -68,10 +72,10 @@
   // লেভেল l-এর বাক্য (দরকারে আশপাশের লেভেল থেকে)
   function sentPool(l, need, filt) {
     const { SL } = build(); let out = SL[l].filter(filt || (() => true));
-    for (let d = 1; out.length < need && d < 6; d++) { [l - d, l + d].forEach(k => { if (SL[k]) out = out.concat(SL[k].filter(filt || (() => true))); }); }
+    for (let d = 1; out.length < need && d < 7; d++) { [l - d, l + d].forEach(k => { if (SL[k]) out = out.concat(SL[k].filter(filt || (() => true))); }); }
     return shuf(out);
   }
-  function wordPool(l, tier) { const { WL } = build(); let ws = WL[l].slice(); if (tier.next && l < 6) ws = ws.concat(shuf(WL[l + 1]).slice(0, Math.round(ws.length * tier.next))); return shuf(ws); }
+  function wordPool(l, tier) { const { WL } = build(); let ws = WL[l].slice(); if (tier.next && WL[l + 1] && WL[l + 1].length) ws = ws.concat(shuf(WL[l + 1]).slice(0, Math.round(ws.length * tier.next))); return shuf(ws); }
   // ভুল বিকল্প বাছাই — ধাপ যত কঠিন, তত কাছাকাছি
   function distract(target, pool, k, tier, key) {
     let c = pool.filter(x => x !== target && key(x) !== key(target));
@@ -121,7 +125,7 @@
   function makeExam(l, tid) {
     const tier = TIERS[tid], F = FORMAT[l], used = new Set(), secs = [];
     ['L', 'R', 'W'].forEach(sec => {
-      if (!F[sec]) return; let n = sec === 'W' && l === 6 ? 1 : Math.max(3, Math.round(F[sec] * tier.part)); const mix = MIX[l][sec], types = [];
+      if (!F[sec]) return; let n = sec === 'W' && l >= 6 ? 1 : Math.max(3, Math.round(F[sec] * tier.part)); const mix = MIX[l][sec], types = [];
       Object.entries(mix).forEach(([t, f]) => { for (let i = 0; i < Math.round(n * f); i++) types.push(t); }); while (types.length < n) types.push(Object.keys(mix)[0]); types.length = n;
       const qs = []; const order = sec === 'L' || sec === 'R' ? types : types; // HSK-এর মতো ধরন অনুযায়ী অংশে অংশে
       for (const t of order) { let q = null; for (let k = 0; !q && k < 6; k++) q = makeQ(t, l, tier, used); if (!q) { const alts = Object.keys(mix).filter(x => x !== t); for (const a of alts) { q = makeQ(a, l, tier, used); if (q) break; } } if (!q && sec !== 'W') { q = makeQ(sec === 'L' ? 'lword' : 'rmean', l, tier, used); } if (q) { q.sec = sec; qs.push(q); } }
@@ -140,17 +144,17 @@
   function show() { if (E && !E.done) return render(); home(); }
   function home() {
     clearInterval(timer); const v = V(); if (!v) return; const F = FORMAT[sel.l], T = TIERS[sel.t], H = hist();
-    const cnt = s => s === 'W' && sel.l === 6 ? 1 : Math.max(3, Math.round(F[s] * T.part)), tot = cnt('L') + cnt('R') + (F.W ? cnt('W') : 0);
+    if (!LVLS.includes(sel.l)) sel.l = 1; const cnt = s => s === 'W' && sel.l >= 6 ? 1 : Math.max(3, Math.round(F[s] * T.part)), tot = cnt('L') + cnt('R') + (F.W ? cnt('W') : 0);
     v.innerHTML = `<h1>${L('HSK পরীক্ষা', 'HSK Exam')} <span class="zh" style="color:var(--red)">汉语水平考试</span></h1>
-      <p class="sub">${L('HSK ২.০-এর আসল গঠনে সাজানো পূর্ণাঙ্গ পরীক্ষা — শোনা, পড়া আর লেখা। প্রতিবার নতুন প্রশ্ন। প্রতিটা অংশ ১০০ নম্বর।', 'Full mock exams in the real HSK 2.0 format — listening, reading and writing. New questions every time. Each section is out of 100.')}</p>
-      <div class="exLv">${[1, 2, 3, 4, 5, 6].map(l => `<button data-l="${l}" class="${sel.l === l ? 'on' : ''}"><b>HSK ${N(l)}</b><small>${N(FORMAT[l].words)} ${L('শব্দ', 'words')}</small></button>`).join('')}</div>
+      <p class="sub">${V3 ? L('নতুন HSK ৩.০ শব্দতালিকা থেকে প্রশ্ন (লেভেল ১–৬ আর ৭–৯)। অংশগুলো শোনা, পড়া আর লেখা — গঠন ২.০-এর মতো রাখা হয়েছে, যাতে তুলনা সহজ হয়; প্রতিবার নতুন প্রশ্ন।', 'Questions from the new HSK 3.0 word list (levels 1–6 and 7–9), in listening, reading and writing sections laid out like 2.0 for easy comparison; new questions every time.') + ' ' : ''}${L('HSK ২.০-এর আসল গঠনে সাজানো পূর্ণাঙ্গ পরীক্ষা — শোনা, পড়া আর লেখা। প্রতিবার নতুন প্রশ্ন। প্রতিটা অংশ ১০০ নম্বর।', 'Full mock exams in the real HSK 2.0 format — listening, reading and writing. New questions every time. Each section is out of 100.')}</p>
+      <div class="exLv">${LVLS.map(l => `<button data-l="${l}" class="${sel.l === l ? 'on' : ''}"><b>HSK ${LN(l)}</b><small>${N(FORMAT[l].words)} ${L('শব্দ', 'words')}</small></button>`).join('')}</div>
       <div class="exTier">${TIERS.map(t => `<button data-t="${t.id}" class="${sel.t === t.id ? 'on' : ''} t${t.id}"><span>${t.ic}</span><b>${L(t.bn, t.en)}</b><small>${L(t.dbn, t.den)}</small></button>`).join('')}</div>
-      <div class="card exPlan"><b>HSK ${N(sel.l)} · ${T.ic} ${L(T.bn, T.en)}</b>
+      <div class="card exPlan"><b>HSK ${V3 ? '3.0 · ' : ''}${LN(sel.l)} · ${T.ic} ${L(T.bn, T.en)}</b>
         <div class="exSecs">${['L', 'R', 'W'].filter(s => F[s]).map(s => `<div><span>${SEC[s][3]}</span><b>${L(SEC[s][1], SEC[s][2])}</b><small class="zh">${SEC[s][0]}</small><em>${N(cnt(s))} ${L('প্রশ্ন', 'Q')}</em><small>${L('আসলে', 'real')}: ${N(F[s])}</small></div>`).join('')}</div>
-        <p class="keys">${L(`মোট ${N(tot)}টা প্রশ্ন · পূর্ণমান ${N(F.total)} · পাস ${N(F.pass)} (৬০%)${sel.l >= 3 ? '' : ' · HSK ১–২-তে লেখার অংশ নেই'}${sel.l === 6 ? ' · HSK ৬-এর আসল লেখা অংশ রচনা; এখানে তার বদলে অনুচ্ছেদ সাজানো (রচনা স্বয়ংক্রিয়ভাবে মূল্যায়ন করা যায় না)' : ''}`, `${tot} questions · out of ${F.total} · pass ${F.pass} (60%)${sel.l >= 3 ? '' : ' · no writing section at HSK 1–2'}${sel.l === 6 ? ' · the real HSK 6 writing is an essay; here it is passage ordering, since essays can’t be auto-marked' : ''}`)}</p>
+        <p class="keys">${L(`মোট ${N(tot)}টা প্রশ্ন · পূর্ণমান ${N(F.total)} · পাস ${N(F.pass)} (৬০%)${sel.l >= 3 ? '' : ' · HSK ১–২-তে লেখার অংশ নেই'}${sel.l >= 6 ? ' · HSK ৬-এর আসল লেখা অংশ রচনা; এখানে তার বদলে অনুচ্ছেদ সাজানো (রচনা স্বয়ংক্রিয়ভাবে মূল্যায়ন করা যায় না)' : ''}`, `${tot} questions · out of ${F.total} · pass ${F.pass} (60%)${sel.l >= 3 ? '' : ' · no writing section at HSK 1–2'}${sel.l >= 6 ? ' · the real HSK 6 writing is an essay; here it is passage ordering, since essays can’t be auto-marked' : ''}`)}</p>
         ${window.HSK_MUTED ? `<p style="color:var(--red);font-weight:700">🔇 ${L('সাউন্ড বন্ধ আছে! শোনার অংশের জন্য ওপরের 🔇 বোতামে চেপে চালু করো।', 'Sound is muted! Turn it on (top 🔇 button) for the listening section.')}</p>` : ''}
         <button class="btn exGo" id="exGo">▶ ${L('পরীক্ষা শুরু করো', 'Start the exam')}</button></div>
-      ${H.length ? `<div class="card"><b>📊 ${L('আগের ফলাফল', 'Past results')}</b><div class="exHist">${H.slice(0, 8).map(h => `<div><span>HSK ${N(h.l)} ${TIERS[h.t].ic}</span><b style="color:${h.pass ? 'var(--ok)' : 'var(--red)'}">${N(h.s)}/${N(h.tot)}</b><small>${new Date(h.d).toLocaleDateString(EN() ? 'en-GB' : 'bn-BD')}</small></div>`).join('')}</div></div>` : ''}
+      ${H.length ? `<div class="card"><b>📊 ${L('আগের ফলাফল', 'Past results')}</b><div class="exHist">${H.slice(0, 8).map(h => `<div><span>HSK ${h.v === 3 ? '3.0·' : ''}${LN(h.l)} ${TIERS[h.t].ic}</span><b style="color:${h.pass ? 'var(--ok)' : 'var(--red)'}">${N(h.s)}/${N(h.tot)}</b><small>${new Date(h.d).toLocaleDateString(EN() ? 'en-GB' : 'bn-BD')}</small></div>`).join('')}</div></div>` : ''}
       <p class="keys">${L('ℹ️ আসল HSK-এর প্রশ্ন কপিরাইটযুক্ত, তাই এখানে নেই। এগুলো অ্যাপের শব্দ আর বাক্য-ভান্ডার থেকে বানানো অনুশীলন-প্রশ্ন; গঠন, সময় আর নম্বর আসল পরীক্ষার মতো। আসল নমুনা প্রশ্নপত্র পাওয়া যায় chinesetest.cn-এ। নতুন HSK ৩.০ পরীক্ষার গঠন আলাদা।', 'ℹ️ Real HSK papers are copyrighted, so these are practice questions generated from the app’s word and sentence bank, in the real structure, timing and scoring. Official sample papers are at chinesetest.cn. The new HSK 3.0 test has a different format.')}</p>`;
     v.querySelector('.exLv').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; sel.l = +b.dataset.l; localStorage.setItem('hsk_exL', sel.l); fx('tick'); home(); };
     v.querySelector('.exTier').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; sel.t = +b.dataset.t; localStorage.setItem('hsk_exT', sel.t); fx('tick'); home(); };
@@ -179,7 +183,7 @@
     if (q.tiles) { const cur = a || []; body += `<div class="exSlot ${q.para ? 'para' : ''}">${cur.map((t, i) => `<button class="zh" data-r="${i}">${esc(q.tiles[t])}</button>`).join('') || `<span class="keys">${L('নিচের টুকরোগুলোয় ক্রমানুসারে চাপো ↓', 'Tap the pieces below in order ↓')}</span>`}</div><div class="exTiles ${q.para ? 'para' : ''}">${q.tiles.map((t, i) => `<button class="zh" data-k="${i}" ${cur.includes(i) ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`; }
     else body += `<div class="exOpts ${q.zhOpts ? 'zhO' : ''}">${q.opts.map((o, i) => `<button data-o="${i}" class="${a === i ? 'on' : ''}"><span class="exLet">${'ABCD'[i]}</span><span class="${q.zhOpts ? 'zh' : ''}">${esc(o)}${q.pyMap && q.pyMap[o] ? `<small>${esc(q.pyMap[o])}</small>` : ''}</span></button>`).join('')}</div>`;
     const canBack = S.sec !== 'L';
-    v.innerHTML = `<div class="exTop"><span><b>${SEC[S.sec][3]} ${L(SEC[S.sec][1], SEC[S.sec][2])}</b> · HSK ${N(E.l)} ${E.tier.ic}</span><span id="exClock" class="exClock">${fmt(left)}</span></div>
+    v.innerHTML = `<div class="exTop"><span><b>${SEC[S.sec][3]} ${L(SEC[S.sec][1], SEC[S.sec][2])}</b> · HSK ${LN(E.l)} ${E.tier.ic}</span><span id="exClock" class="exClock">${fmt(left)}</span></div>
       <div class="exProg"><i style="width:${done / S.qs.length * 100}%"></i></div>
       <div class="card exQ" data-nosay><div class="keys">${L('প্রশ্ন', 'Question')} ${N(E.qi + 1)} / ${N(S.qs.length)}</div>${body}</div>
       <div class="exNav">${canBack ? `<button class="btn" id="exPrev" ${E.qi ? '' : 'disabled'}>← ${L('আগের', 'Back')}</button>` : '<span></span>'}<button class="btn" id="exNext" style="background:var(--ink);color:var(--bg)">${E.qi < S.qs.length - 1 ? L('পরের', 'Next') + ' →' : (E.si < E.secs.length - 1 ? L('পরের অংশ', 'Next part') + ' ⏭' : L('জমা দাও', 'Submit') + ' ✓')}</button></div>
@@ -200,10 +204,10 @@
     clearInterval(timer); E.done = true; const F = FORMAT[E.l];
     const sc = E.secs.map((S, si) => { const c = S.qs.filter((q, i) => correct(q, E.ans[si][i])).length; return { sec: S.sec, c, n: S.qs.length, s: Math.round(c / S.qs.length * 100) }; });
     const tot = sc.reduce((a, x) => a + x.s, 0), pass = tot >= F.pass;
-    const H = hist(); H.unshift({ l: E.l, t: E.tier.id, s: tot, tot: F.total, pass, d: Date.now() }); try { localStorage.setItem('hsk_examHist', JSON.stringify(H.slice(0, 30))); } catch (e) {}
+    const H = hist(); H.unshift({ v: V3 ? 3 : 2, l: E.l, t: E.tier.id, s: tot, tot: F.total, pass, d: Date.now() }); try { localStorage.setItem('hsk_examHist', JSON.stringify(H.slice(0, 30))); } catch (e) {}
     const v = V(); fx(pass ? 'win' : 'off'); scrollTo(0, 0);
     const weak = sc.slice().sort((a, b) => a.s - b.s)[0];
-    v.innerHTML = `<div class="card exCert ${pass ? 'pass' : 'fail'}"><div class="exSeal zh">${pass ? '合格' : '加油'}</div><h2>HSK ${N(E.l)} · ${E.tier.ic} ${L(E.tier.bn, E.tier.en)}</h2>
+    v.innerHTML = `<div class="card exCert ${pass ? 'pass' : 'fail'}"><div class="exSeal zh">${pass ? '合格' : '加油'}</div><h2>HSK ${LN(E.l)} · ${E.tier.ic} ${L(E.tier.bn, E.tier.en)}</h2>
       <div class="exScore"><b>${N(tot)}</b><span>/ ${N(F.total)}</span></div><p style="font-size:20px;font-weight:700;color:${pass ? 'var(--ok)' : 'var(--red)'}">${pass ? L('🎉 পাস! অভিনন্দন!', '🎉 Passed! Congratulations!') : L(`পাসের জন্য দরকার ${N(F.pass)} — আর ${N(F.pass - tot)} নম্বর!`, `Pass mark is ${F.pass} — ${F.pass - tot} more to go!`)}</p>
       <div class="exBars">${sc.map(x => `<div><span>${SEC[x.sec][3]} ${L(SEC[x.sec][1], SEC[x.sec][2])}</span><i><b style="width:${x.s}%;background:${x.s >= 60 ? 'var(--ok)' : 'var(--red)'}"></b></i><em>${N(x.s)}/১০০</em><small>${N(x.c)}/${N(x.n)} ${L('ঠিক', 'correct')}</small></div>`.replace('/১০০', EN() ? '/100' : '/১০০')).join('')}</div>
       <p class="keys">💡 ${L(`সবচেয়ে দুর্বল অংশ: ${SEC[weak.sec][1]}। ${weak.sec === 'L' ? '“শেখো → পিনইন ও টোন” আর “গল্প ও কথোপকথন”-এ শ্যাডোয়িং করো।' : weak.sec === 'R' ? '“শেখো → গ্রামার” আর “অনুশীলন → বাক্য অনুশীলন” করো।' : '“অনুশীলন → বাক্য অনুশীলন”-এর খণ্ড সাজাও অংশ আর “টাইপিং → লিখে শেখো” করো।'}`, `Weakest part: ${SEC[weak.sec][2]}. ${weak.sec === 'L' ? 'Practise “Learn → Pinyin & tones” and shadow the stories.' : weak.sec === 'R' ? 'Work through “Learn → Grammar” and sentence practice.' : 'Use sentence ordering practice and “Typing → Write”.'}`)}</p>

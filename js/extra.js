@@ -59,7 +59,7 @@
 
   // ---------------- মডেল টেস্ট ----------------
   let M = null;
-  function mock() { const box = $('#mkBox'); tabs($('#mkTabs'), [1, 2, 3, 4, 5, 6].map(l => [l, 'HSK ' + bn(l)]), M ? M.l : 1, v => start(+v));
+  function mock() { const box = $('#mkBox'); tabs($('#mkTabs'), (window.HSK_LEVELS || [1, 2, 3, 4, 5, 6]).map(l => [l, 'HSK ' + (l === 7 ? '৭–৯' : bn(l))]), M ? M.l : 1, v => start(+v));
     if (!M) box.innerHTML = `<div class="card"><p>${T('আসল HSK-এর মতো তিন ভাগ: 🎧 শোনা, 📖 পড়া, ✍️ বাক্য সাজানো — মোট ৩০ প্রশ্ন, ২০ মিনিট। ৬০%-এর বেশি পেলে পাস (আসল পরীক্ষাতেও মোটামুটি ৬০% লাগে)।', 'Three parts like the real HSK: 🎧 listening, 📖 reading, ✍️ sentence order — 30 questions in 20 minutes. Pass at 60% (roughly the real pass mark).')}</p><p class="keys">${T('এটা অনুশীলনের জন্য বানানো — আসল পরীক্ষার প্রশ্নের ধরন ও সংখ্যা আলাদা।', 'This is practice only — the real exam’s question types and counts differ.')}</p><button class="btn pri" id="mkGo">${T('শুরু করো', 'Start')}</button></div>`;
     if (!M) $('#mkGo').onclick = () => start(1); }
   function start(l) { const ws = W().filter(w => w[0] <= l), lvW = W().filter(w => w[0] === l), S = (window.HSK_SENTENCES || []).filter(s => s[0] <= l);
@@ -85,7 +85,7 @@
 
   // ---------------- লিখে শেখো ----------------
   let wrW = null, wrLv = 1, strokes = [];
-  function write() { tabs($('#wrTabs'), [1, 2, 3, 4, 5, 6].map(l => [l, 'HSK ' + bn(l)]), wrLv, v => { wrLv = +v; pick(); }); if (!wrW) pick(); else draw(); }
+  function write() { tabs($('#wrTabs'), (window.HSK_LEVELS || [1, 2, 3, 4, 5, 6]).map(l => [l, 'HSK ' + (l === 7 ? '৭–৯' : bn(l))]), wrLv, v => { wrLv = +v; pick(); }); if (!wrW) pick(); else draw(); }
   function pick() { const L = W().filter(w => w[0] === wrLv && [...w[1]].length <= 2); wrW = L[Math.random() * L.length | 0]; strokes = []; draw(); say(wrW[1]); }
   function draw() { const box = $('#wrBox'), chars = [...wrW[1]];
     box.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:22px">${cpy(wrW[2])} · ${esc(meaning(wrW))}</div><div class="bar" style="justify-content:center"><button class="btn" id="wrSay">🔊</button><button class="btn" id="wrGuide">${T('ছায়া লুকাও/দেখাও', 'Hide/show guide')}</button><button class="btn" id="wrClr">${T('মুছে ফেলো', 'Clear')}</button><button class="btn pri" id="wrChk">${T('মিলিয়ে দেখো', 'Check')}</button><button class="btn" id="wrNext">${T('পরেরটা', 'Next')}</button></div><canvas id="wrC" style="width:min(92vw,${chars.length * 300}px);aspect-ratio:${chars.length}/1;touch-action:none;background:#fffdf7;border:2px solid var(--line, #ddd);border-radius:16px"></canvas><div id="wrR" style="font-size:20px;min-height:30px"></div><p class="keys">${T('লেখার নিয়ম: ওপর থেকে নিচে, বাঁ থেকে ডানে; আগে আড়াআড়ি (一) তারপর খাড়া (丨); আগে বাইরের ঘর, তারপর ভেতর, শেষে ঘর বন্ধ (国)। ধূসর ছায়ার ওপর আঙুল দিয়ে লেখো।', 'Stroke rules: top to bottom, left to right; horizontal before vertical; outside before inside, close the box last (国). Trace over the grey guide with your finger.')}</p></div>`;

@@ -10,13 +10,14 @@
   const GROUPS = [
     { id: 'home', ic: '🏠', bn: 'হোম', en: 'Home', items: ['home'] },
     { id: 'type', ic: '⌨️', bn: 'টাইপিং', en: 'Typing', items: ['pinyin', 'english', 'write'] },
-    { id: 'prac', ic: '🎯', bn: 'অনুশীলন', en: 'Practice', items: ['exam', 'review', 'quiz', 'sentence', 'mock'] },
+    { id: 'prac', ic: '🎯', bn: 'অনুশীলন', en: 'Practice', items: ['plan', 'exam', 'review', 'quiz', 'sentence', 'mock'] },
     { id: 'learn', ic: '📚', bn: 'শেখো', en: 'Learn', items: ['sounds', 'words', 'grammar', 'radicals', 'hsk3'] },
-    { id: 'know', ic: '🏮', bn: 'জানো', en: 'Explore', items: ['hanzi', 'stories', 'china', 'methods'] }
+    { id: 'know', ic: '🏮', bn: 'জানো', en: 'Explore', items: ['daily', 'hanzi', 'stories', 'china', 'methods'] }
   ];
   const INFO = { // আইকন আর এক লাইনের বর্ণনা
+    plan: ['📅', 'রোজ নতুন শব্দ: দেখো, টাইপ, পরীক্ষা', 'New words daily: look, type, test'], daily: ['☀️', 'সকাল থেকে রাত — রোজকার কথোপকথন', 'Everyday talk, morning to night'],
     home: ['🏠', 'আজকের লক্ষ্য, অগ্রগতি', 'Today’s goal and progress'], pinyin: ['拼', 'অক্ষর দেখে পিনইন টাইপ', 'Type pinyin for characters'], english: ['Aa', 'বাংলা দেখে ইংরেজি টাইপ', 'Type English from Bangla'], write: ['✍️', 'আঙুল দিয়ে অক্ষর লেখো', 'Write characters by hand'],
-    exam: ['考', 'HSK ১–৬ পূর্ণ পরীক্ষা, তিন ধাপে', 'Full HSK 1–6 exams, 3 levels'], review: ['🔁', 'ভুলে যাওয়ার আগেই রিভিশন', 'Spaced-repetition review'], quiz: ['❓', 'অর্থ, অক্ষর, উচ্চারণ', 'Meaning, character, sound'], sentence: ['句', 'শ্রুতিলিখন, বাক্য সাজাও', 'Dictation and word order'], mock: ['📝', 'সময় ধরে ৩০ প্রশ্ন', '30 timed questions'],
+    exam: ['考', 'HSK ২.০ ও ৩.০ পূর্ণ পরীক্ষা, তিন ধাপে', 'Full HSK 2.0 & 3.0 exams, 3 levels'], review: ['🔁', 'ভুলে যাওয়ার আগেই রিভিশন', 'Spaced-repetition review'], quiz: ['❓', 'অর্থ, অক্ষর, উচ্চারণ', 'Meaning, character, sound'], sentence: ['句', 'শ্রুতিলিখন, বাক্য সাজাও', 'Dictation and word order'], mock: ['📝', 'সময় ধরে ৩০ প্রশ্ন', '30 timed questions'],
     sounds: ['🔊', 'সব সিলেবল আর চার টোন', 'All syllables and tones'], words: ['📖', 'খোঁজো, শব্দ-পরিবার', 'Search and word families'], grammar: ['语', '৭৪টি পয়েন্ট বাংলায়', '74 points explained'], radicals: ['部', 'অক্ষরের মূল অংশ', 'Building blocks of characters'], hsk3: ['3.0', 'নতুন ৯ লেভেলের তালিকা', 'New 9-level word list'],
     hanzi: ['甲', 'অক্ষরের জন্মকথা, মনে রাখার কৌশল', 'Where characters came from'], stories: ['📚', 'লেভেল অনুযায়ী গল্প', 'Graded stories'], china: ['🇨🇳', 'বাস্তব কথোপকথন', 'Real-life dialogues'], methods: ['🧠', 'বিশ্বের শেখার কৌশল', 'Study methods']
   };

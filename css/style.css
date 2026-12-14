@@ -308,3 +308,80 @@ nav.ng{display:block;overflow:visible;padding:6px max(4vw,10px) 8px;position:rel
 .exBars{display:grid;gap:10px;margin:14px auto;max-width:520px;text-align:left}.exBars div{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center}.exBars i{height:12px;background:var(--line);border-radius:8px;overflow:hidden}.exBars i b{display:block;height:100%;animation:exGrow 1s both}.exBars em{font-style:normal;font-weight:700}.exBars small{grid-column:2/4;color:var(--mute);font-size:12px;margin-top:-6px}
 @keyframes exGrow{from{width:0!important}}
 .exRev details{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0}.exRev details.no{border-left:4px solid var(--red)}.exRev details.ok{border-left:4px solid var(--ok)}.exRev summary{cursor:pointer}
+
+/* ================= v1.8 নতুন রূপ (UI refresh) ================= */
+:root{--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px light-dark(rgba(60,30,20,.07),rgba(0,0,0,.35));--r:18px;--grad:linear-gradient(135deg,#e0362b,#b3201a 60%,#8a1712)}
+body{background:radial-gradient(1200px 500px at 90% -10%,light-dark(#fff1ee,#2a1613),transparent 60%),var(--bg)}
+header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.seal{background:var(--grad);border-radius:10px;box-shadow:0 4px 12px rgba(200,40,30,.35)}
+.card,.kpi,.mode{border-radius:var(--r);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line) 75%,transparent)}
+.mode{transition:transform .18s,box-shadow .18s,border-color .18s}
+.mode:hover{transform:translateY(-3px);box-shadow:0 14px 30px light-dark(rgba(120,30,20,.12),rgba(0,0,0,.5))}
+.kpi b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border-radius:12px;transition:transform .12s,box-shadow .15s}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grad);box-shadow:0 6px 16px rgba(200,40,30,.28);border-color:transparent}
+.hero{background:linear-gradient(135deg,light-dark(#fff7f4,#22140f),light-dark(#fffdf9,#1a1512));border:1px solid color-mix(in srgb,var(--line) 70%,transparent);border-radius:24px;padding:clamp(16px,3vw,28px);box-shadow:var(--shadow)}
+.ngBtn{border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.ngBtn.on{box-shadow:0 4px 14px rgba(200,40,30,.18)}
+/* ফোনে নিচে নেভিগেশন বার (অ্যাপের মতো) */
+@media(max-width:700px){
+  nav.ng .ngRow{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:none;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  nav.ng .ngBtn{border:0;background:none;box-shadow:none;min-height:52px}
+  nav.ng .ngBtn.on{background:var(--redbg)}
+  nav.ng .ngPanel{position:fixed;top:auto;bottom:calc(66px + env(safe-area-inset-bottom));z-index:29;transform:translateY(8px)}
+  nav.ng .ngPanel.in{transform:none}
+  nav.ng .ngList{max-height:62vh;overflow:auto}
+  nav.ng{padding:0}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+/* সংস্করণ চিপ */
+.verBtn{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#475569,#334155);min-height:28px}
+.verBtn.v3{background:linear-gradient(135deg,#7c3aed,#c026d3)}.verBtn span{opacity:.8}
+.verDlg{border:0;border-radius:22px;padding:22px;max-width:520px;width:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.verDlg::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+.verOpts{display:grid;gap:10px}.verOpts button{text-align:left;border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--paper);display:flex;flex-direction:column;gap:4px}
+.verOpts button b{font-size:20px}.verOpts button span{color:var(--mute);font-size:14px}.verOpts button.on{border-color:var(--red);background:var(--redbg)}
+/* হোমের দৈনিক লক্ষ্য কার্ড */
+.homePlan{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-decoration:none;color:inherit;border-radius:16px;padding:12px 14px;margin:0 0 12px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.homePlan .zh{grid-row:1/3;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--grad);color:#fff;font-weight:900;font-size:15px}
+.homePlan small{color:var(--mute)}.homePlan i{grid-row:1/3;grid-column:3;font-style:normal;font-size:22px;color:var(--red)}
+.homePlan.ok .zh{background:linear-gradient(135deg,#22a06b,#167a50)}
+/* দৈনিক লক্ষ্য */
+.plSet{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:12px}.plSet label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.plStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}@media(max-width:560px){.plStats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plStats div{background:var(--paper);border-radius:16px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}.plStats b{font-size:22px}.plStats span{font-size:13px;color:var(--mute)}
+.plSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 14px}.plSteps button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 4px;font-size:14px;font-weight:600;min-height:44px}
+.plSteps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.plSteps button.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.plWords{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0 14px}
+.plW{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:14px;padding:10px 6px;background:var(--bg);transition:transform .15s,border-color .2s}
+.plW b{font-size:28px;line-height:1.2}.plW small{color:var(--mute);font-size:13px;text-align:center}.plW.seen{border-color:var(--gold)}.plW.on{transform:scale(1.05);border-color:var(--red);background:var(--redbg)}
+.plType{max-width:520px;margin:auto;text-align:center}.plBig{font-size:clamp(48px,10vw,72px);line-height:1.15;font-weight:900}.plMean{color:var(--mute);font-size:18px;margin-bottom:8px}.plHint{min-height:28px;font-size:20px;margin-bottom:8px}
+.plOpts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.plOpts button{border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:12px;min-height:56px;font-size:16px}.plOpts button.zh{font-size:26px}
+.plOpts .ok{border-color:var(--ok);background:var(--okbg)}.plOpts .bad{border-color:var(--red);background:var(--redbg)}.plOpts .dim{opacity:.45}
+.plRes{text-align:center}.plRes.pass .plBig{color:var(--ok)}.plRes.fail .plBig{color:var(--red)}
+.plDone{text-align:center}
+.plCal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:5px}.plCal button{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:13px;padding:0}
+.plCal .ok{background:var(--ok);color:#fff;border-color:var(--ok)}.plCal .cur{border:2px solid var(--red);color:var(--red);font-weight:700}
+/* সারাদিনের কথা */
+.dlLine{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;position:relative}
+.dlCard{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:10px;text-align:left;border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--paper);box-shadow:var(--shadow);transition:transform .15s}
+.dlCard:hover{transform:translateY(-2px)}.dlCard time{grid-column:1/3;font-size:12px;color:var(--red);font-weight:700;font-variant-numeric:tabular-nums}
+.dlIc{grid-row:2/4;font-size:30px;align-self:center}.dlCard b{font-size:19px}.dlCard span:not(.dlIc){font-size:14px}.dlCard small{grid-column:2;color:var(--mute);font-size:12px}.dlCard.seen{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.dlPh{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.dlP{display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:8px 2px;text-align:left}.dlP .zh{font-size:20px}.dlP small{color:var(--mute)}
+.dlKeys{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 12px}
+.dlCtl .btn.on{background:var(--ink);color:var(--bg)}
+.dlLines{display:flex;flex-direction:column;gap:8px;max-width:760px}
+.dlL{display:grid;grid-template-columns:64px 1fr;column-gap:10px;text-align:left;border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:10px 12px;background:var(--paper);max-width:88%;transition:background .2s,border-color .2s}
+.dlL.me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:light-dark(#fff3f1,#2a1815)}
+.dlL i{grid-row:1/4;font-style:normal;font-size:13px;color:var(--mute);align-self:start;padding-top:6px}
+.dlZ{font-size:22px;line-height:1.4}.dlL small{color:var(--mute)}
+.dlL.on{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 20%,transparent)}
+.dlL.you{border-color:var(--gold);border-style:dashed}.dlL.you::after{content:'🎤 এবার তুমি বলো…';grid-column:2;color:var(--gold);font-weight:700;font-size:14px}
+:root[lang=en] .dlL.you::after{content:'🎤 Your turn…'}
+.dlLines.nopy .py{visibility:hidden}.dlLines.notr small{visibility:hidden}
+@media(max-width:700px){header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}}
+.dlL .py,.dlP .py,.plW .py{font-size:15px;line-height:1.4;font-weight:600}
+.dlL .py{font-size:16px}
+.verBtn{white-space:nowrap;flex:none}
+@media(max-width:560px){.logo span{display:none}.pill{gap:8px}}

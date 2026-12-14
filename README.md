@@ -22,6 +22,13 @@
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
+### ✨ New in v1.8: HSK 2.0 ⇄ HSK 3.0, daily targets, a day in Chinese
+- **Switch the whole app between HSK 2.0 and the new HSK 3.0** (GF0025-2021) with the chip in the header. Typing, review, quiz, exams and the daily plan all follow the chosen list; progress is shared. HSK 3.0 levels 1–6 (5,365 words) now all have Bangla meanings and the official pinyin; levels 7–9 (5,606 words) have English meanings.
+- **HSK 3.0 exams** for levels 1–6 and 7–9, with the same three difficulty steps.
+- **Daily target** (`#plan`): pick a level and words per day; each day is ① look & listen → ② type → ③ mini test (with review of earlier days). 70% completes the day; results feed the SRS. A day map, streak and finish date.
+- **A day in Chinese** (`#daily`): 17 original everyday conversations from waking up to bedtime (metro, taxi, office, class, canteen, restaurant, supermarket, market bargaining, directions, bank, doctor, parcels, haircut…) plus survival phrases. Play all, shadowing, and role-play where you speak the “我” lines.
+- **Refreshed look**: softer cards, gradient accents, and an app-style bottom navigation bar on phones.
+
 ### 📲 Install it like an app
 Open the website in any browser and tap the **📲 Install app** button (bottom right). Chrome, Edge, Samsung Internet and Opera install in one tap; for iPhone/iPad, Firefox, Mac Safari and in-app browsers (WeChat, Facebook) the app shows step-by-step instructions. Once installed it opens full-screen from the home screen, works offline, and long-pressing the icon gives shortcuts.
 
@@ -107,6 +114,13 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
+
+### ✨ v1.8-এ নতুন: HSK 2.0 ⇄ HSK 3.0, দৈনিক লক্ষ্য, সারাদিনের কথা
+- **ওপরের চিপ চেপে পুরো অ্যাপ HSK 2.0 বা নতুন HSK 3.0-তে** (GF0025-2021) — টাইপিং, রিভিউ, কুইজ, পরীক্ষা, দৈনিক প্ল্যান সব সেই তালিকায় চলে; অগ্রগতি একসাথেই থাকে। HSK 3.0-এর লেভেল ১–৬-এর ৫,৩৬৫টি শব্দের সবগুলোতে এখন বাংলা অর্থ আর সরকারি তালিকার পিনইন; ৭–৯-এর ৫,৬০৬টিতে ইংরেজি অর্থ।
+- **HSK 3.0 পরীক্ষা** — লেভেল ১–৬ আর ৭–৯, একই তিন ধাপে।
+- **দৈনিক লক্ষ্য** (`#plan`): লেভেল আর দিনে কটা শব্দ বাছো; প্রতিদিন ① দেখো-শোনো → ② টাইপ → ③ ছোট পরীক্ষা (আগের দিনের রিভিশনসহ)। ৭০% পেলে দিন শেষ, ফল SRS-এ যায়। দিনের ছক, টানা দিন আর শেষ হওয়ার তারিখ।
+- **সারাদিনের কথা** (`#daily`): ঘুম থেকে ওঠা থেকে ঘুমানো পর্যন্ত ১৭টা নিজস্ব কথোপকথন (মেট্রো, ট্যাক্সি, অফিস, ক্লাস, ক্যান্টিন, রেস্তোরাঁ, সুপারমার্কেট, বাজারে দরদাম, পথ জিজ্ঞেস, ব্যাংক, ডাক্তার, পার্সেল, চুল কাটা…) আর জরুরি ছোট বাক্য। সব শোনো, শ্যাডোয়িং, আর রোল-প্লে — “我”-এর লাইন তুমি বলো।
+- **নতুন রূপ**: নরম কার্ড, রঙিন আভা, আর ফোনে অ্যাপের মতো নিচের নেভিগেশন বার।
 
 ### 📲 অ্যাপের মতো ইনস্টল করো
 যেকোনো ব্রাউজারে ওয়েবসাইট খুলে নিচে ডানে **📲 অ্যাপ হিসেবে ইনস্টল** বোতামে চাপো। Chrome, Edge, Samsung Internet, Opera-তে এক চাপে ইনস্টল হয়; iPhone/iPad, Firefox, Mac Safari আর WeChat-Facebook-এর ভেতরের ব্রাউজারে ধাপে ধাপে নির্দেশনা দেখায়। ইনস্টলের পর হোম স্ক্রিন থেকে পুরো পর্দায় খোলে, নেট ছাড়াও চলে, আর আইকনে চেপে ধরলে শর্টকাট আসে।

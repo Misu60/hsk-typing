@@ -11,7 +11,7 @@
   const A = () => window.APP;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-  const LV = ['', '১', '২', '৩', '৪', '৫', '৬'];
+  const LV = ['', '১', '২', '৩', '৪', '৫', '৬', '৭–৯'];
   const store = { get(k, d) { try { const v = localStorage.getItem('hsk_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('hsk_' + k, JSON.stringify(v)); } catch (e) {} } };
   const say = (t, cb) => A() ? A().speak(t, 'zh-CN', cb) : false;
   const toneOf = s => { const m = s.normalize('NFD').match(/[̄́̌̀]/); return m ? { '̄': 1, '́': 2, '̌': 3, '̀': 4 }[m[0]] : 5; };

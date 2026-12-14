@@ -2,7 +2,8 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bnNum=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-const LV=['','১','২','৩','৪','৫','৬'];
+const LV=['','১','২','৩','৪','৫','৬','৭–৯'];
+const LVS=()=>window.HSK_LEVELS||[1,2,3,4,5,6];
 let W=[],S=[],byH={};
 // ---------- storage ----------
 const store={get(k,d){try{const v=localStorage.getItem('hsk_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hsk_'+k,JSON.stringify(v))}catch(e){}}};
@@ -56,14 +57,15 @@ function home(){
   $('#kLearned').textContent=bnNum(L);$('#kMastered').textContent=bnNum(M);$('#kXP').textContent=bnNum(totalXP());
   $('#kAcc').textContent=T.ok+T.bad?bnNum(Math.round(100*T.ok/(T.ok+T.bad)))+'%':'–';
   $('#dueN').textContent=bnNum(W.filter(w=>isDue(w[1])).length);
-  $('#lvBars').innerHTML=[1,2,3,4,5,6].map(l=>{const ws=W.filter(w=>w[0]===l),m=ws.filter(w=>state(w[1])===2).length,s=ws.filter(w=>state(w[1])===1).length;
+  $('#lvBars').innerHTML=LVS().map(l=>{const ws=W.filter(w=>w[0]===l),m=ws.filter(w=>state(w[1])===2).length,s=ws.filter(w=>state(w[1])===1).length;
     return `<div class="lv"><span>HSK ${LV[l]}</span><div class="tr"><i style="width:${100*m/ws.length}%;background:var(--ok)"></i><i style="width:${100*s/ws.length}%;background:var(--gold)"></i></div><small>${bnNum(m+s)}/${bnNum(ws.length)}</small></div>`}).join('');
+  try{const P=window.PLAN&&PLAN.summary();if(P&&P.of){$('#homePlan').innerHTML=`<a class="homePlan ${P.doneToday?'ok':''}" href="#plan"><span class="zh">每日</span><b>${P.doneToday?'আজকের শব্দ-লক্ষ্য পূরণ ✓':'আজকের লক্ষ্য: দিন '+bnNum(P.day)+' — '+bnNum(P.n)+'টা নতুন শব্দ'}</b><small>HSK ${window.HSK_VER===3?'৩.০':'২.০'} · লেভেল ${LV[P.l]} · ${bnNum(Math.min(P.day,P.of))}/${bnNum(P.of)} দিন</small><i>→</i></a>`}}catch(e){}
   const g=+(opt.goal||20);$('#goalSel').value=g;$('#goalBar').style.width=Math.min(100,100*(T.ok)/g)+'%';$('#goalTxt').textContent=bnNum(T.ok)+' / '+bnNum(g)+' সঠিক উত্তর';
   const cells=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const n=days[k]?days[k].ok+days[k].bad:0;
     cells.push(`<i title="${k}: ${n}" style="${n?`background:var(--red);opacity:${Math.min(1,.25+n/60)}`:''}"></i>`)}$('#heat').innerHTML=cells.join('');header()}
 $('#goalSel').onchange=e=>{opt.goal=+e.target.value;save();home()};
 // ---------- level selects ----------
-function fillLevels(sel,all){sel.innerHTML=(all?'<option value="0">সব লেভেল</option>':'')+[1,2,3,4,5,6].map(l=>`<option value="${l}">HSK ${LV[l]}</option>`).join('')}
+function fillLevels(sel,all){sel.innerHTML=(all?'<option value="0">সব লেভেল</option>':'')+LVS().map(l=>`<option value="${l}">HSK ${LV[l]}</option>`).join('')}
 // ---------- typing ----------
 let T={mode:'zh',list:[],i:0,miss:[],ok:0,bad:0,tries:0,start:0,done:false,show:1};
 const LESSON=20;
@@ -182,7 +184,7 @@ function renderQ(){const q=Q.qs[Q.i];if(!q){$('#qBox').innerHTML=`<div class="em
 $('#qStart').onclick=startQuiz;
 // ---------- sentences ----------
 let SS={mode:'dict',lang:'zh',i:0,list:[]};
-function startSent(){const l=+$('#sLevel').value;SS.list=S.filter(s=>!l||s[0]===l).sort(()=>Math.random()-.5);SS.i=0;renderSent()}
+function startSent(){const l=+$('#sLevel').value;SS.list=S.filter(s=>!l||s[0]===l||(l===7&&s[0]===6)).sort(()=>Math.random()-.5);SS.i=0;renderSent()}
 const sText=s=>SS.lang==='zh'?s[1].join(''):s[3].join(' ');
 function sentHead(s){return `<div class="meta"><span>বাক্য ${bnNum(SS.i+1)}/${bnNum(SS.list.length)} · HSK ${LV[s[0]]}</span><button class="btn sm" id="sPlay">🔊 শোনো</button></div>`}
 function renderSent(){const s=SS.list[SS.i];if(!s){$('#sBox').innerHTML='<div class="empty">এই লেভেলে বাক্য নেই</div>';return}
@@ -260,9 +262,9 @@ function route(){let v=location.hash.slice(1)||'home';const LV2=['sounds','gramm
   if(MV.includes(v))MORE_VIEWS[v]();
   scrollTo(0,0)}
 addEventListener('hashchange',route);
-window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header()};
+window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,LVS,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header()};
 fillLevels($('#tLevel'));fillLevels($('#qLevel'));fillLevels($('#sLevel'),1);fillLevels($('#wLevel'),1);
 route();
-if(window.HSK_WORDS&&window.HSK_SENTENCES){W=window.HSK_WORDS;S=window.HSK_SENTENCES;W.forEach(x=>byH[x[1]]=x);$('#totalW').textContent=bnNum(W.length);route()}
+if(window.HSK_WORDS&&window.HSK_SENTENCES){W=window.HSK_WORDS;S=window.HSK_SENTENCES;W.forEach(x=>byH[x[1]]=x);$('#totalW').textContent=bnNum(W.length);if(window.HSK_VER===3){const h=$('#v-home h1');if(h)h.innerHTML=`নতুন HSK ৩.০-এর <span id="totalW">${bnNum(W.length)}</span>টি শব্দ — লেভেল ১–৬ বাংলা অর্থসহ, ৭–৯ ইংরেজি অর্থসহ`}route()}
 else $('main').insertAdjacentHTML('afterbegin','<div class="card" style="border-color:var(--red)">শব্দ তালিকা লোড হয়নি — data/words.js ও data/sentences.js ফাইল আছে কি না দেখো।</div>');
 }
