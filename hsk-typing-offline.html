@@ -2,8 +2,10 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
+<!-- নিরাপত্তা: শুধু অ্যাপের নিজের স্ক্রিপ্ট চলে; eval, প্লাগইন, ফর্ম-জমা নিষেধ; শুধু তালিকাভুক্ত সার্ভারে সংযোগ। বিস্তারিত SECURITY.md -->
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.9.0">
+<meta name="app-version" content="1.10.0">
 <meta name="application-name" content="HSK টাইপিং">
 <meta name="apple-mobile-web-app-title" content="HSK টাইপিং">
 <meta name="pwa-site" content="https://misu60.github.io/hsk-typing/">
@@ -16,6 +18,62 @@
 <meta name="apple-mobile-web-app-title" content="HSK টাইপিং">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>HSK শব্দ টাইপিং</title>
+<script>/* js/guard.js */
+/*
+ * guard.js — অ্যাপের নিরাপত্তা-প্রহরী (সবার আগে লোড হয়)
+ *  ১) ক্লিকজ্যাকিং ঠেকানো: অন্য কোনো সাইট অ্যাপটাকে লুকানো ফ্রেমে ভরলে অ্যাপ নিজেকে বের করে আনে / লুকিয়ে ফেলে।
+ *  ২) window.opener ছিন্ন করা — কোনো লিংক থেকে খোলা হলে আগের পাতা এই পাতাকে নিয়ন্ত্রণ করতে পারে না।
+ *  ৩) ডিভাইসে জমা ডেটা (localStorage) যাচাই: নষ্ট JSON, অস্বাভাবিক বড় ডেটা বা "__proto__"-এর মতো বিপজ্জনক চাবি
+ *     (prototype pollution) পেলে সেটা সরিয়ে দেয়, যাতে কেউ ডেটা বদলে অ্যাপ ভাঙতে বা কোড চালাতে না পারে।
+ *  ৪) অন্য ট্যাব থেকে ডেটা বদলালেও একই যাচাই।
+ * আসল সুরক্ষার বড় অংশ index.html-এর Content-Security-Policy: শুধু অ্যাপের নিজের স্ক্রিপ্ট চলে, eval নিষেধ,
+ * প্লাগইন/অবজেক্ট নিষেধ, ফর্ম জমা নিষেধ, আর শুধু তালিকাভুক্ত সার্ভারে সংযোগ।
+ */
+(function () {
+  'use strict';
+  // ১) ফ্রেমে ভরা হলে
+  if (window.top !== window.self) {
+    try { window.top.location.replace(window.self.location.href); }
+    catch (e) { document.documentElement.style.display = 'none'; }
+  }
+  // ২)
+  try { if (window.opener) window.opener = null; } catch (e) {}
+
+  // ৩) জমা ডেটা যাচাই
+  const PLAIN = new Set(['hsk_ver', 'hsk_live', 'hsk_liveUrl', 'hsk_mt']);
+  const BAD = new Set(['__proto__', 'constructor', 'prototype']);
+  const MAX = 4e6; // একটা চাবিতে সর্বোচ্চ ~৪ MB
+  function cleanObj(o, depth) {
+    if (!o || typeof o !== 'object' || depth > 6) return false;
+    let dirty = false;
+    for (const k of Object.keys(o)) {
+      if (BAD.has(k)) { delete o[k]; dirty = true; continue; }
+      if (o[k] && typeof o[k] === 'object' && cleanObj(o[k], depth + 1)) dirty = true;
+    }
+    return dirty;
+  }
+  function check(k) {
+    if (!k || k.indexOf('hsk_') !== 0) return;
+    let v; try { v = localStorage.getItem(k); } catch (e) { return; }
+    if (v == null) return;
+    if (v.length > MAX) { try { localStorage.removeItem(k); } catch (e) {} return; }
+    if (PLAIN.has(k)) {
+      if (k === 'hsk_liveUrl' && !/^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(v)) try { localStorage.removeItem(k); } catch (e) {}
+      if (v.length > 200) try { localStorage.removeItem(k); } catch (e) {}
+      return;
+    }
+    let o; try { o = JSON.parse(v); } catch (e) {
+      // পুরোনো সাধারণ-লেখা মান হলে রেখে দাও, কিন্তু HTML/স্ক্রিপ্টের মতো দেখালে সরাও
+      if (/[<>]/.test(v)) try { localStorage.removeItem(k); } catch (x) {}
+      return;
+    }
+    if (o && typeof o === 'object' && cleanObj(o, 0)) try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {}
+  }
+  try { for (let i = localStorage.length - 1; i >= 0; i--) check(localStorage.key(i)); } catch (e) {}
+  addEventListener('storage', e => check(e.key));
+})();
+
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <style>
@@ -416,6 +474,39 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
 @media(max-width:560px){.pill .hide{display:none}}
 @media(max-width:560px){.pill>span:not(:first-child){display:none}}
 @media(max-width:430px){.pill>span{display:none}}
+/* ================= v1.10: কোচ, স্ক্যান, ভয়েস ================= */
+.homeCoach{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-decoration:none;color:inherit;border-radius:16px;padding:12px 14px;margin:0 0 10px;background:linear-gradient(135deg,light-dark(#eef2ff,#1b1d33),light-dark(#faf5ff,#221a2e));border:1px solid light-dark(#c7d2fe,#3b3a66);box-shadow:var(--shadow)}
+.homeCoach>span{font-size:30px}.homeCoach small{color:var(--mute);display:block}.homeCoach i{font-style:normal;font-size:22px;color:#6d28d9}
+#homeCoach.ping .homeCoach{animation:chPing 1s 3}@keyframes chPing{50%{transform:scale(1.03);box-shadow:0 0 0 6px rgba(109,40,217,.25)}}
+.chTasks{display:grid;gap:8px}.chTask{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--paper);box-shadow:var(--shadow);font:inherit}
+.chTask>span{font-size:26px;text-align:center}.chTask small{display:block;color:var(--mute)}.chTask i{font-style:normal;color:var(--red);font-size:20px}
+.chTask:first-child{border-color:var(--red);background:light-dark(#fff5f3,#2a1714)}
+.chTips{display:grid;gap:8px}.chTip{display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:start;border-left:4px solid #6d28d9;background:var(--paper);border-radius:12px;padding:10px 12px}.chTip>span{font-size:22px}.chTip p{margin:0}.chTip .btn{grid-column:2;justify-self:start}
+.chWeek{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:150px;align-items:end;background:var(--paper);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+.chWeek div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}.chWeek i{width:70%;min-height:3px;border-radius:6px 6px 2px 2px;background:var(--grad)}.chWeek b{font-size:12px}.chWeek small{font-size:11px;color:var(--mute)}
+.chAsk{display:flex;gap:6px}.chAsk input{flex:1;min-width:0;font-size:17px}.chAsk .on,.vcMic.on{background:#dc2626;color:#fff}
+.chCard{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px;background:var(--paper)}.chTop{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.chTop b{font-size:34px;cursor:pointer}.chTop .py{font-size:18px;min-height:0}.chTop em{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--mute)}
+.chEx{margin:6px 0;padding:6px 10px;border-radius:10px;background:var(--bg)}.chEx .zh{display:block;font-size:18px}.chEx small{color:var(--mute)}
+.chRem{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.chRem p{flex-basis:100%;margin:0}
+.cdAns{margin:6px 0 10px}.cdAns .py{font-size:22px;min-height:0}
+.scBox{position:relative;border-radius:18px;overflow:hidden;background:#111;aspect-ratio:4/3;max-height:55vh;display:none}.scBox.live{display:block}
+.scBox video{width:100%;height:100%;object-fit:cover}.scGuide{position:absolute;left:5%;right:5%;top:25%;bottom:25%;border:3px solid #ef4444;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.35)}
+.scHint{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;font-size:13px;text-shadow:0 1px 3px #000}
+.scCtl{flex-wrap:wrap;margin:10px 0}.scCtl label.btn{cursor:pointer}
+.scProg{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:4px 0}.scProg i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+.scLine{font-size:24px;line-height:2.2;margin:10px 0;padding:10px 12px;background:var(--paper);border-radius:14px;word-break:break-all}.scLine rt{font-size:12px;color:var(--mute);font-family:inherit}.scLine ruby{cursor:pointer;margin:0 1px}.scLine .unk{color:var(--mute)}
+.scWords{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.scW{position:relative;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--bg)}.scW b{font-size:26px;cursor:pointer}.scW .py{font-size:15px;min-height:0}.scW small{color:var(--mute);font-size:13px}
+.scW input{position:absolute;top:8px;right:8px;width:20px;height:20px}.scW.unk{opacity:.75}.scW .x{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer}
+.vcTop{display:flex;gap:16px;align-items:center;justify-content:center;margin:10px 0}
+.vcMic{width:96px;height:96px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:40px;box-shadow:0 10px 30px rgba(200,40,30,.35);cursor:pointer}
+.vcMic.on{animation:vcPulse 1.2s infinite}@keyframes vcPulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}100%{box-shadow:0 0 0 26px rgba(220,38,38,0)}}
+.vcMsg{text-align:center}.vcGloss{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin:6px 0}.vcGloss i{color:var(--mute);font-style:normal}.vcGloss b{font-size:18px}
+.vcGrp{margin:8px 0}.vcGrp>small{display:block;color:var(--mute);margin-bottom:4px}.vcHit{display:inline-flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 6px 6px 0;background:var(--paper);font:inherit;cursor:pointer}.vcHit b{font-size:24px}.vcHit .py{font-size:15px;min-height:0}.vcHit small{color:var(--mute)}
+.vcMtBox{margin-top:8px;padding:10px 12px;border-radius:14px;border:1px dashed #6d28d9;background:var(--paper)}.vcMtBox small{color:var(--mute);display:block}
+.vcMtTg{display:inline-flex;gap:6px;align-items:center}
+.plResume{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:light-dark(#fef9c3,#2b2810);font-size:14px}
+@media (prefers-reduced-motion:reduce){.vcMic.on,#homeCoach.ping .homeCoach{animation:none}}
 
 </style>
 </head>
@@ -427,7 +518,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
   </div>
   <nav id="nav">
     <a href="#home">হোম</a><a href="#pinyin">চাইনিজ টাইপিং</a><a href="#english">ইংলিশ টাইপিং</a><a href="#review">রিভিউ (SRS)</a><a href="#quiz">কুইজ</a><a href="#sentence">বাক্য অনুশীলন</a><a href="#words">শব্দভাণ্ডার</a><a href="#sounds">পিনইন ও টোন</a><a href="#grammar">গ্রামার</a><a href="#stories">গল্প ও কথোপকথন</a><a href="#methods">শেখার কৌশল</a>
-  <a href="#hsk3">HSK ৩.০</a><a href="#radicals">রেডিকেল</a><a href="#china">চীনে জীবন</a><a href="#mock">মডেল টেস্ট</a><a href="#write">লিখে শেখো</a><a href="#plan">দৈনিক লক্ষ্য</a><a href="#daily">সারাদিনের কথা</a>
+  <a href="#hsk3">HSK ৩.০</a><a href="#radicals">রেডিকেল</a><a href="#china">চীনে জীবন</a><a href="#mock">মডেল টেস্ট</a><a href="#write">লিখে শেখো</a><a href="#plan">দৈনিক লক্ষ্য</a><a href="#coach">স্মার্ট কোচ</a><a href="#scan">ক্যামেরা স্ক্যান</a><a href="#voice">ভয়েস টাইপিং</a><a href="#daily">সারাদিনের কথা</a>
   </nav>
 </header>
 <main>
@@ -437,7 +528,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
     <div>
       <h1>HSK ১–৬ এর <span id="totalW">৪৯৯১</span>টি শব্দ, প্রতিটি পিনইন ও বাংলা অর্থসহ</h1>
       <p class="sub">টাইপ করে শেখো, ব্যবধানযুক্ত পুনরাবৃত্তিতে (SRS) মনে রাখো, বাক্যে ব্যবহার দেখো। দিনে ১৫ মিনিটই যথেষ্ট।</p>
-      <div id="homePlan"></div>
+      <div id="homeCoach"></div><div id="homePlan"></div>
       <div class="bar"><a class="btn pri" href="#pinyin" style="text-decoration:none;display:inline-grid;place-items:center">আজকের অনুশীলন শুরু করো</a><a class="btn" href="#review" style="text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap">রিভিউ বাকি: <b id="dueN" style="margin-left:6px">0</b></a></div>
     </div>
     <div class="card">
@@ -644,6 +735,9 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
 </section>
 <section class="view" id="v-hanzi"></section>
 <section class="view" id="v-plan"></section>
+<section class="view" id="v-coach"></section>
+<section class="view" id="v-scan"></section>
+<section class="view" id="v-voice"></section>
 <section class="view" id="v-daily"></section>
 <section class="view" id="v-exam" data-nosay></section>
 <section class="view" id="v-write">
@@ -7921,6 +8015,7 @@ window.HSK_DAILY_PHRASES = [
   const pPub = (topic, payload, retain) => { const p = TE.encode(payload); return pkt(0x30 | (retain ? 1 : 0), [...str(topic), ...p]); };
 
   const peers = new Map(); // id -> {t, c}
+  const MAXP = 20000; // ভুয়া বার্তার বন্যা ঠেকাতে সীমা
   let ws = null, bi = 0, hb = null, ping = null, buf = new Uint8Array(0), up = false, tries = 0, stopped = false;
   const send = p => { try { if (ws && ws.readyState === 1) ws.send(p); } catch (e) {} };
   const beat = () => send(pPub(BASE + ID, JSON.stringify({ t: Date.now(), c: CONT }), true));
@@ -7943,13 +8038,14 @@ window.HSK_DAILY_PHRASES = [
         try { const o = JSON.parse(TD.decode(pl)); const t = +o.t; if (!t) continue;
           // পুরোনো (retained) চিহ্ন হলে পাঠানোর সময় দেখে বিচার; নতুন বার্তা হলে এখনকার সময় ধরো
           const seen = (h & 1) ? Math.min(t, Date.now()) : Date.now();
+          if (peers.size >= MAXP && !peers.has(id)) continue;
           peers.set(id, { t: seen, c: typeof o.c === 'string' ? o.c.slice(0, 12) : '' }); } catch (e) {}
       }
     }
   }
   function connect() {
     if (stopped) return;
-    const url = get('hsk_liveUrl') || BROKERS[bi % BROKERS.length];
+    const lu = get('hsk_liveUrl'), url = lu && /^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(lu) ? lu : BROKERS[bi % BROKERS.length];
     try { ws = new WebSocket(url, 'mqtt'); } catch (e) { return retry(); }
     ws.binaryType = 'arraybuffer'; buf = new Uint8Array(0); up = false;
     const to = setTimeout(() => { if (!up) try { ws.close(); } catch (e) {} }, 8000);
@@ -7995,6 +8091,485 @@ window.HSK_DAILY_PHRASES = [
   function start() { draw(); setInterval(draw, 5000); if (get('hsk_live') === 'off') { stopped = true; return; } connect(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.HSK_LIVE = { count: () => counts().n, up: () => up };
+})();
+
+</script>
+<script>/* js/lex.js */
+/*
+ * lex.js — অভিধান-সহায়ক (স্ক্যান, ভয়েস, কোচ সবাই এটা ব্যবহার করে)
+ *  LEX.segment(text)  → চীনা লেখাকে HSK শব্দে ভাগ করে (সবচেয়ে লম্বা মিল আগে)
+ *  LEX.reverse(q)     → বাংলা/ইংরেজি অর্থ থেকে চীনা শব্দ খোঁজে
+ *  LEX.addMy(list)    → "আমার শব্দ"-এ যোগ; HSK শব্দ হলে রিভিউ (SRS)-এ আজকের জন্য তোলে
+ *  LEX.examples(h)    → বাক্যভান্ডার থেকে উদাহরণ
+ * সব কাজ ডিভাইসের ভেতরে; কিছুই বাইরে যায় না।
+ */
+(function () {
+  const A = () => window.APP;
+  const CJK = /[㐀-鿿豈-﫿]/;
+  const MAXW = 6, MAXMY = 2000;
+  let M = null, CH = null, mlen = 0;
+  function build() {
+    if (M && mlen === (A() ? A().words().length : 0)) return;
+    M = new Map(); CH = new Map();
+    const add = (h, py, en, bn, l, src) => { if (!h || M.has(h)) return; const e = { h, py, en, bn, l, src }; M.set(h, e); if (h.length === 1) CH.set(h, e); };
+    (A() ? A().words() : []).forEach(w => add(w[1], w[2], w[4], w[5], w[0], 'hsk'));
+    (window.HSK2_WORDS || []).forEach(w => add(w[1], w[2], w[4], w[5], w[0], 'hsk2'));
+    (window.HSK3_WORDS || []).forEach(r => add(r[1], r[2], r[3], r[4] || r[3], r[0], 'hsk3'));
+    my().forEach(m => add(m.h, m.py, m.en, m.bn, 0, 'my'));
+    mlen = A() ? A().words().length : 0;
+  }
+  // সব শব্দে পাওয়া একক অক্ষরের পিনইন (অজানা অক্ষরের জন্য)
+  function charPy(c) { build(); if (CH.has(c)) return CH.get(c).py; for (const [h, e] of M) { const i = h.indexOf(c); if (i >= 0) { const s = String(e.py).split(/\s+/); if (s.length === h.length) return s[i]; } } return ''; }
+  function segment(text) {
+    build(); const out = []; const s = [...String(text || '').slice(0, 4000)];
+    let i = 0, run = '';
+    const flush = () => { if (run) { out.push({ t: run }); run = ''; } };
+    while (i < s.length) {
+      if (!CJK.test(s[i])) { run += s[i]; i++; continue; }
+      flush(); let hit = null;
+      for (let n = Math.min(MAXW, s.length - i); n >= 1; n--) { const h = s.slice(i, i + n).join(''); if (M.has(h)) { hit = M.get(h); break; } }
+      if (hit) { out.push({ h: hit.h, w: hit }); i += [...hit.h].length; }
+      else { out.push({ h: s[i], w: null, py: charPy(s[i]) }); i++; }
+    }
+    flush(); return out;
+  }
+  const norm = s => String(s || '').toLowerCase().normalize('NFC').replace(/[()（）\[\]"'“”‘’.,;:!?।]/g, ' ').replace(/\s+/g, ' ').trim();
+  function reverse(q, max) {
+    build(); q = norm(q); if (!q) return []; const res = [];
+    for (const e of M.values()) {
+      let best = 0;
+      for (const g of [e.bn, e.en]) { if (!g) continue;
+        for (let part of String(g).split(/[;；,،]/)) { part = norm(part).replace(/^to /, '');
+          const qq = q.replace(/^to /, '');
+          if (part === qq) best = Math.max(best, 100);
+          else if ((' ' + part + ' ').includes(' ' + qq + ' ')) best = Math.max(best, 60 - Math.min(30, part.length - qq.length));
+          else if (qq.length >= 3 && part.startsWith(qq)) best = Math.max(best, 30); } }
+      if (best) res.push([best - (e.l || 7) - e.h.length, e]);
+    }
+    return res.sort((a, b) => b[0] - a[0]).slice(0, max || 8).map(r => r[1]);
+  }
+  // ---------- আমার শব্দ ----------
+  function my() { try { const v = JSON.parse(localStorage.getItem('hsk_myWords') || '[]'); return Array.isArray(v) ? v.filter(x => x && typeof x.h === 'string' && x.h.length <= 12) : []; } catch (e) { return []; } }
+  function saveMy(list) { try { localStorage.setItem('hsk_myWords', JSON.stringify(list.slice(-MAXMY))); } catch (e) {} M = null; }
+  function addMy(items, src) {
+    const list = my(), have = new Set(list.map(x => x.h)); let n = 0, srs = 0;
+    const S = A() && A().srs();
+    items.forEach(it => {
+      const h = String(it.h || '').slice(0, 12); if (!h || !CJK.test(h)) return;
+      if (!have.has(h)) { list.push({ h, py: String(it.py || '').slice(0, 60), bn: String(it.bn || '').slice(0, 120), en: String(it.en || '').slice(0, 120), src: src || '', t: Date.now() }); have.add(h); n++; }
+      if (S && A().byH()[h] && !S[h]) { const d = A().dayNum(); S[h] = { n: 0, i: 0, e: 2.5, d, w: 0, s: 0 }; srs++; }
+    });
+    saveMy(list); if (srs) A().save(); return { n, srs };
+  }
+  function removeMy(h) { saveMy(my().filter(x => x.h !== h)); }
+  function examples(h, max) { const S = window.HSK_SENTENCES || []; const out = []; for (const s of S) { const zh = s[1].join(''); if (zh.includes(h)) { out.push({ zh, py: s[2].join(' '), en: s[3].join(' '), bn: s[4], l: s[0] }); if (out.length >= (max || 2)) break; } } return out; }
+  window.LEX = { segment, reverse, charPy, my, addMy, removeMy, examples, CJK, lookup: h => (build(), M.get(h) || null) };
+})();
+
+</script>
+<script>/* js/scan.js */
+/*
+ * scan.js — ক্যামেরা দিয়ে চীনা লেখা স্ক্যান (#scan)
+ *  - ক্যামেরা চালু করে বা ছবি বেছে নিয়ে লেখা পড়ে (OCR), শব্দে ভাগ করে পিনইন ও বাংলা অর্থ দেখায়।
+ *  - বাছাই করা শব্দ "আমার শব্দ"-এ জমা হয়; HSK শব্দ হলে রিভিউ (SRS)-এ চলে যায়।
+ *  - নিরাপত্তা: OCR চলে আলাদা sandbox ফ্রেমে (ocr.html), যার অ্যাপের ডেটায় কোনো প্রবেশাধিকার নেই।
+ *    ছবি কোথাও আপলোড হয় না। পাতা ছেড়ে গেলে বা অ্যাপ পেছনে গেলে ক্যামেরা সাথে সাথে বন্ধ হয়।
+ */
+(function () {
+  const $ = s => document.querySelector(s);
+  const A = () => window.APP;
+  const EN = () => window.HSK_LANG === 'en';
+  const L = (bn, en) => (EN() ? en : bn);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const N = n => (EN() ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]));
+  let stream = null, frame = null, ready = false, reqId = 0, pend = null, built = false;
+
+  function stopCam() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } const v = $('#scVid'); if (v) v.srcObject = null; const b = $('#scBox'); if (b) b.classList.remove('live'); }
+  addEventListener('hashchange', () => { if (location.hash !== '#scan') stopCam(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopCam(); });
+  addEventListener('pagehide', stopCam);
+
+  function ocrFrame() {
+    if (frame) return frame;
+    frame = document.createElement('iframe');
+    frame.src = 'ocr.html'; frame.setAttribute('sandbox', 'allow-scripts'); frame.setAttribute('referrerpolicy', 'no-referrer');
+    frame.title = 'OCR'; frame.hidden = true; frame.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(frame);
+    addEventListener('message', e => {
+      if (!frame || e.source !== frame.contentWindow || e.origin !== 'null') return;
+      const m = e.data || {};
+      if (m.type === 'ready') { ready = true; if (pend) { const p = pend; pend = null; frame.contentWindow.postMessage(p, '*'); } return; }
+      if (m.id !== reqId) return;
+      if (m.type === 'prog') status(progText(m.s, m.p), m.p);
+      else if (m.type === 'done') { status(''); const t = clean(m.text); const ta = $('#scText'); if (ta) { ta.value = t; analyze(); } if (!t) status(L('কোনো চীনা লেখা পাওয়া যায়নি। কাছে ধরে, আলো বাড়িয়ে আবার চেষ্টা করো।', 'No Chinese text found. Hold closer, add light and try again.')); }
+      else if (m.type === 'err') status(L('লেখা পড়া গেল না (ইন্টারনেট লাগবে প্রথমবার OCR নামাতে)। চাইলে নিচের ঘরে নিজে লিখে বা পেস্ট করে দাও।', 'Couldn’t read the text (the first run needs internet to download OCR). You can type or paste it below.'));
+    });
+    return frame;
+  }
+  const clean = t => String(t || '').replace(/([㐀-鿿])\s+(?=[㐀-鿿])/g, '$1').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 2000);
+  function progText(s, p) {
+    const pc = Math.round((p || 0) * 100) + '%';
+    if (/load|download|initializ/i.test(s)) return L('OCR তৈরি হচ্ছে (প্রথমবার কয়েক MB নামবে)… ', 'Preparing OCR (first time downloads a few MB)… ') + pc;
+    if (/recogniz/i.test(s)) return L('লেখা পড়া হচ্ছে… ', 'Reading text… ') + pc;
+    return L('কাজ চলছে… ', 'Working… ') + pc;
+  }
+  function status(t, p) { const s = $('#scStat'); if (!s) return; s.textContent = t || ''; s.hidden = !t; const bar = $('#scBar'); if (bar) bar.style.width = p != null ? Math.round(p * 100) + '%' : '0'; }
+
+  function sendImage(blob) {
+    if (!blob) return; if (blob.size > 8e6) return status(L('ছবিটা খুব বড় (৮ MB-এর বেশি)।', 'Image too large (over 8 MB).'));
+    reqId++; const msg = { type: 'ocr', id: reqId, img: blob, lang: $('#scLang').value };
+    status(L('শুরু হচ্ছে…', 'Starting…'), 0);
+    const f = ocrFrame(); if (ready) f.contentWindow.postMessage(msg, '*'); else pend = msg;
+  }
+  // ছবিকে ছোট ও সাদা-কালো করে (দ্রুত ও নির্ভুল পড়ার জন্য), শুধু নির্দেশ-বাক্সের অংশ কেটে নেয়
+  function toBlob(src, w, h, crop) {
+    const cx = crop ? w * .05 : 0, cy = crop ? h * .25 : 0, cw = crop ? w * .9 : w, ch = crop ? h * .5 : h;
+    const k = Math.min(1, 1600 / Math.max(cw, ch)), c = document.createElement('canvas'); c.width = Math.round(cw * k); c.height = Math.round(ch * k);
+    const g = c.getContext('2d'); g.drawImage(src, cx, cy, cw, ch, 0, 0, c.width, c.height);
+    try { const d = g.getImageData(0, 0, c.width, c.height), a = d.data; let lo = 255, hi = 0;
+      for (let i = 0; i < a.length; i += 4) { const y = (a[i] * 299 + a[i + 1] * 587 + a[i + 2] * 114) / 1000; a[i] = y; if (y < lo) lo = y; if (y > hi) hi = y; }
+      const r = hi - lo > 20 ? 255 / (hi - lo) : 1; for (let i = 0; i < a.length; i += 4) { const y = (a[i] - lo) * r; a[i] = a[i + 1] = a[i + 2] = y; } g.putImageData(d, 0, 0); } catch (e) {}
+    return new Promise(res => c.toBlob(res, 'image/png'));
+  }
+  async function startCam() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return status(L('এই ব্রাউজারে ক্যামেরা চালানো যায় না। “ছবি বাছো” দিয়ে চেষ্টা করো।', 'Camera isn’t available here. Try “Pick a photo”.'));
+    if (!isSecureContext) return status(L('ক্যামেরার জন্য https লাগবে।', 'Camera needs https.'));
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+      const v = $('#scVid'); v.srcObject = stream; await v.play().catch(() => {}); $('#scBox').classList.add('live'); status('');
+    } catch (e) { status(e && e.name === 'NotAllowedError' ? L('ক্যামেরার অনুমতি দেওয়া হয়নি। ব্রাউজার/ফোনের সেটিংসে অনুমতি দিয়ে আবার চেষ্টা করো।', 'Camera permission denied. Allow it in settings and try again.') : L('ক্যামেরা চালু করা গেল না।', 'Couldn’t start the camera.')); }
+  }
+  async function snap() { const v = $('#scVid'); if (!stream || !v.videoWidth) return startCam(); const b = await toBlob(v, v.videoWidth, v.videoHeight, true); sendImage(b); }
+  async function pick(file) {
+    if (!file || !/^image\//.test(file.type)) return;
+    if (file.size > 25e6) return status(L('ছবিটা খুব বড়।', 'Image too large.'));
+    try { const bmp = await createImageBitmap(file); const b = await toBlob(bmp, bmp.width, bmp.height, false); bmp.close && bmp.close(); sendImage(b); }
+    catch (e) { status(L('ছবিটা খোলা গেল না।', 'Couldn’t open the image.')); }
+  }
+
+  // ---------- পাওয়া লেখা বিশ্লেষণ ----------
+  let segs = [];
+  function analyze() {
+    const ta = $('#scText'), out = $('#scOut'); if (!ta || !out) return;
+    segs = window.LEX ? LEX.segment(ta.value) : [];
+    const ws = segs.filter(s => s.h);
+    if (!ws.length) { out.innerHTML = ta.value.trim() ? `<p class="keys">${L('চীনা অক্ষর পাওয়া যায়নি।', 'No Chinese characters found.')}</p>` : ''; return; }
+    const uniq = []; const seen = new Set(); ws.forEach(s => { if (!seen.has(s.h)) { seen.add(s.h); uniq.push(s); } });
+    out.innerHTML = `<div class="scLine zh">${segs.map(s => s.h ? `<ruby class="${s.w ? '' : 'unk'}">${esc(s.h)}<rt>${esc(s.w ? s.w.py : s.py || '?')}</rt></ruby>` : esc(s.t)).join('')}</div>
+      <p class="keys">${L(`${N(uniq.length)}টা আলাদা শব্দ/অক্ষর। চাপলে শোনা যায়; যেগুলো মনে রাখতে চাও টিক দিয়ে যোগ করো।`, `${uniq.length} distinct words/characters. Tap to hear; tick the ones to keep.`)}</p>
+      <div class="scWords">${uniq.map((s, i) => { const w = s.w; return `<label class="scW ${w ? '' : 'unk'}"><input type="checkbox" data-i="${i}" ${w && w.src !== 'my' ? 'checked' : ''}><b class="zh" data-say="${esc(s.h)}">${esc(s.h)}</b><span class="py">${w ? A().colorPy(w.py) : esc(s.py || '?')}</span><small>${w ? esc((EN() ? w.en : w.bn || w.en) || '').slice(0, 60) : L('অভিধানে নেই', 'not in dictionary')}${w && w.l ? ' · HSK ' + (window.HSK_LVN ? HSK_LVN(w.l) : w.l) : ''}${w && w.src === 'my' ? ' · ' + L('আগেই জমা', 'saved') : ''}</small></label>`; }).join('')}</div>
+      <div class="bar"><button class="btn pri" id="scAdd">⭐ ${L('বাছাই করা শব্দ “আমার শব্দ”-এ যোগ করো', 'Add ticked words to “My words”')}</button><button class="btn" id="scSayAll">🔊 ${L('পুরোটা শোনো', 'Read it all')}</button></div>`;
+    out.querySelectorAll('[data-say]').forEach(b => b.onclick = e => { e.preventDefault(); A().speak(b.dataset.say); });
+    $('#scSayAll').onclick = () => A().speak(ws.map(s => s.h).join('').slice(0, 300));
+    $('#scAdd').onclick = () => {
+      const pick = [...out.querySelectorAll('.scWords input:checked')].map(c => uniq[+c.dataset.i]).map(s => s.w ? { h: s.h, py: s.w.py, bn: s.w.bn, en: s.w.en } : { h: s.h, py: s.py || '' });
+      if (!pick.length) return;
+      const r = LEX.addMy(pick, 'scan'); A().react(true, true);
+      status(L(`${N(r.n)}টা নতুন শব্দ জমা হলো${r.srs ? `, ${N(r.srs)}টা আজকের রিভিউতে উঠল` : ''}।`, `${r.n} new words saved${r.srs ? `, ${r.srs} added to today’s review` : ''}.`)); myList(); analyze();
+    };
+  }
+  function myList() {
+    const box = $('#scMy'); if (!box || !window.LEX) return; const list = LEX.my().slice().reverse();
+    box.innerHTML = `<h2>⭐ ${L('আমার শব্দ', 'My words')} <small class="keys">(${N(list.length)})</small></h2>` + (list.length ? `<div class="scWords">${list.slice(0, 300).map(m => `<div class="scW"><b class="zh" data-say="${esc(m.h)}">${esc(m.h)}</b><span class="py">${m.py ? A().colorPy(m.py) : '?'}</span><small>${esc((EN() ? m.en : m.bn || m.en) || '')}</small><button class="x" data-rm="${esc(m.h)}" title="${L('মুছে ফেলো', 'Remove')}">✕</button></div>`).join('')}</div>` : `<p class="keys">${L('এখনো কিছু জমা হয়নি। স্ক্যান, ভয়েস বা শব্দভান্ডার থেকে যোগ করো।', 'Nothing saved yet. Add from scan, voice or the word list.')}</p>`);
+    box.querySelectorAll('[data-say]').forEach(b => b.onclick = () => A().speak(b.dataset.say));
+    box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { LEX.removeMy(b.dataset.rm); myList(); });
+  }
+  function show() {
+    const v = $('#v-scan'); if (!v) return;
+    if (!built) {
+      built = true;
+      v.innerHTML = `<h1>${L('ক্যামেরা স্ক্যান', 'Camera scan')} <span class="zh" style="color:var(--red)">扫一扫</span></h1>
+      <p class="sub">${L('বই, সাইনবোর্ড, মেনু বা প্যাকেটের চীনা লেখা পড়তে পারছ না? ক্যামেরা ধরো বা ছবি বাছো — অ্যাপ লেখাটা পড়ে পিনইন আর বাংলা অর্থ দেখাবে, আর শব্দগুলো তোমার তালিকায় জমা করবে।', 'Can’t read Chinese on a book, sign, menu or package? Point the camera or pick a photo — the app reads it, shows pinyin and meanings, and saves the words to your list.')}</p>
+      <div class="scBox" id="scBox"><video id="scVid" playsinline muted></video><div class="scGuide"></div><div class="scHint">${L('লেখাটা লাল বাক্সের ভেতরে রাখো', 'Keep the text inside the red box')}</div></div>
+      <div class="bar scCtl"><button class="btn pri" id="scCam">📷 ${L('ক্যামেরা চালু', 'Start camera')}</button><button class="btn pri" id="scSnap">📸 ${L('স্ক্যান করো', 'Scan')}</button><button class="btn" id="scStop">⏹ ${L('ক্যামেরা বন্ধ', 'Stop camera')}</button>
+        <label class="btn" for="scFile">🖼 ${L('ছবি বাছো', 'Pick a photo')}</label><input type="file" id="scFile" accept="image/*" hidden>
+        <select id="scLang" title="${L('কোন লেখা', 'Script')}"><option value="chi_sim">简体中文</option><option value="chi_sim+eng">中文 + English</option></select></div>
+      <div class="scProg"><i id="scBar"></i></div><p class="keys scStat" id="scStat" hidden></p>
+      <label class="keys" for="scText">${L('পাওয়া লেখা (ভুল থাকলে এখানে ঠিক করে নাও, বা নিজে লিখে/পেস্ট করে দাও)', 'Text found (fix mistakes here, or type/paste text yourself)')}</label>
+      <textarea id="scText" rows="3" maxlength="2000" class="zh" style="width:100%;font-size:20px" placeholder="例如：我想喝一杯热茶"></textarea>
+      <div id="scOut"></div><div id="scMy"></div>
+      <p class="keys">🔒 ${L('ছবি ফোনের ভেতরেই পড়া হয়, কোথাও আপলোড হয় না। লেখা চেনার প্রোগ্রাম (tesseract.js, ওপেন সোর্স) প্রথমবার jsDelivr থেকে কয়েক MB নামে এবং একটা আলাদা তালাবদ্ধ ফ্রেমে চলে — অ্যাপের ডেটা সে দেখতে পায় না। পাতা ছাড়লেই ক্যামেরা বন্ধ হয়ে যায়।', 'The photo is read on your device and never uploaded. The OCR program (tesseract.js, open source) downloads a few MB from jsDelivr the first time and runs in a separate locked frame that can’t see your app data. The camera stops as soon as you leave this page.')}</p>`;
+      $('#scCam').onclick = startCam; $('#scSnap').onclick = snap; $('#scStop').onclick = stopCam;
+      $('#scFile').onchange = e => { pick(e.target.files[0]); e.target.value = ''; };
+      let tm = 0; $('#scText').oninput = () => { clearTimeout(tm); tm = setTimeout(analyze, 350); };
+    }
+    myList(); analyze();
+  }
+  window.MORE_VIEWS = Object.assign(window.MORE_VIEWS || {}, { scan: show });
+})();
+
+</script>
+<script>/* js/voice-in.js */
+/*
+ * voice-in.js — ভয়েস টাইপিং ও সাথে সাথে অনুবাদ (#voice)
+ *  - মাইকে চাপ দিয়ে চীনা, বাংলা বা ইংরেজিতে বলো; কথা লেখা হয়ে ঘরে ওঠে।
+ *  - চীনা বললে: শব্দে ভাগ করে পিনইন + প্রতিটা শব্দের বাংলা অর্থ (অফলাইন অভিধান)।
+ *  - বাংলা/ইংরেজি বললে: মিলে যাওয়া চীনা শব্দ দেখায় (অফলাইন অভিধান)।
+ *  - চাইলে "পুরো বাক্য অনুবাদ (অনলাইন)" চালু করা যায় — তখন শুধু লেখাটা MyMemory অনুবাদ সার্ভিসে যায়।
+ *  - ব্রাউজারের কথা-চেনা (Web Speech) কিছু ব্রাউজারে (যেমন Chrome) অডিও তাদের সার্ভারে পাঠিয়ে লেখা বানায় — পাতায় জানানো আছে।
+ *    এটা না থাকলে (যেমন অ্যান্ড্রয়েড অ্যাপের ভেতরে) ফোনের কি-বোর্ডের 🎤 বোতাম দিয়ে বললেও একই ঘরে লেখা ওঠে।
+ */
+(function () {
+  const $ = s => document.querySelector(s);
+  const A = () => window.APP;
+  const EN = () => window.HSK_LANG === 'en';
+  const L = (bn, en) => (EN() ? en : bn);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const LANGS = { zh: ['zh-CN', '中文', 'চীনা'], bn: ['bn-BD', 'বাংলা', 'Bangla'], en: ['en-US', 'English', 'ইংরেজি'] };
+  let rec = null, on = false, built = false, mtTimer = 0, mtSeq = 0;
+
+  function stop() { on = false; try { rec && rec.stop(); } catch (e) {} const b = $('#vcMic'); if (b) b.classList.remove('on'); }
+  addEventListener('hashchange', () => { if (location.hash !== '#voice') stop(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+
+  function mic() {
+    if (on) return stop();
+    if (!SR) { $('#vcText').focus(); return msg(L('এই ব্রাউজারে সরাসরি কথা-চেনা নেই। ফোনের কি-বোর্ডের 🎤 বোতাম চেপে বলো — লেখা এই ঘরেই উঠবে।', 'Speech recognition isn’t available here. Use the 🎤 key on your phone keyboard — the text will appear in this box.')); }
+    const lang = $('#vcLang').value, ta = $('#vcText'); let base = ta.value ? ta.value.replace(/\s*$/, lang === 'zh' ? '' : ' ') : '';
+    rec = new SR(); rec.lang = LANGS[lang][0]; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+    rec.onresult = e => { let fin = '', tmp = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else tmp += t; }
+      if (fin) base += fin; ta.value = (base + tmp).slice(0, 1000); analyze(!!fin); };
+    rec.onerror = e => { msg(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? L('মাইক্রোফোনের অনুমতি দেওয়া হয়নি।', 'Microphone permission denied.') : e.error === 'no-speech' ? L('কিছু শোনা যায়নি, আবার বলো।', 'No speech heard, try again.') : e.error === 'network' ? L('কথা-চেনার জন্য ইন্টারনেট লাগছে।', 'Speech recognition needs internet.') : ''); };
+    rec.onend = () => { if (on) { try { rec.start(); } catch (e) { stop(); } } };
+    try { rec.start(); on = true; $('#vcMic').classList.add('on'); msg(L('শুনছি… বলো। থামাতে আবার চাপো।', 'Listening… speak. Tap again to stop.')); } catch (e) { msg(L('মাইক চালু করা গেল না।', 'Couldn’t start the mic.')); }
+  }
+  function msg(t) { const m = $('#vcMsg'); if (m) { m.textContent = t || ''; m.hidden = !t; } }
+
+  function analyze(final) {
+    const ta = $('#vcText'), out = $('#vcOut'); if (!ta || !out || !window.LEX) return;
+    const text = ta.value.trim(); if (!text) { out.innerHTML = ''; $('#vcMt').innerHTML = ''; return; }
+    const zh = LEX.CJK.test(text);
+    if (zh) {
+      const segs = LEX.segment(text), ws = segs.filter(s => s.h);
+      out.innerHTML = `<div class="scLine zh">${segs.map(s => s.h ? `<ruby class="${s.w ? '' : 'unk'}" data-say="${esc(s.h)}">${esc(s.h)}<rt>${esc(s.w ? s.w.py : s.py || '?')}</rt></ruby>` : esc(s.t)).join('')}</div>
+        <div class="vcGloss">${ws.map(s => `<span><b class="zh">${esc(s.h)}</b> ${s.w ? esc(((EN() ? s.w.en : s.w.bn || s.w.en) || '').split(/[;；]/)[0]) : '?'}</span>`).join('<i>·</i>')}</div>
+        <div class="bar"><button class="btn" id="vcSay">🔊 ${L('শোনো', 'Listen')}</button><button class="btn" id="vcAdd">⭐ ${L('শব্দগুলো “আমার শব্দ”-এ যোগ করো', 'Save these words')}</button></div>`;
+      $('#vcSay').onclick = () => A().speak(text.slice(0, 300));
+      $('#vcAdd').onclick = () => { const r = LEX.addMy(ws.filter(s => s.w).map(s => ({ h: s.h, py: s.w.py, bn: s.w.bn, en: s.w.en })), 'voice'); A().react(true, true); msg(L(`${r.n}টা নতুন শব্দ জমা হলো।`, `${r.n} new words saved.`).replace(/\d/g, d => EN() ? d : '০১২৩৪৫৬৭৮৯'[d])); };
+    } else {
+      // বাংলা/ইংরেজি → পুরো বাক্য আর আলাদা শব্দ ধরে চীনা খোঁজা
+      const words = text.split(/[\s,.;!?।]+/).filter(w => w.length > 1).slice(0, 12);
+      const groups = [[text, LEX.reverse(text, 4)]].concat(words.length > 1 ? words.map(w => [w, LEX.reverse(w, 3)]) : []).filter(g => g[1].length);
+      out.innerHTML = groups.length ? groups.map(([q, list]) => `<div class="vcGrp"><small>“${esc(q)}” →</small>${list.map(e => `<button class="vcHit" data-say="${esc(e.h)}" data-h="${esc(e.h)}"><b class="zh">${esc(e.h)}</b><span class="py">${A().colorPy(e.py || '')}</span><small>${esc(((EN() ? e.en : e.bn || e.en) || '').split(/[;；]/)[0])}</small></button>`).join('')}</div>`).join('')
+        : `<p class="keys">${L('অভিধানে মিল পাওয়া যায়নি। ছোট করে একটা শব্দ বলো (যেমন “পানি”), বা নিচে অনলাইন অনুবাদ চালু করো।', 'No dictionary match. Say a single word (e.g. “water”), or turn on online translation below.')}</p>`;
+    }
+    out.querySelectorAll('[data-say]').forEach(b => b.onclick = () => A().speak(b.dataset.say));
+    out.querySelectorAll('.vcHit').forEach(b => b.ondblclick = () => A().openWord(b.dataset.h));
+    clearTimeout(mtTimer); if (get('hsk_mt', 'off') === 'on') mtTimer = setTimeout(() => mt(text, zh), final ? 100 : 900);
+  }
+  // ---------- ঐচ্ছিক অনলাইন পুরো-বাক্য অনুবাদ ----------
+  async function mt(text, zh) {
+    const box = $('#vcMt'); if (!box) return; const id = ++mtSeq;
+    const src = zh ? 'zh-CN' : $('#vcLang').value === 'en' ? 'en' : 'bn', dst = zh ? (EN() ? 'en' : 'bn') : 'zh-CN';
+    const q = text.slice(0, 450);
+    box.innerHTML = `<p class="keys">🌐 ${L('অনুবাদ হচ্ছে…', 'Translating…')}</p>`;
+    try {
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=' + src + '|' + dst, { signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
+      const j = await r.json(); if (id !== mtSeq) return;
+      const t = String((j && j.responseData && j.responseData.translatedText) || '').slice(0, 1000);
+      if (!t || /MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(t)) throw new Error('mt');
+      box.innerHTML = `<div class="vcMtBox"><small>🌐 ${L('পুরো বাক্যের অনুবাদ (MyMemory, অনলাইন — যন্ত্রে করা, ভুল থাকতে পারে)', 'Full-sentence translation (MyMemory, online — machine-made, may contain errors)')}</small><div class="${dst === 'zh-CN' ? 'zh' : ''}" style="font-size:20px">${esc(t)}</div>${dst === 'zh-CN' ? `<button class="btn sm" id="vcMtSay">🔊</button>` : ''}</div>`;
+      const sb = $('#vcMtSay'); if (sb) sb.onclick = () => A().speak(t);
+    } catch (e) { if (id === mtSeq) box.innerHTML = `<p class="keys">${L('অনলাইন অনুবাদ পাওয়া গেল না (ইন্টারনেট বা সার্ভিসের সমস্যা)। ওপরের অফলাইন অভিধানের অর্থ দেখো।', 'Online translation unavailable. See the offline dictionary meanings above.')}</p>`; }
+  }
+  function show() {
+    const v = $('#v-voice'); if (!v) return;
+    if (!built) {
+      built = true; const mtOn = get('hsk_mt', 'off') === 'on';
+      v.innerHTML = `<h1>${L('ভয়েস টাইপিং ও অনুবাদ', 'Voice typing & translate')} <span class="zh" style="color:var(--red)">说一说</span></h1>
+      <p class="sub">${L('মাইকে চাপ দিয়ে বলো — কথাগুলো লেখা হয়ে যাবে আর সাথে সাথে অর্থ দেখাবে। চীনা বললে পিনইন আর প্রতিটা শব্দের বাংলা; বাংলা বা ইংরেজি বললে মিলে যাওয়া চীনা শব্দ।', 'Tap the mic and speak — your words are typed and translated instantly. Speak Chinese to get pinyin and word meanings; speak Bangla or English to get matching Chinese words.')}</p>
+      <div class="vcTop"><select id="vcLang">${Object.entries(LANGS).map(([k, l]) => `<option value="${k}">${EN() ? l[1] === 'বাংলা' ? 'Bangla' : l[1] : l[1] === '中文' ? '中文 (চীনা)' : l[1]}</option>`).join('')}</select>
+        <button class="vcMic" id="vcMic" aria-label="${L('মাইক', 'Microphone')}"><span>🎤</span></button></div>
+      <p class="keys vcMsg" id="vcMsg" hidden></p>
+      <textarea id="vcText" rows="3" maxlength="1000" style="width:100%;font-size:20px" placeholder="${L('এখানে কথা লেখা উঠবে — চাইলে নিজেও লিখতে পারো', 'Your speech appears here — you can also type')}"></textarea>
+      <div class="bar"><button class="btn sm" id="vcClr">✕ ${L('মুছো', 'Clear')}</button><label class="keys vcMtTg"><input type="checkbox" id="vcMtOn" ${mtOn ? 'checked' : ''}> 🌐 ${L('পুরো বাক্য অনুবাদ (অনলাইন)', 'Full-sentence translation (online)')}</label></div>
+      <div id="vcOut"></div><div id="vcMt"></div>
+      <p class="keys">🔒 ${L('অফলাইন অর্থ ডিভাইসের ভেতরেই খোঁজা হয়। কথা-চেনা ব্রাউজারের নিজের সুবিধা — Chrome-এর মতো কিছু ব্রাউজার অডিও তাদের সার্ভারে পাঠিয়ে লেখা বানায়; শুধু মাইক চালু থাকার সময়, তুমি চাপলে তবেই। “পুরো বাক্য অনুবাদ” চালু করলে শুধু লেখাটা MyMemory-তে যায়; বন্ধ রাখলে কিছুই যায় না।', 'Offline meanings are looked up on your device. Speech recognition is the browser’s own feature — some browsers such as Chrome send the audio to their servers, only while the mic is on and only when you tap it. With “full-sentence translation” on, only the text goes to MyMemory; off, nothing is sent.')}</p>`;
+      $('#vcMic').onclick = mic;
+      $('#vcClr').onclick = () => { stop(); $('#vcText').value = ''; analyze(); msg(''); };
+      $('#vcMtOn').onchange = e => { set('hsk_mt', e.target.checked ? 'on' : 'off'); $('#vcMt').innerHTML = ''; analyze(true); };
+      $('#vcLang').onchange = () => { if (on) { stop(); mic(); } };
+      let tm = 0; $('#vcText').oninput = () => { clearTimeout(tm); tm = setTimeout(() => analyze(true), 400); };
+    }
+    analyze();
+  }
+  window.MORE_VIEWS = Object.assign(window.MORE_VIEWS || {}, { voice: show });
+})();
+
+</script>
+<script>/* js/coach.js */
+/*
+ * coach.js — স্মার্ট কোচ (#coach) ও হোমের কোচ-কার্ড
+ *  ডিভাইসের ভেতরের তথ্য দেখে নিয়ম-ভিত্তিক সিদ্ধান্ত নেয় (কোনো বাইরের AI বা সার্ভার নয়):
+ *  - আজ কী কী করা উচিত, কোনটা আগে: গতকালের অসম্পূর্ণ লক্ষ্য → আজকের লক্ষ্য → বাকি রিভিউ → দুর্বল শব্দ।
+ *  - তোমার ফল দেখে দিনে কটা শব্দ নেওয়া উচিত সেই পরামর্শ, সাধারণত কখন পড়ো তা দেখে রিমাইন্ডারের সময়।
+ *  - রিমাইন্ডার: অ্যান্ড্রয়েড অ্যাপে আসল নোটিফিকেশন; ওয়েবে অ্যাপ খোলা থাকলে নোটিফিকেশন + ফোনের ক্যালেন্ডারে রোজকার রিমাইন্ডার (.ics)।
+ *  - ভাষা-সহায়ক: “পানি চীনা ভাষায় কী?”, “学习 মানে কী” — লিখে বা বলে জিজ্ঞেস করো।
+ */
+(function () {
+  const $ = s => document.querySelector(s);
+  const A = () => window.APP;
+  const EN = () => window.HSK_LANG === 'en';
+  const L = (bn, en) => (EN() ? en : bn);
+  const N = n => (EN() ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const get = (k, d) => { try { const v = localStorage.getItem('hsk_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem('hsk_' + k, JSON.stringify(v)); } catch (e) {} };
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mean = e => ((EN() ? e.en : e.bn || e.en) || '').split(/[;；]/)[0].trim();
+  const LVN = l => (window.HSK_LVN ? HSK_LVN(l) : N(l));
+
+  // কখন পড়ো — ঘণ্টা ধরে গোনা (শুধু এই ডিভাইসে)
+  (function track() { const h = new Date().getHours(), hrs = get('hours', Array(24).fill(0)), k = 'hourSeen', last = get(k, '');
+    const stamp = new Date().toDateString() + h; if (last !== stamp && Array.isArray(hrs) && hrs.length === 24) { hrs[h] = (+hrs[h] || 0) + 1; put('hours', hrs); put(k, stamp); } })();
+  const fmtH = h => { const d = new Date(); d.setHours(h, 0, 0, 0); return d.toLocaleTimeString(EN() ? 'en-GB' : 'bn-BD', { hour: 'numeric', minute: '2-digit' }); };
+
+  // ---------- বিশ্লেষণ ----------
+  function analyze() {
+    const ap = A(); if (!ap) return { tasks: [], tips: [] };
+    const srs = ap.srs(), td = ap.dayNum(), byH = ap.byH(), tasks = [], tips = [];
+    const P = window.PLAN ? PLAN.summary() : null;
+    const today = ap.today();
+    // ১) পরিকল্পনা: আগের দিনের অসম্পূর্ণ কাজ আগে
+    if (P && P.of && P.day <= P.of) {
+      if (P.part && P.part.date && P.part.date !== today) tasks.push({ ic: '↩️', pri: 1, href: '#plan', t: L(`আগের দিনের লক্ষ্য বাকি: দিন ${N(P.day)}-এর ${N(P.n - (P.part.done || []).length)}টা শব্দ — আজ আগে এটা শেষ করো`, `Unfinished from before: ${P.n - (P.part.done || []).length} words of day ${P.day} — finish this first`), s: L('যেখানে থেমেছিলে ঠিক সেখান থেকে শুরু হবে', 'Resumes exactly where you stopped') });
+      else if (!P.doneToday) tasks.push({ ic: '📅', pri: 2, href: '#plan', t: L(`আজকের লক্ষ্য: দিন ${N(P.day)} — ${N(P.n)}টা নতুন শব্দ`, `Today’s target: day ${P.day} — ${P.n} new words`), s: L(`প্রায় ${N(Math.ceil(P.n * 0.8))} মিনিট`, `About ${Math.ceil(P.n * 0.8)} min`) });
+    } else if (P && !P.of) tasks.push({ ic: '📅', pri: 3, href: '#plan', t: L('একটা দৈনিক লক্ষ্য ঠিক করো', 'Set a daily target'), s: '' });
+    // ২) রিভিউ
+    const due = Object.keys(srs).filter(h => srs[h] && srs[h].d <= td && byH[h]);
+    if (due.length) tasks.push({ ic: '🔁', pri: 2, href: '#review', t: L(`${N(due.length)}টা শব্দের রিভিউ বাকি`, `${due.length} words due for review`), s: L(`প্রায় ${N(Math.max(1, Math.round(due.length * 0.15)))} মিনিট — ভুলে যাওয়ার আগে ঝালাই`, `About ${Math.max(1, Math.round(due.length * 0.15))} min — refresh before you forget`) });
+    // ৩) দুর্বল শব্দ
+    const weak = Object.keys(srs).filter(h => byH[h] && srs[h].w >= 2).sort((a, b) => srs[b].w - srs[a].w || srs[a].e - srs[b].e).slice(0, 8);
+    if (weak.length >= 3) tasks.push({ ic: '💪', pri: 3, act: 'weak', t: L(`${N(weak.length)}টা শব্দ বারবার ভুল হচ্ছে — ২ মিনিটে ঝালাও`, `${weak.length} words keep slipping — a 2-minute drill`), s: weak.slice(0, 5).join(' ') });
+    // ৪) জমা করা শব্দ
+    const my = window.LEX ? LEX.my() : [], myNew = my.filter(m => !srs[m.h]).length;
+    if (myNew) tasks.push({ ic: '⭐', pri: 4, href: '#scan', t: L(`“আমার শব্দ”-এ ${N(myNew)}টা শব্দ এখনো রিভিউতে নেই`, `${myNew} saved words not reviewed yet`), s: L('স্ক্যান/ভয়েস থেকে জমা করা', 'Saved from scan/voice') });
+    if (!tasks.length) tasks.push({ ic: '🎉', pri: 9, href: '#daily', t: L('আজকের সব কাজ শেষ! চাইলে “সারাদিনের কথা” থেকে একটা দৃশ্য শোনো', 'All done today! Maybe listen to a scene from “A day in Chinese”'), s: '' });
+    tasks.sort((a, b) => a.pri - b.pri);
+
+    // পরামর্শ
+    const days = ap.days(), dk = Object.keys(days).sort(), lastAct = dk.filter(k => days[k].sec > 30).pop();
+    if (lastAct && lastAct !== today) { const gap = Math.round((new Date(today) - new Date(lastAct)) / 864e5);
+      if (gap >= 3) tips.push({ ic: '👋', t: L(`${N(gap)} দিন পর ফিরলে — স্বাগতম! আজ লক্ষ্য একটু ছোট রাখো, আগে রিভিউ দিয়ে শুরু করো।`, `Welcome back after ${gap} days! Keep today light and start with reviews.`) }); }
+    if (P && P.of) { const sc = Object.keys(P.score).map(Number).sort((a, b) => b - a).slice(0, 3);
+      if (sc.length === 3) { const avg = sc.reduce((s, i) => s + P.score[i], 0) / 3, tr = sc.reduce((s, i) => s + (P.tries[i] || 1), 0) / 3;
+        if (avg >= 95 && tr <= 1 && P.n < 30) { const nn = P.n < 10 ? 10 : P.n < 15 ? 15 : P.n < 20 ? 20 : 30; tips.push({ ic: '🚀', t: L(`শেষ ৩ দিনে গড়ে ${N(Math.round(avg))}% — একবারেই পাস! দিনে ${N(nn)}টা শব্দ নিলে আরও দ্রুত এগোবে।`, `Last 3 days averaged ${Math.round(avg)}% on the first try — try ${nn} words a day.`), act: 'setN', v: nn }); }
+        else if ((avg < 80 || tr >= 2) && P.n > 5) { const nn = P.n > 20 ? 15 : P.n > 10 ? 10 : P.n > 8 ? 8 : 5; tips.push({ ic: '🧘', t: L(`শেষ কয়েক দিন পরীক্ষা কঠিন যাচ্ছে (গড় ${N(Math.round(avg))}%)। দিনে ${N(nn)}টা নিলে মনে থাকবে বেশি।`, `Tests have been tough lately (avg ${Math.round(avg)}%). ${nn} words a day will stick better.`), act: 'setN', v: nn }); } } }
+    const hrs = get('hours', []), tot = hrs.reduce ? hrs.reduce((a, b) => a + (+b || 0), 0) : 0;
+    if (tot >= 5) { const top = hrs.indexOf(Math.max(...hrs)), R = get('remind', {}); if (!R.on) tips.push({ ic: '⏰', t: L(`তুমি সাধারণত ${fmtH(top)}-এর দিকে পড়ো। তখন রোজ মনে করিয়ে দিই?`, `You usually study around ${fmtH(top)}. Want a daily reminder then?`), act: 'remindAt', v: top }); }
+    const lv = (ap.LVS ? ap.LVS() : [1, 2, 3, 4, 5, 6]).map(l => { const ws = ap.words().filter(w => w[0] === l), k = ws.filter(w => srs[w[1]] && srs[w[1]].i >= 21).length; return [l, k, ws.length]; });
+    const cur = lv.find(x => x[1] < x[2] * 0.9); if (cur && cur[1]) tips.push({ ic: '🏔️', t: L(`HSK ${LVN(cur[0])}-এর ${N(cur[1])}/${N(cur[2])} শব্দ আয়ত্তে (${N(Math.round(100 * cur[1] / cur[2]))}%)। ৯০% হলে পরের লেভেলে যাওয়ার সময়।`, `HSK ${LVN(cur[0])}: ${cur[1]}/${cur[2]} words mastered (${Math.round(100 * cur[1] / cur[2])}%). Move up at 90%.`) });
+    return { tasks, tips, weak, due: due.length };
+  }
+
+  // ---------- রিমাইন্ডার ----------
+  const native = () => { const C = window.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.LocalNotifications; };
+  const RID = 1001;
+  async function setRemind(on, time) {
+    const R = { on: !!on, time: /^\d\d:\d\d$/.test(time || '') ? time : '20:00' }; put('remind', R);
+    const [hh, mm] = R.time.split(':').map(Number), LN = native();
+    const title = L('HSK টাইপিং: আজকের চীনা শেখা', 'HSK Typing: today’s Chinese'), body = L('আজকের শব্দ-লক্ষ্য আর রিভিউ অপেক্ষা করছে — ১০ মিনিটই যথেষ্ট 加油!', 'Your daily words and reviews are waiting — 10 minutes is enough. 加油!');
+    if (LN) { try { await LN.cancel({ notifications: [{ id: RID }] }); if (R.on) { const p = await LN.requestPermissions(); if (p.display !== 'granted') return L('নোটিফিকেশনের অনুমতি পাওয়া যায়নি।', 'Notification permission not granted.');
+          await LN.schedule({ notifications: [{ id: RID, title, body, schedule: { on: { hour: hh, minute: mm }, allowWhileIdle: true } }] }); return L(`রোজ ${R.time}-এ মনে করিয়ে দেব ✓`, `Daily reminder set for ${R.time} ✓`); } return L('রিমাইন্ডার বন্ধ।', 'Reminder off.'); } catch (e) { return L('রিমাইন্ডার সেট করা গেল না।', 'Couldn’t set the reminder.'); } }
+    if (R.on && 'Notification' in window && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch (e) {} }
+    return R.on ? L(`ঠিক আছে — ${R.time}-এ অ্যাপ খোলা থাকলে নোটিফিকেশন দেব, আর পরে খুললে কোচ মনে করিয়ে দেবে। ফোন বন্ধ অবস্থাতেও চাইলে নিচের “ক্যালেন্ডারে যোগ করো” দাও।`, `OK — at ${R.time} you’ll get a notification if the app is open, and the coach will remind you next time you open it. For a reminder even when the app is closed, use “Add to calendar” below.`) : L('রিমাইন্ডার বন্ধ।', 'Reminder off.');
+  }
+  // অ্যাপ খোলা থাকলে নির্ধারিত সময়ে মনে করানো (ওয়েব)
+  setInterval(() => { const R = get('remind', {}); if (!R.on || native()) return; const now = new Date(), [hh, mm] = (R.time || '20:00').split(':').map(Number);
+    const key = now.toDateString(); if (get('remindShown', '') === key || now.getHours() * 60 + now.getMinutes() < hh * 60 + mm) return;
+    const a = analyze(); if (a.tasks[0] && a.tasks[0].pri >= 9) return; put('remindShown', key);
+    const body = a.tasks.slice(0, 2).map(t => t.t).join(' • ');
+    try { if ('Notification' in window && Notification.permission === 'granted') { navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(r => r ? r.showNotification('HSK 加油!', { body, icon: 'icons/icon-192.png', tag: 'hsk-remind' }) : new Notification('HSK 加油!', { body })) : new Notification('HSK 加油!', { body }); } } catch (e) {}
+    const hc = $('#homeCoach'); if (hc) hc.classList.add('ping');
+  }, 60000);
+  function ics(time) {
+    const [hh, mm] = time.split(':'), d = new Date(), p = n => String(n).padStart(2, '0');
+    const dt = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}T${hh}${mm}00`, uid = 'hsk-' + Date.now() + '@misu60.github.io';
+    const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HSK Typing//BN', 'BEGIN:VEVENT', 'UID:' + uid, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART:' + dt, 'DURATION:PT15M', 'RRULE:FREQ=DAILY',
+      'SUMMARY:' + L('HSK চীনা শেখা (১৫ মিনিট)', 'HSK Chinese study (15 min)'), 'DESCRIPTION:' + L('আজকের শব্দ-লক্ষ্য আর রিভিউ', 'Daily target and reviews') + ' — https://misu60.github.io/hsk-typing/#coach', 'URL:https://misu60.github.io/hsk-typing/#coach',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:HSK 加油!', 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); a.download = 'hsk-reminder.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // ---------- দুর্বল শব্দের ঝটপট অনুশীলন ----------
+  function drill(box, list) {
+    const ap = A(); let i = 0, ok = 0;
+    const next = () => { if (i >= list.length) { box.innerHTML = `<div class="plRes pass"><div class="zh plBig">棒!</div><b>${N(ok)}/${N(list.length)}</b><p>${L('দুর্বল শব্দগুলো আবার রিভিউ-তালিকায় ঠিকমতো বসানো হলো।', 'Your weak words are rescheduled in review.')}</p></div>`; return; }
+      const w = ap.byH()[list[i]]; if (!w) { i++; return next(); }
+      box.innerHTML = `<div class="plType"><div class="meta"><span>${N(i + 1)}/${N(list.length)}</span></div><div class="zh plBig">${esc(w[1])}</div><div id="cdAns" class="cdAns" hidden><div class="py">${ap.colorPy(w[2])}</div><div>${esc(EN() ? w[4] : w[5])}</div></div>
+        <div class="bar" style="justify-content:center"><button class="btn pri" id="cdShow">${L('উত্তর দেখো', 'Show')}</button></div></div>`;
+      ap.speak(w[1]);
+      $('#cdShow').onclick = () => { $('#cdAns').hidden = false; $('#cdShow').parentNode.innerHTML = `<button class="btn" id="cdNo">✗ ${L('মনে ছিল না', 'Forgot')}</button><button class="btn pri" id="cdYes">✓ ${L('মনে ছিল', 'Knew it')}</button>`;
+        $('#cdNo').onclick = () => { ap.grade(w[1], 2); i++; next(); }; $('#cdYes').onclick = () => { ap.grade(w[1], 4); ok++; i++; next(); }; };
+    };
+    next();
+  }
+
+  // ---------- ভাষা-সহায়ক ----------
+  const FILL_BN = new Set(['চীনা', 'চাইনিজ', 'ভাষায়', 'ভাষাতে', 'ভাষার', 'কী', 'কি', 'কীভাবে', 'কিভাবে', 'বলে', 'বলা', 'হয়', 'বলব', 'বলবো', 'মানে', 'অর্থ', 'শব্দ', 'শব্দটা', 'শব্দটি', 'এর', 'what', 'is', 'the', 'in', 'chinese', 'mean', 'meaning', 'of', 'say', 'how', 'do', 'you', 'to', 'word', 'does']);
+  const FILL_ZH = /用中文|中文|怎么说|是什么意思|什么意思|意思|是什么/g;
+  function ask(q) {
+    const out = $('#chAns'); if (!out || !window.LEX) return; const ap = A();
+    q = String(q || '').slice(0, 200).trim(); if (!q) { out.innerHTML = ''; return; }
+    let items = [];
+    if (LEX.CJK.test(q.replace(FILL_ZH, ''))) { const z = (q.replace(FILL_ZH, ' ').match(/[\u3400-\u9fff]+/g) || []).join(''); items = LEX.segment(z).filter(s => s.h).map(s => s.w || { h: s.h, py: s.py, bn: '', en: '' }); }
+    else { const toks = q.replace(FILL_ZH, ' ').replace(/[?？!।,."“”]/g, ' ').split(/\s+/).filter(Boolean), keep = toks.filter(t => !FILL_BN.has(t.toLowerCase()));
+      const core = (keep.length ? keep : toks).join(' '); items = LEX.reverse(core, 3); if (!items.length && keep.length > 1) keep.forEach(k => items.push(...LEX.reverse(k, 2))); }
+    const seen = new Set(); items = items.filter(e => !seen.has(e.h) && seen.add(e.h)).slice(0, 6);
+    if (!items.length) { out.innerHTML = `<p class="keys">${L('এটার মিল পাইনি। একটা শব্দ দিয়ে জিজ্ঞেস করো, যেমন “পানি চীনা ভাষায় কী?” বা “学习 মানে কী?”', 'No match. Ask about one word, e.g. “water in Chinese?” or “学习 meaning?”')}</p>`; return; }
+    const srs = ap.srs();
+    out.innerHTML = items.map(e => { const ex = LEX.examples(e.h, 1)[0], st = srs[e.h] ? (srs[e.h].i >= 21 ? L('আয়ত্তে ✓', 'mastered ✓') : L('শিখছ', 'learning')) : L('নতুন', 'new');
+      const tones = String(e.py || '').normalize('NFD').match(/[\u0304\u0301\u030c\u0300]/g) || [];
+      return `<div class="chCard"><div class="chTop"><b class="zh" data-say="${esc(e.h)}">${esc(e.h)}</b><span class="py">${ap.colorPy(e.py || '?')}</span>${e.l ? `<em>HSK ${LVN(e.l)}</em>` : ''}<em>${st}</em></div>
+        <div>${esc(mean(e) || L('(অর্থ জানা নেই)', '(meaning unknown)'))}</div>
+        ${tones.length ? `<small class="keys">${L('টোন', 'Tones')}: ${tones.map(t => ({ '\u0304': L('১ (সমান উঁচু)', '1 (high level)'), '\u0301': L('২ (ওঠে)', '2 (rising)'), '\u030c': L('৩ (নামে-ওঠে)', '3 (dip)'), '\u0300': L('৪ (নামে)', '4 (falling)') })[t]).join(' · ')}</small>` : ''}
+        ${ex ? `<div class="chEx"><span class="zh">${esc(ex.zh)}</span><small>${esc(EN() ? ex.en : ex.bn)}</small></div>` : ''}
+        <div class="bar"><button class="btn sm" data-say="${esc(e.h)}">🔊</button>${ap.byH()[e.h] ? `<button class="btn sm" data-open="${esc(e.h)}">${L('বিস্তারিত', 'Details')}</button>` : ''}<button class="btn sm" data-add="${esc(e.h)}">⭐ ${L('জমা করো', 'Save')}</button></div></div>`; }).join('');
+    out.querySelectorAll('[data-say]').forEach(b => b.onclick = () => ap.speak(b.dataset.say));
+    out.querySelectorAll('[data-open]').forEach(b => b.onclick = () => ap.openWord(b.dataset.open));
+    out.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const e = items.find(x => x.h === b.dataset.add); LEX.addMy([{ h: e.h, py: e.py, bn: e.bn, en: e.en }], 'coach'); b.textContent = '✓'; b.disabled = true; ap.react(true, true); });
+  }
+
+  // ---------- পাতা ----------
+  function taskHTML(t) { return `<${t.href ? `a href="${t.href}"` : `button data-act="${t.act}"`} class="chTask"><span>${t.ic}</span><div><b>${esc(t.t)}</b>${t.s ? `<small class="${t.act === 'weak' ? 'zh' : ''}">${esc(t.s)}</small>` : ''}</div><i>→</i></${t.href ? 'a' : 'button'}>`; }
+  function show() {
+    const v = $('#v-coach'); if (!v || !A()) return; const a = analyze(), R = get('remind', { on: false, time: '20:00' });
+    const days = A().days(), wk = []; for (let k = 6; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); wk.push([d, Math.round(((days[key] || {}).sec || 0) / 60)]); }
+    const mx = Math.max(15, ...wk.map(x => x[1]));
+    const hr = new Date().getHours(), hi = hr < 5 ? L('অনেক রাত হলো', 'Late night') : hr < 12 ? L('সুপ্রভাত', 'Good morning') : hr < 17 ? L('শুভ দুপুর', 'Good afternoon') : L('শুভ সন্ধ্যা', 'Good evening');
+    v.innerHTML = `<h1>${L('স্মার্ট কোচ', 'Smart coach')} <span class="zh" style="color:var(--red)">学习助手</span></h1>
+      <p class="sub">${hi}! ${L('তোমার অগ্রগতি দেখে আজকের কাজ সাজিয়ে দিলাম — ওপর থেকে নিচে করো। সব হিসাব এই ফোনের ভেতরেই হয়।', 'I’ve lined up today’s work from your progress — go top to bottom. Everything is computed on this device.')}</p>
+      <h2>${L('আজকের কাজ', 'Today')}</h2><div class="chTasks">${a.tasks.map(taskHTML).join('')}</div><div id="chDrill"></div>
+      ${a.tips.length ? `<h2>${L('কোচের পরামর্শ', 'Coach’s tips')}</h2><div class="chTips">${a.tips.map((t, i) => `<div class="chTip"><span>${t.ic}</span><p>${esc(t.t)}</p>${t.act ? `<button class="btn sm pri" data-tip="${i}">${t.act === 'setN' ? L('ঠিক আছে, বদলাও', 'Apply') : L('হ্যাঁ, সেট করো', 'Yes, set it')}</button>` : ''}</div>`).join('')}</div>` : ''}
+      <h2>${L('গত ৭ দিন (মিনিট)', 'Last 7 days (minutes)')}</h2>
+      <div class="chWeek">${wk.map(([d, m]) => `<div><i style="height:${Math.round(100 * m / mx)}%"></i><b>${N(m)}</b><small>${d.toLocaleDateString(EN() ? 'en-GB' : 'bn-BD', { weekday: 'short' })}</small></div>`).join('')}</div>
+      <h2>🗣 ${L('ভাষা-সহায়ক — যা খুশি জিজ্ঞেস করো', 'Language helper — ask anything')}</h2>
+      <div class="chAsk"><input id="chQ" maxlength="200" placeholder="${L('যেমন: পানি চীনা ভাষায় কী?  ·  学习 মানে কী?  ·  thank you', 'e.g. water in Chinese?  ·  学习 meaning?  ·  ধন্যবাদ')}">${SR ? `<button class="btn" id="chMic" title="${L('বলে জিজ্ঞেস করো', 'Ask by voice')}">🎤</button>` : ''}<button class="btn pri" id="chGo">${L('খোঁজো', 'Ask')}</button></div>
+      <div id="chAns"></div>
+      <h2>⏰ ${L('রোজকার রিমাইন্ডার', 'Daily reminder')}</h2>
+      <div class="card chRem"><label><input type="checkbox" id="chRon" ${R.on ? 'checked' : ''}> ${L('রোজ মনে করিয়ে দাও', 'Remind me daily')}</label><input type="time" id="chRt" value="${esc(R.time)}">
+        ${native() ? '' : `<button class="btn sm" id="chIcs">📆 ${L('ফোনের ক্যালেন্ডারে যোগ করো', 'Add to phone calendar')}</button>`}<p class="keys" id="chRmsg"></p></div>`;
+    v.querySelectorAll('[data-act="weak"]').forEach(b => b.onclick = () => { drill($('#chDrill'), a.weak); $('#chDrill').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    v.querySelectorAll('[data-tip]').forEach(b => b.onclick = async () => { const t = a.tips[+b.dataset.tip];
+      if (t.act === 'setN' && window.PLAN) { PLAN.setN(t.v); b.textContent = '✓'; b.disabled = true; }
+      if (t.act === 'remindAt') { const tm = String(Math.max(0, t.v)).padStart(2, '0') + ':00'; $('#chRt').value = tm; $('#chRon').checked = true; $('#chRmsg').textContent = await setRemind(true, tm); b.textContent = '✓'; b.disabled = true; } });
+    const go = () => ask($('#chQ').value); $('#chGo').onclick = go; $('#chQ').onkeydown = e => { if (e.key === 'Enter') go(); };
+    if (SR && $('#chMic')) $('#chMic').onclick = () => { try { const r = new SR(); r.lang = /[a-z]/i.test($('#chQ').value) ? 'en-US' : 'bn-BD'; r.interimResults = false; r.onresult = e => { $('#chQ').value = e.results[0][0].transcript.slice(0, 200); go(); }; r.start(); $('#chMic').classList.add('on'); r.onend = () => $('#chMic') && $('#chMic').classList.remove('on'); } catch (e) {} };
+    $('#chRon').onchange = async () => { $('#chRmsg').textContent = await setRemind($('#chRon').checked, $('#chRt').value); };
+    $('#chRt').onchange = async () => { if ($('#chRon').checked) $('#chRmsg').textContent = await setRemind(true, $('#chRt').value); };
+    const ic = $('#chIcs'); if (ic) ic.onclick = () => ics($('#chRt').value || '20:00');
+  }
+  // হোমের ছোট কোচ-কার্ড
+  function home() {
+    const box = $('#homeCoach'); if (!box || !A()) return; const a = analyze(), t = a.tasks[0];
+    box.innerHTML = `<a class="homeCoach" href="#coach"><span>🧠</span><div><small>${L('স্মার্ট কোচ', 'Smart coach')} · ${a.tasks[0].pri >= 9 ? L('সব শেষ', 'all done') : L(`আজ ${N(a.tasks.length)}টা কাজ`, `${a.tasks.length} things today`)}</small><b>${esc(t.t)}</b></div><i>→</i></a>`;
+  }
+  window.COACH = { home, analyze, ask };
+  window.MORE_VIEWS = Object.assign(window.MORE_VIEWS || {}, { coach: show });
 })();
 
 </script>
@@ -8063,7 +8638,11 @@ window.HSK_DAILY_PHRASES = [
     v.querySelector('.plCal').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; const i = +b.dataset.d; if (i > ci) return A().react && A().react(false, true); open(i); };
     if (!S || S.i !== ci) open(ci, true); else today_();
   }
-  function open(i, quiet) { const D = days(); S = { i, ws: D[i] || [], view: i !== curIdx() }; step = 0; today_(); if (!quiet) $('#plToday').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  // অসম্পূর্ণ দিনের অগ্রগতি জমা রাখা — কাল খুললে ঠিক সেখান থেকে শুরু
+  function savePart() { if (!S || S.view) return; P.part = { i: S.i, step, done: S.t ? S.t.q.slice(0, S.t.i).map(w => w[1]) : [], date: today() }; P.last = today(); put(key(), P); }
+  function open(i, quiet) { const D = days(); S = { i, ws: D[i] || [], view: i !== curIdx() }; step = 0;
+    if (!S.view && P.part && P.part.i === i) { step = Math.min(2, P.part.step || 0); if (step >= 1) { const done = new Set(P.part.done || []); const a = S.ws.filter(w => done.has(w[1])); S.t = { q: a.concat(shuf(S.ws.filter(w => !done.has(w[1])))), i: a.length, ok: a.length, miss: 0, wrong: 0 }; } S.resumed = P.part.date !== today(); }
+    today_(); if (!quiet) $('#plToday').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   // ---------- আজকের কাজ ----------
   function today_() {
@@ -8075,6 +8654,7 @@ window.HSK_DAILY_PHRASES = [
     }
     const steps = [L('① দেখো ও শোনো', '① Look & listen'), L('② টাইপ করো', '② Type'), L('③ ছোট পরীক্ষা', '③ Mini test')];
     box.innerHTML = `<div class="card plCard"><div class="meta"><b>${L('দিন', 'Day')} ${N(S.i + 1)} / ${N(D.length)} · HSK ${LVN(cfg.l)} · ${N(S.ws.length)} ${L('শব্দ', 'words')}${S.view ? ' · ' + L('আবার দেখা', 'revisit') : ''}</b></div>
+      ${S.resumed ? `<p class="plResume">↩️ ${L(`আগের দিনের অসম্পূর্ণ লক্ষ্য — যেখানে থেমেছিলে সেখান থেকে (${N((P.part && P.part.done || []).length)}/${N(S.ws.length)} শব্দ টাইপ হয়েছিল)।`, `Unfinished target from before — continuing where you stopped (${(P.part && P.part.done || []).length}/${S.ws.length} words typed).`)}</p>` : ''}
       <div class="plSteps">${steps.map((t, k) => `<button data-s="${k}" class="${k === step ? 'on' : ''} ${k < step ? 'ok' : ''}">${t}</button>`).join('')}</div><div id="plBody"></div></div>`;
     box.querySelector('.plSteps').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; const k = +b.dataset.s; if (k <= step || S.view) { step = k; today_(); } };
     [look, type, test][step]();
@@ -8088,11 +8668,11 @@ window.HSK_DAILY_PHRASES = [
     b.querySelector('.plWords').ondblclick = e => { const c = e.target.closest('.plW'); if (c) A().openWord(c.dataset.h); };
     let playing = 0; $('#plAll').onclick = () => { const me = ++playing; let i = 0; const cards = [...b.querySelectorAll('.plW')];
       const go = () => { if (me !== playing || !document.contains(b) || i >= cards.length) { cards.forEach(c => c.classList.remove('on')); return; } cards.forEach(c => c.classList.remove('on')); const c = cards[i++]; c.classList.add('on', 'seen'); const ok = A().speak(c.dataset.h, 'zh-CN', () => setTimeout(go, 700)); if (ok === false) setTimeout(go, 1400); }; go(); };
-    $('#plNext').onclick = () => { step = 1; S.t = null; fx('on'); today_(); };
+    $('#plNext').onclick = () => { step = 1; S.t = null; fx('on'); savePart(); today_(); };
   }
   function type() {
     const b = $('#plBody'); if (!S.t) S.t = { q: shuf(S.ws), i: 0, ok: 0, miss: 0, wrong: 0 };
-    const T = S.t; if (T.i >= T.q.length) { b.innerHTML = `<div class="plRes"><b>${L('টাইপিং শেষ!', 'Typing done!')}</b> ${L('প্রথমবারেই ঠিক', 'Right first time')}: ${N(T.ok)}/${N(T.q.length)}</div><button class="btn pri" id="plNext">${L('পরীক্ষা দাও →', 'Take the test →')}</button>`; $('#plNext').onclick = () => { step = 2; S.q = null; today_(); }; return; }
+    const T = S.t; if (T.i >= T.q.length) { b.innerHTML = `<div class="plRes"><b>${L('টাইপিং শেষ!', 'Typing done!')}</b> ${L('প্রথমবারেই ঠিক', 'Right first time')}: ${N(T.ok)}/${N(T.q.length)}</div><button class="btn pri" id="plNext">${L('পরীক্ষা দাও →', 'Take the test →')}</button>`; $('#plNext').onclick = () => { step = 2; S.q = null; savePart(); today_(); }; return; }
     const w = T.q[T.i];
     b.innerHTML = `<div class="plType"><div class="meta"><span>${N(T.i + 1)}/${N(T.q.length)}</span><button class="btn sm" id="plSay">🔊</button></div>
       <div class="zh plBig">${esc(w[1])}</div><div class="plMean">${esc(mean(w))}</div>
@@ -8101,7 +8681,7 @@ window.HSK_DAILY_PHRASES = [
       <div class="bar" style="justify-content:center;margin-top:10px"><button class="btn" id="plSkip">${L('দেখাও', 'Show')}</button><button class="btn pri" id="plOk">${L('যাচাই', 'Check')}</button></div></div>`;
     const inp = $('#plIn'); setTimeout(() => inp.focus(), 30);
     const check = () => { const a = strip(inp.value), t = strip(w[2]); if (!a) return;
-      if (a === t || a.replace(/v/g, 'u') === t.replace(/v/g, 'u')) { if (!T.wrong) T.ok++; A().react(true, true); A().speak(w[1]); T.i++; T.wrong = 0; setTimeout(type, 450); }
+      if (a === t || a.replace(/v/g, 'u') === t.replace(/v/g, 'u')) { if (!T.wrong) T.ok++; A().react(true, true); A().speak(w[1]); T.i++; T.wrong = 0; savePart(); setTimeout(type, 450); }
       else { T.wrong++; A().react(false, true); $('#plHint').innerHTML = A().colorPy(w[2]); inp.select(); } };
     inp.onkeydown = e => { if (e.key === 'Enter') check(); };
     $('#plOk').onclick = check; $('#plSay').onclick = () => A().speak(w[1]);
@@ -8126,7 +8706,7 @@ window.HSK_DAILY_PHRASES = [
   function result() {
     const Q = S.q, pct = Math.round(100 * Q.ok / Q.list.length), pass = pct >= 70, b = $('#plBody');
     if (!Q.graded) { Q.graded = 1; Q.res.forEach(([w, ok]) => { try { A().grade(w[1], ok ? 4 : 2); } catch (e) {} });
-      if (pass && !S.view) { P.done[S.i] = today(); put(key(), P); } fx(pass ? 'fanfare' : 'off'); }
+      if (!S.view) { P.tries = P.tries || {}; P.tries[S.i] = (P.tries[S.i] || 0) + 1; P.score = P.score || {}; P.score[S.i] = pct; P.last = today(); if (pass) { P.done[S.i] = today(); delete P.part; } put(key(), P); } fx(pass ? 'fanfare' : 'off'); }
     const bad = Q.res.filter(r => !r[1]).map(r => r[0]);
     b.innerHTML = `<div class="plRes ${pass ? 'pass' : 'fail'}"><div class="zh plBig">${pass ? '过关' : '再来'}</div><b>${N(Q.ok)}/${N(Q.list.length)} (${N(pct)}%)</b>
       <p>${pass ? (S.view ? L('আবার দেখা হলো, দারুণ!', 'Nice revisit!') : L('দিনটা শেষ! কাল নতুন শব্দ আসবে।', 'Day complete! New words tomorrow.')) : L('৭০% লাগবে। ভুলগুলো আরেকবার দেখে আবার চেষ্টা করো।', 'You need 70%. Look at the misses and try again.')}</p>
@@ -8137,7 +8717,8 @@ window.HSK_DAILY_PHRASES = [
     else { $('#plRe').onclick = () => { S.q = null; test(); }; $('#plBack').onclick = () => { step = 0; S.q = null; today_(); }; }
   }
   // হোম পাতায় ছোট কার্ড
-  window.PLAN = { summary() { load(); const D = days(), ci = curIdx(); return { day: ci + 1, of: D.length, doneToday: !!doneToday(), l: cfg.l, n: cfg.n }; } };
+  window.PLAN = { summary() { load(); const D = days(), ci = curIdx(); return { day: ci + 1, of: D.length, doneToday: !!doneToday(), l: cfg.l, n: cfg.n, part: P.part && P.part.i === ci ? P.part : null, score: P.score || {}, tries: P.tries || {}, done: P.done, last: P.last || '', streak: streak() }; },
+    setN(n) { cfg.n = n; put('planCfg', cfg); S = null; step = 0; } };
   window.MORE_VIEWS = Object.assign(window.MORE_VIEWS || {}, { plan: show });
 })();
 
@@ -8204,6 +8785,7 @@ function home(){
   $('#dueN').textContent=bnNum(W.filter(w=>isDue(w[1])).length);
   $('#lvBars').innerHTML=LVS().map(l=>{const ws=W.filter(w=>w[0]===l),m=ws.filter(w=>state(w[1])===2).length,s=ws.filter(w=>state(w[1])===1).length;
     return `<div class="lv"><span>HSK ${LV[l]}</span><div class="tr"><i style="width:${100*m/ws.length}%;background:var(--ok)"></i><i style="width:${100*s/ws.length}%;background:var(--gold)"></i></div><small>${bnNum(m+s)}/${bnNum(ws.length)}</small></div>`}).join('');
+  try{window.COACH&&COACH.home()}catch(e){}
   try{const P=window.PLAN&&PLAN.summary();if(P&&P.of){$('#homePlan').innerHTML=`<a class="homePlan ${P.doneToday?'ok':''}" href="#plan"><span class="zh">每日</span><b>${P.doneToday?'আজকের শব্দ-লক্ষ্য পূরণ ✓':'আজকের লক্ষ্য: দিন '+bnNum(P.day)+' — '+bnNum(P.n)+'টা নতুন শব্দ'}</b><small>HSK ${window.HSK_VER===3?'৩.০':'২.০'} · লেভেল ${LV[P.l]} · ${bnNum(Math.min(P.day,P.of))}/${bnNum(P.of)} দিন</small><i>→</i></a>`}}catch(e){}
   const g=+(opt.goal||20);$('#goalSel').value=g;$('#goalBar').style.width=Math.min(100,100*(T.ok)/g)+'%';$('#goalTxt').textContent=bnNum(T.ok)+' / '+bnNum(g)+' সঠিক উত্তর';
   const cells=[];for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const n=days[k]?days[k].ok+days[k].bad:0;
@@ -8407,7 +8989,7 @@ function route(){let v=location.hash.slice(1)||'home';const LV2=['sounds','gramm
   if(MV.includes(v))MORE_VIEWS[v]();
   scrollTo(0,0)}
 addEventListener('hashchange',route);
-window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,LVS,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header()};
+window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,LVS,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header(),dayNum:()=>dayNum(today()),today:()=>today(),days:()=>days,notes:()=>notes};
 fillLevels($('#tLevel'));fillLevels($('#qLevel'));fillLevels($('#sLevel'),1);fillLevels($('#wLevel'),1);
 route();
 if(window.HSK_WORDS&&window.HSK_SENTENCES){W=window.HSK_WORDS;S=window.HSK_SENTENCES;W.forEach(x=>byH[x[1]]=x);$('#totalW').textContent=bnNum(W.length);if(window.HSK_VER===3){const h=$('#v-home h1');if(h)h.innerHTML=`নতুন HSK ৩.০-এর <span id="totalW">${bnNum(W.length)}</span>টি শব্দ — লেভেল ১–৬ বাংলা অর্থসহ, ৭–৯ ইংরেজি অর্থসহ`}route()}
@@ -8428,11 +9010,12 @@ else $('main').insertAdjacentHTML('afterbegin','<div class="card" style="border-
   const GROUPS = [
     { id: 'home', ic: '🏠', bn: 'হোম', en: 'Home', items: ['home'] },
     { id: 'type', ic: '⌨️', bn: 'টাইপিং', en: 'Typing', items: ['pinyin', 'english', 'write'] },
-    { id: 'prac', ic: '🎯', bn: 'অনুশীলন', en: 'Practice', items: ['plan', 'exam', 'review', 'quiz', 'sentence', 'mock'] },
-    { id: 'learn', ic: '📚', bn: 'শেখো', en: 'Learn', items: ['sounds', 'words', 'grammar', 'radicals', 'hsk3'] },
+    { id: 'prac', ic: '🎯', bn: 'অনুশীলন', en: 'Practice', items: ['coach', 'plan', 'exam', 'review', 'quiz', 'sentence', 'mock'] },
+    { id: 'learn', ic: '📚', bn: 'শেখো', en: 'Learn', items: ['scan', 'voice', 'sounds', 'words', 'grammar', 'radicals', 'hsk3'] },
     { id: 'know', ic: '🏮', bn: 'জানো', en: 'Explore', items: ['daily', 'hanzi', 'stories', 'china', 'methods'] }
   ];
   const INFO = { // আইকন আর এক লাইনের বর্ণনা
+    coach: ['🧠', 'আজ কী করবে — কোচ সাজিয়ে দেবে', 'What to do today — your coach'], scan: ['📷', 'ক্যামেরায় চীনা লেখা পড়ো', 'Read Chinese with the camera'], voice: ['🎤', 'বলো — লেখা হবে, অনুবাদও', 'Speak — typed and translated'],
     plan: ['📅', 'রোজ নতুন শব্দ: দেখো, টাইপ, পরীক্ষা', 'New words daily: look, type, test'], daily: ['☀️', 'সকাল থেকে রাত — রোজকার কথোপকথন', 'Everyday talk, morning to night'],
     home: ['🏠', 'আজকের লক্ষ্য, অগ্রগতি', 'Today’s goal and progress'], pinyin: ['拼', 'অক্ষর দেখে পিনইন টাইপ', 'Type pinyin for characters'], english: ['Aa', 'বাংলা দেখে ইংরেজি টাইপ', 'Type English from Bangla'], write: ['✍️', 'আঙুল দিয়ে অক্ষর লেখো', 'Write characters by hand'],
     exam: ['考', 'HSK ২.০ ও ৩.০ পূর্ণ পরীক্ষা, তিন ধাপে', 'Full HSK 2.0 & 3.0 exams, 3 levels'], review: ['🔁', 'ভুলে যাওয়ার আগেই রিভিশন', 'Spaced-repetition review'], quiz: ['❓', 'অর্থ, অক্ষর, উচ্চারণ', 'Meaning, character, sound'], sentence: ['句', 'শ্রুতিলিখন, বাক্য সাজাও', 'Dictation and word order'], mock: ['📝', 'সময় ধরে ৩০ প্রশ্ন', '30 timed questions'],
