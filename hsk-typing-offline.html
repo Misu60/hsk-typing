@@ -5,7 +5,7 @@
 <!-- নিরাপত্তা: শুধু অ্যাপের নিজের স্ক্রিপ্ট চলে; eval, প্লাগইন, ফর্ম-জমা নিষেধ; শুধু তালিকাভুক্ত সার্ভারে সংযোগ। বিস্তারিত SECURITY.md -->
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.10.0">
+<meta name="app-version" content="1.10.1">
 <meta name="application-name" content="HSK টাইপিং">
 <meta name="apple-mobile-web-app-title" content="HSK টাইপিং">
 <meta name="pwa-site" content="https://misu60.github.io/hsk-typing/">
@@ -40,7 +40,10 @@
   try { if (window.opener) window.opener = null; } catch (e) {}
 
   // ৩) জমা ডেটা যাচাই
-  const PLAIN = new Set(['hsk_ver', 'hsk_live', 'hsk_liveUrl', 'hsk_mt']);
+  const PLAIN = new Set(['hsk_ver', 'hsk_live', 'hsk_liveUrl', 'hsk_mt', 'glab_live', 'glab_liveUrl', 'glab_mt']);
+  const PFX = /^(hsk_|glab_)/;
+  // যেগুলো তালিকা (array) হওয়ার কথা — অন্য আকারের হলে অ্যাপ ভাঙতে পারে, তাই সরানো হয়
+  const ARR = new Set(['glab_fav', 'glab_recent', 'glab_notes', 'glab_hours', 'hsk_myWords', 'hsk_hours']);
   const BAD = new Set(['__proto__', 'constructor', 'prototype']);
   const MAX = 4e6; // একটা চাবিতে সর্বোচ্চ ~৪ MB
   function cleanObj(o, depth) {
@@ -53,12 +56,12 @@
     return dirty;
   }
   function check(k) {
-    if (!k || k.indexOf('hsk_') !== 0) return;
+    if (!k || !PFX.test(k)) return;
     let v; try { v = localStorage.getItem(k); } catch (e) { return; }
     if (v == null) return;
     if (v.length > MAX) { try { localStorage.removeItem(k); } catch (e) {} return; }
     if (PLAIN.has(k)) {
-      if (k === 'hsk_liveUrl' && !/^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(v)) try { localStorage.removeItem(k); } catch (e) {}
+      if (/_liveUrl$/.test(k) && !/^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(v)) try { localStorage.removeItem(k); } catch (e) {}
       if (v.length > 200) try { localStorage.removeItem(k); } catch (e) {}
       return;
     }
@@ -67,6 +70,7 @@
       if (/[<>]/.test(v)) try { localStorage.removeItem(k); } catch (x) {}
       return;
     }
+    if (ARR.has(k) && !Array.isArray(o)) { try { localStorage.removeItem(k); } catch (e) {} return; }
     if (o && typeof o === 'object' && cleanObj(o, 0)) try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {}
   }
   try { for (let i = localStorage.length - 1; i >= 0; i--) check(localStorage.key(i)); } catch (e) {}
@@ -526,7 +530,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
 <section class="view" id="v-home">
   <div class="hero">
     <div>
-      <h1>HSK ১–৬ এর <span id="totalW">৪৯৯১</span>টি শব্দ, প্রতিটি পিনইন ও বাংলা অর্থসহ</h1>
+      <h1>HSK ১–৬-এর প্রতিটি শব্দ — পিনইন ও বাংলা অর্থসহ<span id="totalW" hidden></span></h1>
       <p class="sub">টাইপ করে শেখো, ব্যবধানযুক্ত পুনরাবৃত্তিতে (SRS) মনে রাখো, বাক্যে ব্যবহার দেখো। দিনে ১৫ মিনিটই যথেষ্ট।</p>
       <div id="homeCoach"></div><div id="homePlan"></div>
       <div class="bar"><a class="btn pri" href="#pinyin" style="text-decoration:none;display:inline-grid;place-items:center">আজকের অনুশীলন শুরু করো</a><a class="btn" href="#review" style="text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap">রিভিউ বাকি: <b id="dueN" style="margin-left:6px">0</b></a></div>
@@ -8992,7 +8996,7 @@ addEventListener('hashchange',route);
 window.APP={openWord:h=>openWord(h),speak:(t,l,cb)=>speak(t,l,cb),grade:(h,q)=>grade(h,q),srs:()=>srs,save:()=>save(),opt:()=>opt,react:(ok,q)=>beep(ok,q),bnNum,esc,colorPy,strip,LV,LVS,words:()=>W,byH:()=>byH,tday:()=>tday(),header:()=>header(),dayNum:()=>dayNum(today()),today:()=>today(),days:()=>days,notes:()=>notes};
 fillLevels($('#tLevel'));fillLevels($('#qLevel'));fillLevels($('#sLevel'),1);fillLevels($('#wLevel'),1);
 route();
-if(window.HSK_WORDS&&window.HSK_SENTENCES){W=window.HSK_WORDS;S=window.HSK_SENTENCES;W.forEach(x=>byH[x[1]]=x);$('#totalW').textContent=bnNum(W.length);if(window.HSK_VER===3){const h=$('#v-home h1');if(h)h.innerHTML=`নতুন HSK ৩.০-এর <span id="totalW">${bnNum(W.length)}</span>টি শব্দ — লেভেল ১–৬ বাংলা অর্থসহ, ৭–৯ ইংরেজি অর্থসহ`}route()}
+if(window.HSK_WORDS&&window.HSK_SENTENCES){W=window.HSK_WORDS;S=window.HSK_SENTENCES;W.forEach(x=>byH[x[1]]=x);$('#totalW').textContent=bnNum(W.length);if(window.HSK_VER===3){const h=$('#v-home h1');if(h)h.innerHTML='নতুন HSK ৩.০-এর প্রতিটি শব্দ — পিনইন ও বাংলা অর্থসহ<span id="totalW" hidden></span>'}route()}
 else $('main').insertAdjacentHTML('afterbegin','<div class="card" style="border-color:var(--red)">শব্দ তালিকা লোড হয়নি — data/words.js ও data/sentences.js ফাইল আছে কি না দেখো।</div>');
 }
 
