@@ -385,3 +385,13 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
 .dlL .py{font-size:16px}
 .verBtn{white-space:nowrap;flex:none}
 @media(max-width:560px){.logo span{display:none}.pill{gap:8px}}
+/* লাইভ কতজন */
+.liveChip{display:inline-flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,#16a34a 40%,var(--line));border-radius:999px;padding:3px 10px;font-size:12px;background:light-dark(#f0fdf4,#0f2a1a);color:light-dark(#166534,#86efac);min-height:28px;white-space:nowrap;flex:none}
+.liveChip i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:livePulse 1.8s infinite}
+.liveChip.off{background:var(--paper);color:var(--mute);border-color:var(--line)}.liveChip.off i{background:#9ca3af;animation:none}
+@keyframes livePulse{70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media (prefers-reduced-motion:reduce){.liveChip i{animation:none}}
+.liveList{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}.liveList li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 2px}
+@media(max-width:560px){.pill .hide{display:none}}
+@media(max-width:560px){.pill>span:not(:first-child){display:none}}
+@media(max-width:430px){.pill>span{display:none}}

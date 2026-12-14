@@ -22,6 +22,9 @@
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
+### 🟢 New: live “people online now” count
+The green chip in the header shows how many people anywhere in the world have the app open right now. Only a random one-time ID and the continent are sent to a public MQTT server; tap the chip to turn it off. See the [privacy policy](privacy.html).
+
 ### ✨ New in v1.8: HSK 2.0 ⇄ HSK 3.0, daily targets, a day in Chinese
 - **Switch the whole app between HSK 2.0 and the new HSK 3.0** (GF0025-2021) with the chip in the header. Typing, review, quiz, exams and the daily plan all follow the chosen list; progress is shared. HSK 3.0 levels 1–6 (5,365 words) now all have Bangla meanings and the official pinyin; levels 7–9 (5,606 words) have English meanings.
 - **HSK 3.0 exams** for levels 1–6 and 7–9, with the same three difficulty steps.
@@ -73,7 +76,7 @@ Every correct answer gets a cheerful sound and a smiling panda (“很好！”)
 ### Highlights
 - 🌐 **English interface.** Tap **EN** at the top to switch menus, buttons and instructions to English. Word meanings, grammar notes and story translations stay in Bangla — they are the app’s core content.
 - 📴 **Offline & installable.** It is a PWA you can install on PC, Android and iPhone. A single-file `hsk-typing-offline.html` opens anywhere.
-- 🔒 **No ads, no accounts, no tracking** ([privacy policy](privacy.html)).
+- 🔒 **No ads, no accounts, no tracking** (only an anonymous, optional live-count signal) ([privacy policy](privacy.html)).
 - 🧩 **No build step.** Plain HTML, CSS and JavaScript.
 - 🚀 **Automatic versioning.** Every push to `main` creates a GitHub Release and an Android APK build.
 
@@ -114,6 +117,9 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 HSK ১ থেকে ৬ পর্যন্ত **৪৯৯১টি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
+
+### 🟢 নতুন: এখন কতজন লাইভ
+ওপরের সবুজ চিপে দেখায় পৃথিবীর যেকোনো জায়গা থেকে এই মুহূর্তে কতজন অ্যাপটা খুলে রেখেছে। শুধু একটা এলোমেলো একবারের আইডি আর মহাদেশের নাম একটা খোলা MQTT সার্ভারে যায়; চিপে চেপে বন্ধও করা যায়। বিস্তারিত [প্রাইভেসি পলিসিতে](privacy.html)।
 
 ### ✨ v1.8-এ নতুন: HSK 2.0 ⇄ HSK 3.0, দৈনিক লক্ষ্য, সারাদিনের কথা
 - **ওপরের চিপ চেপে পুরো অ্যাপ HSK 2.0 বা নতুন HSK 3.0-তে** (GF0025-2021) — টাইপিং, রিভিউ, কুইজ, পরীক্ষা, দৈনিক প্ল্যান সব সেই তালিকায় চলে; অগ্রগতি একসাথেই থাকে। HSK 3.0-এর লেভেল ১–৬-এর ৫,৩৬৫টি শব্দের সবগুলোতে এখন বাংলা অর্থ আর সরকারি তালিকার পিনইন; ৭–৯-এর ৫,৬০৬টিতে ইংরেজি অর্থ।

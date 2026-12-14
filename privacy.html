@@ -18,12 +18,13 @@ h1{font-size:26px}h2{font-size:20px;margin-top:28px;border-top:2px solid #eee;pa
 <p class="tabs"><button class="on" data-l="bn">বাংলা</button> <button data-l="en">English</button></p>
 <article lang="bn" id="bn">
 <h1>HSK টাইপিং — প্রাইভেসি পলিসি</h1>
-<p>সর্বশেষ হালনাগাদ: ২০২৬-১২-০৯</p>
-<div class="box"><b>সংক্ষেপে:</b> এই অ্যাপ কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না, কোথাও পাঠায় না, বিক্রি করে না। কোনো বিজ্ঞাপন নেই, কোনো অ্যাকাউন্ট খুলতে হয় না, কোনো ট্র্যাকিং বা অ্যানালিটিক্স নেই।</div>
+<p>সর্বশেষ হালনাগাদ: ২০২৬-১২-১৪</p>
+<div class="box"><b>সংক্ষেপে:</b> এই অ্যাপ কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না, কোথাও পাঠায় না, বিক্রি করে না। কোনো বিজ্ঞাপন নেই, কোনো অ্যাকাউন্ট খুলতে হয় না, কোনো ট্র্যাকিং বা অ্যানালিটিক্স নেই। (শুধু “লাইভ কতজন আছে” গোনার জন্য একটা নামহীন সংকেত যায় — নিচে দেখো, চাইলে বন্ধ করা যায়।)</div>
 <h2>১. কী তথ্য রাখা হয়</h2>
 <p>তোমার পছন্দ, শেখার অগ্রগতি, SRS রিভিশনের সময়সূচি, নিজের লেখা মনে রাখার কৌশল — এগুলো শুধু তোমার নিজের ডিভাইসের ব্রাউজারে (localStorage) থাকে। আমরা (ডেভেলপার) এগুলো দেখতে পাই না। ব্রাউজারের “সাইট ডেটা মুছুন” দিলে বা অ্যাপ আনইনস্টল করলে সব মুছে যায়।</p>
 <h2>২. কী তথ্য পাঠানো হয়</h2>
 <p>কোনো ব্যক্তিগত তথ্য পাঠানো হয় না। অ্যাপ খুললে শুধু অ্যাপের নিজের ফাইল (আর নতুন ভার্সন আছে কিনা জানতে <code>version.json</code>) ডাউনলোড হয়। লেখার সুন্দর ফন্ট দেখানোর জন্য Google Fonts থেকে ফন্ট ফাইল আসে। এই সার্ভারগুলো সাধারণ ওয়েবসাইটের মতো তোমার IP ঠিকানা দেখতে পারে, কিন্তু আমরা কোনো লগ রাখি না।</p>
+<p><b>লাইভ কতজন আছে:</b> ওপরের সবুজ চিপে দেখায় এই মুহূর্তে কতজন অ্যাপ খুলে রেখেছে। এর জন্য প্রতিটা খোলা ট্যাব একটা এলোমেলো, একবারের আইডি আর মহাদেশের নাম (ব্রাউজারের সময়-অঞ্চল থেকে, যেমন “Asia”) একটা খোলা MQTT সার্ভারে (broker.emqx.io, না পেলে broker.hivemq.com বা test.mosquitto.org) পাঠায়। নাম, দেশ, শহর, অগ্রগতি বা তুমি যা লেখো — কিছুই যায় না, আর আইডি ডিভাইসে জমা থাকে না। সেই সার্ভার সংযোগের IP দেখতে পারে। গোনায় থাকতে না চাইলে চিপে চেপে “আমাকে গোনায় ধরো না” দাও — তখন কোনো সংযোগই হয় না।</p>
 <p>পাসওয়ার্ড, হ্যাশ বা লেখা পরীক্ষার টুলে তুমি যা লেখো, তা শুধু তোমার ডিভাইসেই হিসাব হয় — কোথাও পাঠানো হয় না।</p>
 <h2>৩. কণ্ঠ ও শব্দ</h2>
 <p>“পড়ে শোনাও” ফিচার তোমার ডিভাইসের নিজস্ব টেক্সট-টু-স্পিচ ব্যবহার করে। মাইক্রোফোন, ক্যামেরা, অবস্থান (লোকেশন) বা কন্টাক্ট — কোনোটাই অ্যাপ ব্যবহার করে না।</p>
@@ -36,12 +37,13 @@ h1{font-size:26px}h2{font-size:20px;margin-top:28px;border-top:2px solid #eee;pa
 </article>
 <article lang="en" id="en" hidden>
 <h1>HSK টাইপিং — Privacy Policy</h1>
-<p>Last updated: 2026-12-09</p>
-<div class="box"><b>In short:</b> this app does not collect, send or sell any personal information. No ads, no accounts, no tracking, no analytics.</div>
+<p>Last updated: 2026-12-14</p>
+<div class="box"><b>In short:</b> this app does not collect, send or sell any personal information. No ads, no accounts, no tracking, no analytics. (Only an anonymous signal for the “people live now” count — see below; you can turn it off.)</div>
 <h2>1. What is stored</h2>
 <p>Your settings, learning progress, SRS review schedule and your own memory notes — stored only in your own device’s browser (localStorage). We (the developers) cannot see it. Clearing site data or uninstalling the app deletes it.</p>
 <h2>2. What is sent</h2>
 <p>No personal information is sent. Opening the app only downloads the app’s own files (and <code>version.json</code> to check for updates). Font files are loaded from Google Fonts to display text nicely. Like any website, these servers can see your IP address, but we keep no logs.</p>
+<p><b>Live count:</b> the green chip at the top shows how many people have the app open right now. For this, each open tab sends a random one-time ID and its continent (from the browser’s time zone, e.g. “Asia”) to a public MQTT server (broker.emqx.io, falling back to broker.hivemq.com or test.mosquitto.org). No name, country, city, progress or anything you type is sent, and the ID is not stored on your device. That server can see the connection’s IP. Tap the chip and choose “Don’t count me” to turn it off — then no connection is made at all.</p>
 <p>Anything you type into the password, hash or writing tools is processed only on your device and never sent anywhere.</p>
 <h2>3. Voice and sound</h2>
 <p>“Read aloud” uses your device’s built-in text-to-speech. The app does not use the microphone, camera, location or contacts.</p>
