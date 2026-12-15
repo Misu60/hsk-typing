@@ -2,7 +2,7 @@
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-misu60.github.io%2Fhsk--typing-c92a2a)](https://misu60.github.io/hsk-typing/)
 [![Release](https://img.shields.io/github/v/release/Misu60/hsk-typing?label=version)](https://github.com/Misu60/hsk-typing/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-0ca678)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-e8590c)](LICENSE)
 ![Words](https://img.shields.io/badge/HSK%201–6-4%2C991%20words-e8590c)
 
 **[English](#-english)** · **[বাংলা](#-বাংলা)**
@@ -18,7 +18,7 @@
 
 ## 🇬🇧 English
 
-**HSK Typing** is a free, open-source web app for learning Mandarin Chinese, made for **Bangla (Bengali) speakers**. It covers **every word of HSK levels 1–6** (HSK 2.0 and the new HSK 3.0). Every word comes with tone-coloured **pinyin**, a **Bangla meaning** and an **English meaning**. You learn by typing, listening and spaced repetition. The interface is in Bangla; the word data is trilingual (Chinese, Bangla, English).
+**HSK Typing** is a free, ad-free, source-available web app (noncommercial licence) for learning Mandarin Chinese, made for **Bangla (Bengali) speakers**. It covers **every word of HSK levels 1–6** (HSK 2.0 and the new HSK 3.0). Every word comes with tone-coloured **pinyin**, a **Bangla meaning** and an **English meaning**. You learn by typing, listening and spaced repetition. The interface is in Bangla; the word data is trilingual (Chinese, Bangla, English).
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
@@ -116,7 +116,7 @@ js/i18n.js          English interface (Bangla → English phrases)
 Corrections to Bangla meanings, new example sentences, grammar notes, stories and new features are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md). Commit messages starting with `feat:` bump the minor version; other commits bump the patch version.
 
 ### Licence & credits
-- Code, Bangla meanings, grammar notes and stories: [MIT](LICENSE)
+- Code, Bangla meanings, grammar notes and stories: © 2026 Md Mahfuzur Rahman, [PolyForm Noncommercial 1.0.0](LICENSE) — free for noncommercial use; selling it or earning from it (ads, subscriptions, paid apps) needs the owner’s written permission. Versions up to v1.10.5 were released under MIT. See [NOTICE.md](NOTICE.md)
 - HSK 2.0 word list, pinyin and English meanings: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT, © Yanis Zafirópulos)
 - Example characters in the pinyin chart: [pinyin-data](https://github.com/mozillazg/pinyin-data) (MIT, © mozillazg)
 - Method inspiration: learning sentences in chunks (juhuile.com)
@@ -125,7 +125,7 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 
 ## 🇧🇩 বাংলা
 
-HSK ১ থেকে ৬ পর্যন্ত **প্রতিটি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
+HSK ১ থেকে ৬ পর্যন্ত **প্রতিটি শব্দ** টাইপ করে শেখার একটি ফ্রি, বিজ্ঞাপনমুক্ত (সোর্স কোড উন্মুক্ত, অবাণিজ্যিক লাইসেন্স) ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
 
@@ -281,7 +281,7 @@ git commit -m "fix: ঘড়ির কাঁটা ঠিক করা"        
 
 ### লাইসেন্স ও কৃতজ্ঞতা
 
-- কোড, বাংলা অর্থ ও উদাহরণ বাক্য: [MIT](LICENSE) — যে কেউ ব্যবহার, পরিবর্তন ও বিতরণ করতে পারে।
+- কোড, বাংলা অর্থ, উদাহরণ বাক্য, ব্যাকরণ ও গল্প: © ২০২৬ মো. মাহফুজুর রহমান, [PolyForm Noncommercial 1.0.0](LICENSE) — নিজে ব্যবহার, পড়ানো, অবাণিজ্যিক পরিবর্তন ও ভাগ করা যাবে; **বিক্রি বা আয় করা (বিজ্ঞাপন, সাবস্ক্রিপশন, পেইড অ্যাপ) মালিকের লিখিত অনুমতি ছাড়া নিষেধ।** v1.10.5 পর্যন্ত ভার্সন MIT-এ প্রকাশিত হয়েছিল। বিস্তারিত: [NOTICE.md](NOTICE.md)।
 - HSK 2.0 শব্দতালিকা, পিনইন ও ইংরেজি অর্থ: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT, © Yanis Zafirópulos) — লাইসেন্স: `data/LICENSE-complete-hsk-vocabulary.txt`।
 - পিনইন চার্টের উদাহরণ-অক্ষর: [pinyin-data](https://github.com/mozillazg/pinyin-data) (MIT, © mozillazg) — লাইসেন্স: `data/LICENSE-pinyin-data.txt`।
 - বাংলা অর্থ, গ্রামার ব্যাখ্যা ও গল্পগুলো হাতে লেখা; কিছু জায়গায় অসম্পূর্ণ বা ভুল থাকতে পারে, সংশোধন পাঠাও।
