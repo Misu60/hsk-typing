@@ -41,6 +41,7 @@ function pyMatch(input,w,tone){
   if(tone){const a=strip(input).replace(/u/g,'v'),t=strip(w[3]);return a===t.replace(/u/g,'v')||a===t.replace(/5/g,'').replace(/u/g,'v')}
   const a=strip(input),t=strip(w[2]);return a===t||a.replace(/v/g,'u')===t.replace(/v/g,'u')
 }
+const ENM=window.HSK_LANG==='en',MN=w=>ENM?w[4]:(w[5]||w[4]);
 const enAlts=w=>w[4].split(';').map(s=>s.trim().replace(/[?!.]/g,'').replace(/^to /,'').replace(/\b(sb|sth)\b/g,'').replace(/\s+/g,' ').trim().toLowerCase()).filter(s=>s&&s.length<=28&&/^[a-z' -]+$/.test(s));
 const enMain=w=>enAlts(w)[0]||'';
 // ---------- audio ----------
@@ -101,11 +102,11 @@ function renderTyping(){
     $('#tRetry').onclick=()=>{if(!T.miss.length)return;Object.assign(T,{list:T.miss.slice(),i:0,miss:[],ok:0,bad:0,done:false});renderTyping();$('#tIn').focus()};home();return}
   const long=[...w[1]].length>2,chars=[...w[1]].map(c=>`<span class="zh">${esc(c)}</span>`).join('');
   if(T.mode==='zh'){
-    $('#tStage').innerHTML=`<div class="tzg ${long?'long':''}">${chars}</div><div><div class="py" id="tPy">${maskPy(w[2],T.show)}</div><div class="bn">${esc(w[5])}</div><div class="en">${esc(w[4])}</div>${notes[w[1]]?`<div class="keys">📝 ${esc(notes[w[1]])}</div>`:''}</div>`;
+    $('#tStage').innerHTML=`<div class="tzg ${long?'long':''}">${chars}</div><div><div class="py" id="tPy">${maskPy(w[2],T.show)}</div>${ENM?'':`<div class="bn">${esc(w[5])}</div>`}<div class="en">${esc(w[4])}</div>${notes[w[1]]?`<div class="keys">📝 ${esc(notes[w[1]])}</div>`:''}</div>`;
     if(opt.auto!==false)speak(w[1]);
   }else{
     const m=enMain(w);const shown=T.show==2?m:T.show==1?m[0]+m.slice(1).replace(/[a-z]/g,'·'):m.replace(/[a-z]/g,'_');
-    $('#tStage').innerHTML=`<div class="tzg ${long?'long':''}">${chars}</div><div><div class="bn" style="font-size:26px">${esc(w[5])}</div><div class="py" style="font-size:18px">${colorPy(w[2])}</div><div class="bigword" id="tPy" style="letter-spacing:2px;color:var(--mute)">${esc(shown)}</div></div>`;
+    $('#tStage').innerHTML=`<div class="tzg ${long?'long':''}">${chars}</div><div>${ENM?'':`<div class="bn" style="font-size:26px">${esc(w[5])}</div>`}<div class="py" style="font-size:18px">${colorPy(w[2])}</div><div class="bigword" id="tPy" style="letter-spacing:2px;color:var(--mute)">${esc(shown)}</div></div>`;
     if(opt.auto!==false)speak(m,'en-US');
   }
 }
@@ -157,10 +158,10 @@ function showCard(){const w=R.q[0];$('#rRate').hidden=true;R.flipped=false;
   $('#rLeft').textContent='বাকি: '+bnNum(R.q.length);
   if(!w){$('#rCard').innerHTML=`<div><div class="zh" style="font-size:52px;color:var(--ok)">好!</div><p class="bn">এই মুহূর্তে রিভিউ করার মতো কিছু নেই।</p><p class="en">নতুন শব্দ শিখতে টাইপিং-এ যাও, বা উপরে “শুধু ভুল/কঠিন শব্দ” বেছে নাও।</p></div>`;return}
   $('#rCard').innerHTML=R.dir==='zh'?`<div><div class="zh" style="font-size:clamp(56px,14vw,96px);font-weight:600">${esc(w[1])}</div><p class="keys">চাপ দিয়ে বা Space দিয়ে উল্টাও</p></div>`
-    :`<div><div class="bn" style="font-size:30px">${esc(w[5])}</div><div class="en">${esc(w[4])}</div><p class="keys">চাইনিজ শব্দটা মনে করো, তারপর উল্টাও</p></div>`;
+    :`<div>${ENM?'':`<div class="bn" style="font-size:30px">${esc(w[5])}</div>`}<div class="en"${ENM?' style="font-size:26px"':''}>${esc(w[4])}</div><p class="keys">চাইনিজ শব্দটা মনে করো, তারপর উল্টাও</p></div>`;
   if(R.dir==='zh'&&opt.auto!==false)speak(w[1])}
 function flip(){const w=R.q[0];if(!w||R.flipped)return;R.flipped=true;
-  $('#rCard').innerHTML=`<div><div class="zh" style="font-size:clamp(48px,12vw,80px);font-weight:600">${esc(w[1])}</div><div class="py">${colorPy(w[2])}</div><div class="bn">${esc(w[5])}</div><div class="en">${esc(w[4])}</div>${notes[w[1]]?`<p class="keys">📝 ${esc(notes[w[1]])}</p>`:''}</div>`;
+  $('#rCard').innerHTML=`<div><div class="zh" style="font-size:clamp(48px,12vw,80px);font-weight:600">${esc(w[1])}</div><div class="py">${colorPy(w[2])}</div>${ENM?'':`<div class="bn">${esc(w[5])}</div>`}<div class="en">${esc(w[4])}</div>${notes[w[1]]?`<p class="keys">📝 ${esc(notes[w[1]])}</p>`:''}</div>`;
   [3,4,5].forEach(q=>$('#rI'+q).textContent=bnNum(nextI(w[1],q))+' দিন পর');$('#rRate').hidden=false;speak(w[1])}
 function rate(q){const w=R.q.shift();if(!w)return;grade(w[1],q);if(q<3)R.q.splice(Math.min(R.q.length,4),0,w);beep(q>=3,true);showCard()}
 $('#rCard').onclick=flip;$('#rRate').onclick=e=>{const b=e.target.closest('button');if(b)rate(+b.dataset.q)};
@@ -171,16 +172,16 @@ let Q={};
 function startQuiz(){const l=+$('#qLevel').value;let pool=W.filter(w=>w[0]===l);const seen=pool.filter(w=>srs[w[1]]);
   if($('#qPool').value==='seen'&&seen.length>=4)pool=seen;
   const qs=pool.slice().sort(()=>Math.random()-.5).slice(0,10).map(w=>{const t=Math.random()*3|0;
-    const others=W.filter(x=>x[0]===l&&x[1]!==w[1]&&x[5]!==w[5]).sort(()=>Math.random()-.5).slice(0,3);return{w,t,opts:[w,...others].sort(()=>Math.random()-.5)}});
+    const others=W.filter(x=>x[0]===l&&x[1]!==w[1]&&MN(x)!==MN(w)).sort(()=>Math.random()-.5).slice(0,3);return{w,t,opts:[w,...others].sort(()=>Math.random()-.5)}});
   Q={qs,i:0,score:0};renderQ()}
 function renderQ(){const q=Q.qs[Q.i];if(!q){$('#qBox').innerHTML=`<div class="empty"><div class="zh" style="font-size:48px;color:var(--red)">${bnNum(Q.score)}/${bnNum(Q.qs.length)}</div><p>${Q.score>=8?'অসাধারণ!':Q.score>=5?'ভালো হয়েছে, ভুলগুলো রিভিউতে আসবে।':'চিন্তা নেই — টাইপিং দিয়ে আরেকবার শব্দগুলো ঝালিয়ে নাও।'}</p><button class="btn pri" id="qAgain">আবার</button></div>`;$('#qAgain').onclick=startQuiz;return}
-  const w=q.w,ask=q.t===0?`<div class="zh" style="font-size:64px">${esc(w[1])}</div><p class="en">এর বাংলা অর্থ কোনটি?</p>`:q.t===1?`<div class="bn" style="font-size:28px">${esc(w[5])}</div><p class="en">কোন চাইনিজ শব্দ?</p>`:`<button class="btn pri" id="qPlay" style="font-size:22px;min-height:64px;padding:0 30px">🔊 শোনো</button><p class="en">শুনে সঠিক শব্দটি বেছে নাও</p>`;
-  $('#qBox').innerHTML=`<div class="meta"><span>প্রশ্ন ${bnNum(Q.i+1)}/${bnNum(Q.qs.length)}</span><span>স্কোর ${bnNum(Q.score)}</span></div><div style="text-align:center;margin-top:10px">${ask}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd> ${q.t===0?esc(o[5]):`<span class="zh" style="font-size:24px">${esc(o[1])}</span>${q.t===2?' <span class="en">'+esc(o[5])+'</span>':''}`}</button>`).join('')}</div><div class="fb" id="qFb"></div>`;
+  const w=q.w,ask=q.t===0?`<div class="zh" style="font-size:64px">${esc(w[1])}</div><p class="en">এর বাংলা অর্থ কোনটি?</p>`:q.t===1?`<div class="bn" style="font-size:28px">${esc(MN(w))}</div><p class="en">কোন চাইনিজ শব্দ?</p>`:`<button class="btn pri" id="qPlay" style="font-size:22px;min-height:64px;padding:0 30px">🔊 শোনো</button><p class="en">শুনে সঠিক শব্দটি বেছে নাও</p>`;
+  $('#qBox').innerHTML=`<div class="meta"><span>প্রশ্ন ${bnNum(Q.i+1)}/${bnNum(Q.qs.length)}</span><span>স্কোর ${bnNum(Q.score)}</span></div><div style="text-align:center;margin-top:10px">${ask}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd> ${q.t===0?esc(MN(o)):`<span class="zh" style="font-size:24px">${esc(o[1])}</span>${q.t===2?' <span class="en">'+esc(MN(o))+'</span>':''}`}</button>`).join('')}</div><div class="fb" id="qFb"></div>`;
   if(q.t===2){speak(w[1]);$('#qPlay').onclick=()=>speak(w[1])}
   $$('#qBox .opt').forEach(b=>b.onclick=()=>{if(q.answered)return;q.answered=true;const o=q.opts[+b.dataset.i],ok=o===w;
     $$('#qBox .opt').forEach((x,i)=>{if(q.opts[i]===w)x.classList.add('ok')});if(!ok)b.classList.add('bad');
     if(ok)Q.score++;beep(ok);grade(w[1],ok?4:0);
-    $('#qFb').innerHTML=`<span class="zh">${esc(w[1])}</span> ${colorPy(w[2]).replace(/<span/g,'<span style="font-weight:600"')} — ${esc(w[5])}`;
+    $('#qFb').innerHTML=`<span class="zh">${esc(w[1])}</span> ${colorPy(w[2]).replace(/<span/g,'<span style="font-weight:600"')} — ${esc(MN(w))}`;
     if(q.t!==2)speak(w[1]);setTimeout(()=>{Q.i++;renderQ()},ok?1100:2200)})}
 $('#qStart').onclick=startQuiz;
 // ---------- sentences ----------
@@ -191,11 +192,11 @@ function sentHead(s){return `<div class="meta"><span>বাক্য ${bnNum(SS.
 function renderSent(){const s=SS.list[SS.i];if(!s){$('#sBox').innerHTML='<div class="empty">এই লেভেলে বাক্য নেই</div>';return}
   const L=SS.lang,say=()=>speak(sText(s),L==='zh'?'zh-CN':'en-US');let h=sentHead(s);
   if(SS.mode==='dict'){
-    h+=`<p class="bn" style="margin-top:14px">${esc(s[4])}</p><p class="keys">${L==='zh'?'বাক্যটা শুনে পুরো পিনইন টাইপ করো (টোন ছাড়া, স্পেস লাগবে না)':'বাক্যটা শুনে পুরো ইংরেজি বাক্য টাইপ করো'}</p>
+    h+=`<p class="bn" style="margin-top:14px">${esc(ENM?(L==='zh'?s[3].join(' '):''):s[4])}</p><p class="keys">${L==='zh'?'বাক্যটা শুনে পুরো পিনইন টাইপ করো (টোন ছাড়া, স্পেস লাগবে না)':'বাক্যটা শুনে পুরো ইংরেজি বাক্য টাইপ করো'}</p>
     <form class="answer" id="sF"><input type="text" id="sIn" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="btn pri">জমা</button></form><div class="fb" id="sFb"></div>`;
   }else if(SS.mode==='order'){
     const parts=(L==='zh'?s[1].map((c,i)=>({c,p:s[2][i],i})):s[3].map((c,i)=>({c,i}))).sort(()=>Math.random()-.5);
-    h+=`<p class="bn" style="margin-top:14px">${esc(s[4])}</p><p class="keys">খণ্ডগুলো সঠিক ক্রমে চাপো</p><div class="chips" id="sOut"></div><div class="chips" id="sPool" style="border-style:solid">${parts.map(o=>`<button class="chip ${L==='zh'?'zh':''}" data-i="${o.i}">${o.p!==undefined?`<small>${esc(o.p)}</small>`:''}${esc(o.c)}</button>`).join('')}</div><div class="bar" style="margin-top:10px"><button class="btn sm" id="sUndo">শেষটা সরাও</button></div><div class="fb" id="sFb"></div>`;
+    h+=`<p class="bn" style="margin-top:14px">${esc(ENM?(L==='zh'?s[3].join(' '):''):s[4])}</p><p class="keys">খণ্ডগুলো সঠিক ক্রমে চাপো</p><div class="chips" id="sOut"></div><div class="chips" id="sPool" style="border-style:solid">${parts.map(o=>`<button class="chip ${L==='zh'?'zh':''}" data-i="${o.i}">${o.p!==undefined?`<small>${esc(o.p)}</small>`:''}${esc(o.c)}</button>`).join('')}</div><div class="bar" style="margin-top:10px"><button class="btn sm" id="sUndo">শেষটা সরাও</button></div><div class="fb" id="sFb"></div>`;
   }else{
     const arr=L==='zh'?s[1]:s[3];const cand=arr.map((c,i)=>i).filter(i=>arr[i].replace(/[，,。.?？!]/g,'').length>(L==='zh'?1:2));SS.b=cand.length?cand[Math.random()*cand.length|0]:0;
     h+=`<div class="sent ${L==='zh'?'zh':''}" style="margin-top:14px">${arr.map((c,i)=>i===SS.b?'<span class="blank">?</span>':esc(c)).join(L==='zh'?'':' ')}</div>${L==='zh'?`<div class="py" style="font-size:16px;color:var(--mute)">${s[2].map((p,i)=>i===SS.b?'____':esc(p)).join(' ')}</div>`:''}<p class="bn">${esc(s[4])}</p>
@@ -224,7 +225,7 @@ function searchWords(){const q=$('#wQ').value.trim().toLowerCase(),l=+$('#wLevel
     &&(!q||w[1].includes(q)||w[5].includes(q)||w[4].toLowerCase().includes(q)||(qs&&strip(w[2]).startsWith(qs))));
   D.n=60;renderWords()}
 function renderWords(){$('#wCount').textContent=bnNum(D.res.length)+'টি শব্দ';
-  $('#wBody').innerHTML=D.res.slice(0,D.n).map(w=>{const c=srs[w[1]];return `<tr data-h="${esc(w[1])}"><td class="zh"><span class="dot ${c&&c.w&&c.i<3?'bad':c?'s'+state(w[1]):''}"></span>${esc(w[1])}${stars[w[1]]?' ★':''}</td><td class="py" style="font-size:16px">${colorPy(w[2])}</td><td>${esc(w[5])}</td><td class="hide en">${esc(w[4])}</td><td><span class="lvtag">${LV[w[0]]}</span></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">কিছু পাওয়া যায়নি</td></tr>';
+  $('#wBody').innerHTML=D.res.slice(0,D.n).map(w=>{const c=srs[w[1]];return `<tr data-h="${esc(w[1])}"><td class="zh"><span class="dot ${c&&c.w&&c.i<3?'bad':c?'s'+state(w[1]):''}"></span>${esc(w[1])}${stars[w[1]]?' ★':''}</td><td class="py" style="font-size:16px">${colorPy(w[2])}</td><td>${esc(MN(w))}</td><td class="hide en">${esc(w[4])}</td><td><span class="lvtag">${LV[w[0]]}</span></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">কিছু পাওয়া যায়নি</td></tr>';
   $('#wMore').style.display=D.res.length>D.n?'':'none'}
 let st;$('#wQ').oninput=()=>{clearTimeout(st);st=setTimeout(searchWords,150)};$('#wLevel').onchange=searchWords;$('#wFilt').onchange=searchWords;
 $('#wMore').onclick=()=>{D.n+=120;renderWords()};
@@ -234,7 +235,7 @@ function openWord(h){const w=byH[h];if(!w)return;const c=srs[h];
   const ex=S.filter(s=>s[1].join('').includes(h)).slice(0,3);
   const chars=[...h].map(ch=>{const one=byH[ch];return one&&h.length>1?`<span class="lvtag" style="font-size:14px">${esc(ch)} = ${esc(one[5])}</span>`:''}).filter(Boolean).join(' ');
   $('#dlgBody').innerHTML=`<div class="meta"><span class="lvtag">HSK ${LV[w[0]]}</span><button class="btn sm" id="dX">বন্ধ ✕</button></div>
-  <div class="stage" style="margin-top:10px"><div class="tzg ${[...h].length>2?'long':''}">${[...h].map(ch=>`<span class="zh">${esc(ch)}</span>`).join('')}</div><div><div class="py">${colorPy(w[2])}</div><div class="bn">${esc(w[5])}</div><div class="en">${esc(w[4])}</div><div class="keys">মূল অংশ (radical): <span class="zh">${esc(w[6])}</span> · টোন নম্বর: ${esc(w[3])}</div></div></div>
+  <div class="stage" style="margin-top:10px"><div class="tzg ${[...h].length>2?'long':''}">${[...h].map(ch=>`<span class="zh">${esc(ch)}</span>`).join('')}</div><div><div class="py">${colorPy(w[2])}</div>${ENM?'':`<div class="bn">${esc(w[5])}</div>`}<div class="en">${esc(w[4])}</div><div class="keys">মূল অংশ (radical): <span class="zh">${esc(w[6])}</span> · টোন নম্বর: ${esc(w[3])}</div></div></div>
   <div class="bar" style="margin-top:12px"><button class="btn sm" id="dSay">🔊 শোনো</button><button class="btn sm" id="dStar">${stars[h]?'★ তারকা সরাও':'☆ তারকা দাও'}</button><span class="keys" style="margin:0">${c?`রিভিউ: ${c.d<=dayNum(today())?'আজ':bnNum(c.d-dayNum(today()))+' দিন পর'} · দেখা ${bnNum(c.s)} বার · ভুল ${bnNum(c.w)} বার`:'এখনো শেখা হয়নি'}</span></div>
   ${chars?`<h2 style="font-size:17px">প্রতিটি অক্ষর</h2><div class="fam">${chars}</div>`:''}
   <h2 style="font-size:17px">মনে রাখার কৌশল (নিজের ভাষায়)</h2><textarea id="dNote" rows="2" style="width:100%" placeholder="যেমন: 休 = 人 + 木 → মানুষ গাছের নিচে বিশ্রাম নিচ্ছে">${esc(notes[h]||'')}</textarea>

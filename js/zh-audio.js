@@ -146,7 +146,7 @@
     else if (a === 'each') { const an = animate(cur.py, .8); playList(cur.py.map(p => ({ src: url('syl/' + (sylFile(p) || '') + '.mp3'), gap: 450 })), .9, null, i => an(i)); }
     else if (a === 'info') { hide(); try { APP.openWord(cur.text); } catch (er) {} }
   });
-  const meaningOf = t => { try { const w = (window.HSK_WORDS || []).find(x => x[1] === t); if (w) return w[5] || w[4] || ''; const v = (window.HSK3_WORDS || []).find(x => x[1] === t); return v ? v[4] || v[3] || '' : ''; } catch (e) { return ''; } };
+  const meaningOf = t => { try { const w = (window.HSK_WORDS || []).find(x => x[1] === t); if (w) return (window.HSK_LANG === 'en' ? w[4] : w[5]) || w[4] || ''; const v = (window.HSK3_WORDS || []).find(x => x[1] === t); return v ? v[4] || v[3] || '' : ''; } catch (e) { return ''; } };
 
   // যেকোনো চীনা অক্ষরে ট্যাপ
   function charAt(x, y) {
