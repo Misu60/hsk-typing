@@ -22,6 +22,11 @@
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
+### 📌 New: sticky notes & full version history
+- **Sticky notes**: tap 📌 (bottom right) → new note. Write the important thing, drag it anywhere; notes stay in front on every page. Change colour, minimise, resize; stored only on this device.
+- The version label at the bottom fades away 3 seconds after start (no accidental taps).
+- **Full version history**: every version is kept in [Releases](../../releases) with what changed, newest always on top; full list in [CHANGELOG.md](CHANGELOG.md).
+
 ### 🧠 New: smart coach, camera scan, voice typing, stronger security
 - **Smart coach** (`#coach`): lines up today’s work from your own progress — unfinished target from yesterday first (it resumes exactly where you stopped), then today’s target, due reviews and a quick drill of words you keep forgetting. Suggests a better words-per-day from your test results and a reminder time from when you usually study. **Daily reminders** (notification in the Android app; on the web a notification while open plus an “Add to calendar” .ics). A **language helper** answers “water in Chinese?”, “学习 meaning?” by typing or voice. Rule-based and fully on-device — no external AI.
 - **Camera scan** (`#scan`): point the camera at Chinese text (or pick a photo); it is read with OCR on your device, split into words with pinyin and Bangla meanings, and the ticked words go to **My words** (HSK words also enter today’s review).
@@ -123,6 +128,11 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 HSK ১ থেকে ৬ পর্যন্ত **প্রতিটি শব্দ** টাইপ করে শেখার একটি ফ্রি, ওপেন সোর্স ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
+
+### 📌 নতুন: স্টিকি নোট ও সব ভার্সনের ইতিহাস
+- **স্টিকি নোট**: ডানদিকের নিচের 📌 বোতাম → নতুন নোট। দেওয়ালে কাগজ আটকানোর মতো জরুরি কথা লিখে টেনে যেকোনো জায়গায় রাখো; নোট সবসময় সামনে থাকে, সব পাতায় দেখা যায়। রং বদলানো, গুটিয়ে রাখা, কোণ টেনে বড়-ছোট করা যায়; শুধু এই ডিভাইসে জমা থাকে।
+- নিচের ভার্সন-লেখা চালুর ৩ সেকেন্ড পরে নিজে থেকে মিলিয়ে যায় (ভুল করে চাপ লাগে না)।
+- **সব ভার্সনের ইতিহাস**: প্রতিটা ভার্সন [Releases](../../releases)-এ কী বদলেছে সেই নোটসহ সংরক্ষিত, সবচেয়ে নতুনটা সবসময় ওপরে; পুরো তালিকা [CHANGELOG.md](CHANGELOG.md)-এ।
 
 ### 🧠 নতুন: স্মার্ট কোচ, ক্যামেরা স্ক্যান, ভয়েস টাইপিং, আরও শক্ত নিরাপত্তা
 - **স্মার্ট কোচ** (`#coach`): তোমার নিজের অগ্রগতি দেখে আজকের কাজ সাজায় — আগে গতকালের অসম্পূর্ণ লক্ষ্য (ঠিক যেখানে থেমেছিলে সেখান থেকে), তারপর আজকের লক্ষ্য, বাকি রিভিউ আর বারবার ভুল হওয়া শব্দের ঝটপট অনুশীলন। পরীক্ষার ফল দেখে দিনে কটা শব্দ নেওয়া উচিত আর কখন পড়ো দেখে রিমাইন্ডারের সময়ও বলে দেয়। **রোজকার রিমাইন্ডার** (অ্যান্ড্রয়েড অ্যাপে নোটিফিকেশন; ওয়েবে অ্যাপ খোলা থাকলে নোটিফিকেশন আর “ক্যালেন্ডারে যোগ করো”)। **ভাষা-সহায়ক**: “পানি চীনা ভাষায় কী?”, “学习 মানে কী?” — লিখে বা বলে। সব হিসাব ফোনের ভেতরে, নিয়ম-ভিত্তিক; বাইরের কোনো AI নয়।
