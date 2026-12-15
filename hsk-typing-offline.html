@@ -5,7 +5,7 @@
 <!-- নিরাপত্তা: শুধু অ্যাপের নিজের স্ক্রিপ্ট চলে; eval, প্লাগইন, ফর্ম-জমা নিষেধ; শুধু তালিকাভুক্ত সার্ভারে সংযোগ। বিস্তারিত SECURITY.md -->
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.10.6">
+<meta name="app-version" content="1.11.0">
 <meta name="application-name" content="HSK টাইপিং">
 <meta name="apple-mobile-web-app-title" content="HSK টাইপিং">
 <meta name="pwa-site" content="https://misu60.github.io/hsk-typing/">
@@ -511,6 +511,32 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
 .vcMtTg{display:inline-flex;gap:6px;align-items:center}
 .plResume{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:light-dark(#fef9c3,#2b2810);font-size:14px}
 @media (prefers-reduced-motion:reduce){.vcMic.on,#homeCoach.ping .homeCoach{animation:none}}
+/* বিষয়ভিত্তিক শব্দ (js/topics.js) */
+.tpGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+.tpCard{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border:1px solid var(--line);border-radius:18px;padding:14px 10px;background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s;font:inherit}
+.tpCard:hover{transform:translateY(-2px);border-color:var(--red)}.tpIc{font-size:34px;line-height:1.1}.tpCard b{font-size:16px;line-height:1.3}.tpZh{color:var(--red);font-size:15px}.tpCard small{color:var(--mute);font-size:12.5px}
+.tpCtl{flex-wrap:wrap;gap:8px;margin:6px 0}
+.tpWords{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:8px}
+.tpW{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--paper);transition:background .2s,border-color .2s}
+.tpW.on{border-color:var(--red);background:var(--redbg)}
+.tpSay{display:flex;flex-direction:column;align-items:center;border:0;background:none;color:var(--ink);cursor:pointer;min-width:64px;padding:2px 4px;font:inherit}
+.tpH{font-size:26px;line-height:1.2}.tpPy{font-size:13px}.tpM{min-width:0}.tpM b{display:block;font-size:15px;line-height:1.35}.tpM small{display:block;color:var(--mute);font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.tpInfo{min-width:36px}
+.tpWords.nopy .tpPy{visibility:hidden}.tpWords.nomean .tpM{filter:blur(6px)}.tpWords.nomean .tpW.show .tpM{filter:none}
+/* পুরো অ্যাপে খোঁজা (js/search.js) */
+.gsBtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;font:inherit;font-weight:600;cursor:pointer;margin-left:auto;margin-right:8px;white-space:nowrap}
+.gsBox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;padding:10px}
+.gsBox[hidden]{display:none}
+.gsIn{display:flex;gap:8px;width:100%;max-width:720px;background:var(--bg);border-radius:16px 16px 0 0;padding:10px;border:1px solid var(--line);border-bottom:0}
+.gsIn input{flex:1;min-height:48px;font-size:17px;border-radius:12px;border:2px solid var(--red);padding:6px 14px;background:var(--paper);color:var(--ink)}
+.gsRes{width:100%;max-width:720px;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow:auto;background:var(--bg);border-radius:0 0 16px 16px;padding:4px 10px 12px;border:1px solid var(--line);border-top:0}
+.gsRes h4{margin:12px 4px 4px;font-size:13px;color:var(--red);text-transform:uppercase}
+.gsItem{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:8px 6px;border-radius:10px;cursor:pointer;font:inherit}
+.gsItem:hover,.gsItem:focus-visible{background:var(--paper)}
+.gsIc{flex:none;display:grid;place-items:center;min-width:44px;height:44px;border-radius:10px;background:var(--redbg);color:var(--red);font-size:20px;padding:0 4px}
+.gsItem b{display:block;font-size:15px;line-height:1.35}.gsItem small{display:block;color:var(--mute);font-size:12.5px}
+body.gsOpen{overflow:hidden}
+@media(max-width:560px){.gsBtn span{display:none}.gsBtn{padding:6px 10px}}
 
 </style>
 </head>
@@ -521,7 +547,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
     <div class="pill"><span>🔥 <b id="hStreak">0</b> দিন</span><span class="hide">⏱ <b id="hMin">0</b> মিনিট আজ</span><span>লেভেল <b id="hLv">1</b></span><button class="sndbtn" id="sndBtn" title="সাউন্ড ও উচ্চারণ পরীক্ষা">🔊 সাউন্ড</button></div>
   </div>
   <nav id="nav">
-    <a href="#home">হোম</a><a href="#pinyin">চাইনিজ টাইপিং</a><a href="#english">ইংলিশ টাইপিং</a><a href="#review">রিভিউ (SRS)</a><a href="#quiz">কুইজ</a><a href="#sentence">বাক্য অনুশীলন</a><a href="#words">শব্দভাণ্ডার</a><a href="#sounds">পিনইন ও টোন</a><a href="#grammar">গ্রামার</a><a href="#stories">গল্প ও কথোপকথন</a><a href="#methods">শেখার কৌশল</a>
+    <a href="#home">হোম</a><a href="#pinyin">চাইনিজ টাইপিং</a><a href="#english">ইংলিশ টাইপিং</a><a href="#review">রিভিউ (SRS)</a><a href="#quiz">কুইজ</a><a href="#sentence">বাক্য অনুশীলন</a><a href="#words">শব্দভাণ্ডার</a><a href="#topics">বিষয়ভিত্তিক শব্দ</a><a href="#sounds">পিনইন ও টোন</a><a href="#grammar">গ্রামার</a><a href="#stories">গল্প ও কথোপকথন</a><a href="#methods">শেখার কৌশল</a>
   <a href="#hsk3">HSK ৩.০</a><a href="#radicals">রেডিকেল</a><a href="#china">চীনে জীবন</a><a href="#mock">মডেল টেস্ট</a><a href="#write">লিখে শেখো</a><a href="#plan">দৈনিক লক্ষ্য</a><a href="#coach">স্মার্ট কোচ</a><a href="#scan">ক্যামেরা স্ক্যান</a><a href="#voice">ভয়েস টাইপিং</a><a href="#daily">সারাদিনের কথা</a>
   </nav>
 </header>
@@ -560,6 +586,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
         <a class="mode" href="#stories"><div class="zh">故事</div><b>গল্প ও কথোপকথন</b><span>লেভেল অনুযায়ী, লাইন ধরে শোনা ও শ্যাডোয়িং</span></a>
         <a class="mode" href="#methods"><div class="zh">方法</div><b>শেখার কৌশল</b><span>বিশ্বের ১৮টি পদ্ধতি, পোমোডোরো টাইমার, লাইটনার বাক্স</span></a>
         <a class="mode" href="#words"><div class="zh">词典</div><b>শব্দভাণ্ডার</b><span>খোঁজো, শব্দ-পরিবার দেখো, নিজের মনে রাখার কৌশল লেখো</span></a>
+        <a class="mode" href="#topics"><div class="zh">主题</div><b>বিষয়ভিত্তিক শব্দ</b><span>পরিবার, খাবার, পশুপাখি, যন্ত্রপাতি… বিষয় ধরে শব্দ</span></a>
       </div>
       <h2>কেন এই পদ্ধতিগুলো কাজ করে</h2>
       <div class="tips">
@@ -743,6 +770,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
 <section class="view" id="v-scan"></section>
 <section class="view" id="v-voice"></section>
 <section class="view" id="v-daily"></section>
+<section class="view" id="v-topics"></section>
 <section class="view" id="v-exam" data-nosay></section>
 <section class="view" id="v-write">
   <h1>লিখে শেখো</h1>
@@ -750,7 +778,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
   <div class="seg tabs" id="wrTabs"></div>
   <div id="wrBox" style="margin-top:14px"></div>
 </section>
-<p class="keys" style="margin-top:40px">শব্দ শোনা না গেলে: ফোনের ভলিউম বাড়াও, একবার স্ক্রিনে চাপ দাও, আর “চাইনিজ টাইপিং → সেটিংস → উচ্চারণ পরীক্ষা” দেখো। Claude অ্যাপের ভেতরে না চললে পেজটা Chrome/Safari-তে খোলো। ওপেন সোর্স (MIT) — কোড ও শব্দ তালিকা যে কেউ এডিট করতে পারো। শব্দ তালিকা: HSK 2.0 (৬ লেভেল, ৪৯৯১ শব্দ), পিনইন ও ইংরেজি অর্থ complete-hsk-vocabulary (MIT) থেকে; বাংলা অর্থ ও উদাহরণ বাক্য এই অ্যাপের জন্য লেখা। উচ্চারণ তোমার ব্রাউজারের ভয়েস দিয়ে হয় — চীনা ভয়েস না থাকলে শোনা যাবে না। অগ্রগতি এই ব্রাউজারেই সেভ থাকে।</p>
+<p class="keys" style="margin-top:40px">শব্দ শোনা না গেলে: ফোনের ভলিউম বাড়াও, একবার স্ক্রিনে চাপ দাও, আর “চাইনিজ টাইপিং → সেটিংস → উচ্চারণ পরীক্ষা” দেখো। Claude অ্যাপের ভেতরে না চললে পেজটা Chrome/Safari-তে খোলো। © ২০২৬ মো. মাহফুজুর রহমান — সোর্স কোড উন্মুক্ত, শুধু অবাণিজ্যিক ব্যবহারের জন্য। শব্দ তালিকা: HSK 2.0 (৬ লেভেল, ৪৯৯১ শব্দ), পিনইন ও ইংরেজি অর্থ complete-hsk-vocabulary (MIT, © Yanis Zafirópulos) থেকে; বাংলা অর্থ ও উদাহরণ বাক্য এই অ্যাপের জন্য লেখা। উচ্চারণ তোমার ব্রাউজারের ভয়েস দিয়ে হয় — চীনা ভয়েস না থাকলে শোনা যাবে না। অগ্রগতি এই ব্রাউজারেই সেভ থাকে।</p>
 <p style="text-align:center;font-size:13px;opacity:.7;margin:30px 0 50px">© ২০২৬ মো. মাহফুজুর রহমান · অবাণিজ্যিক লাইসেন্স · কোনো বিজ্ঞাপন বা তথ্য সংগ্রহ নেই · <a href="privacy.html">প্রাইভেসি পলিসি / Privacy</a> · <a href="https://github.com/Misu60/hsk-typing">GitHub</a></p>
 </main>
 
@@ -767,7 +795,7 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:s
   window.HSK_LANG = lang;
   const D = [
     ['HSK শব্দ টাইপিং', 'HSK word typing'], ['HSK টাইপিং', 'HSK Typing'], ['দিন', 'days'], ['মিনিট আজ', 'min today'], ['লেভেল', 'Level'], ['🔊 সাউন্ড', '🔊 Sound'], ['হোম', 'Home'],
-    ['চাইনিজ টাইপিং', 'Chinese typing'], ['ইংলিশ টাইপিং', 'English typing'], ['রিভিউ (SRS)', 'Review (SRS)'], ['কুইজ', 'Quiz'], ['বাক্য অনুশীলন', 'Sentences'], ['শব্দভাণ্ডার', 'Vocabulary'], ['পিনইন ও টোন', 'Pinyin & tones'], ['গ্রামার', 'Grammar'], ['গল্প ও কথোপকথন', 'Stories & dialogues'], ['শেখার কৌশল', 'Learning methods'],
+    ['চাইনিজ টাইপিং', 'Chinese typing'], ['ইংলিশ টাইপিং', 'English typing'], ['রিভিউ (SRS)', 'Review (SRS)'], ['কুইজ', 'Quiz'], ['বাক্য অনুশীলন', 'Sentences'], ['শব্দভাণ্ডার', 'Vocabulary'], ['বিষয়ভিত্তিক শব্দ', 'Words by topic'], ['পরিবার, খাবার, পশুপাখি, যন্ত্রপাতি… বিষয় ধরে শব্দ', 'Family, food, animals, tools… words by topic'], ['পিনইন ও টোন', 'Pinyin & tones'], ['গ্রামার', 'Grammar'], ['গল্প ও কথোপকথন', 'Stories & dialogues'], ['শেখার কৌশল', 'Learning methods'],
     ['HSK ১–৬ এর', 'HSK 1–6:'], ['টি শব্দ, প্রতিটি পিনইন ও বাংলা অর্থসহ', ' words, each with pinyin and Bangla meaning'], ['টাইপ করে শেখো, ব্যবধানযুক্ত পুনরাবৃত্তিতে (SRS) মনে রাখো, বাক্যে ব্যবহার দেখো। দিনে ১৫ মিনিটই যথেষ্ট।', 'Learn by typing, remember with spaced repetition (SRS), see words in sentences. 15 minutes a day is enough.'],
     ['আজকের অনুশীলন শুরু করো', 'Start today’s practice'], ['রিভিউ বাকি:', 'Reviews due:'], ['লেভেল অনুযায়ী অগ্রগতি', 'Progress by level'], ['আয়ত্ত', 'Mastered'], ['শিখছি', 'Learning'], ['শব্দ শেখা শুরু', 'words started'], ['আয়ত্ত (২১+ দিন বিরতি)', 'mastered (21+ day interval)'], ['আজকের নির্ভুলতা', 'today’s accuracy'], ['মোট XP', 'total XP'],
     ['অনুশীলনের ধরন', 'Practice modes'], ['অক্ষর দেখে পিনইন টাইপ করো; টোন নম্বর মোডও আছে', 'See the character, type the pinyin; tone-number mode too'], ['বাংলা অর্থ দেখে বা শুনে ইংরেজি শব্দ লেখো', 'See or hear the Bangla meaning, type the English word'], ['SRS রিভিউ', 'SRS review'], ['ভুলে যাওয়ার ঠিক আগে কার্ড ফিরে আসে', 'Cards return just before you forget'],
@@ -7979,6 +8007,102 @@ window.HSK_DAILY_PHRASES = [
 })();
 
 </script>
+<script>/* data/topics.js */
+// বিষয়ভিত্তিক শব্দ: HSK ১–৬-এর শব্দ বিষয় অনুযায়ী ভাগ করা (এই প্রকল্পের নিজের বাছাই, হাতে করা)।
+// প্রতিটা বিষয়: {id, ic, bn, en, zh, w: "শব্দ শব্দ …"} — অ্যাপের চলতি তালিকায় (HSK 2.0 বা 3.0) যে শব্দ আছে শুধু সেগুলো দেখায়।
+// নতুন শব্দ যোগ করতে শুধু w-তে ফাঁকা দিয়ে লিখে দাও।
+window.HSK_TOPICS=[
+{"id": "family", "ic": "👨‍👩‍👧", "bn": "পরিবার ও মানুষ", "en": "Family & people", "zh": "家人", "w": "爸爸 妈妈 父亲 母亲 父母 儿子 女儿 哥哥 姐姐 弟弟 妹妹 兄弟 姐妹 爷爷 奶奶 姥姥 孙子 孙女 叔叔 阿姨 舅舅 姑姑 丈夫 妻子 老公 老婆 夫妻 夫人 太太 孩子 儿童 婴儿 宝宝 家 家庭 家人 家乡 亲戚 亲人 祖先 祖父 祖母 女士 先生 小姐 男人 女人 男 女 人 人们 大家 朋友 邻居 客人 主人 老人 青年 少年 成人 大人 新郎 新娘 婚礼 结婚 离婚 恋爱 爱人 对象 男朋友 女朋友 同学 同事 伙伴 伴侣 双胞胎 亲爱 自己 我们 别人 群众 公民 人口 嫂子 媳妇 婚姻 怀孕 出生 生日 长大 照顾 孝顺 长辈 后代 家务 父子 母子"},
+{"id": "job", "ic": "👷", "bn": "পেশা ও কাজ", "en": "Jobs & work", "zh": "工作", "w": "老师 教师 教授 学生 医生 大夫 护士 司机 服务员 经理 老板 员工 工人 农民 律师 工程师 科学家 作家 记者 演员 歌手 画家 导演 警察 军人 士兵 厨师 秘书 会计 售货员 导游 运动员 教练 校长 主任 总裁 总统 主席 领导 专家 研究生 博士 硕士 学者 编辑 设计师 志愿者 保安 保姆 商人 推销 主持人 法官 飞行员 船长 网站 工作 上班 下班 加班 职业 工资 收入 面试 招聘 应聘 辞职 退休 失业 简历 出差 会议 开会 同事 部门 单位 公司 办公室 任务 责任 职位 实习 合同 管理 负责 经营 专业 技术 能力 经验 名片 待遇 奖金 业务"},
+{"id": "body", "ic": "🫀", "bn": "শরীর ও স্বাস্থ্য", "en": "Body & health", "zh": "身体", "w": "身体 头 头发 脸 眼睛 眼 眉毛 耳朵 鼻子 嘴 嘴巴 嘴唇 牙 舌头 脖子 肩膀 胳膊 手 手指 指甲 腿 脚 膝盖 腰 背 胸 心 心脏 肚子 胃 皮肤 骨头 血 血液 肌肉 大脑 脑袋 肺 嗓子 喉咙 拳头 健康 生病 病 病人 疾病 疼 痛 发烧 感冒 咳嗽 头疼 受伤 伤 伤口 药 医院 医生 护士 看病 治疗 治 手术 打针 检查 体检 病毒 细菌 过敏 营养 维生素 减肥 胖 瘦 体重 身高 睡觉 睡 休息 累 疲劳 困 呼吸 出汗 眼泪 流泪 死 死亡 活 生命 寿命 健身 锻炼 力气 精神 症状 急救 救护车 失眠 晕 恢复 康复 卫生 戒烟 吸烟 抽烟 视力 近视 酸 痒 肿"},
+{"id": "food", "ic": "🍚", "bn": "খাবার ও পানীয়", "en": "Food & drink", "zh": "饮食", "w": "饭 米饭 米 面条 面包 馒头 包子 饺子 粥 汤 菜 肉 羊肉 鸡蛋 蛋 鱼 海鲜 豆腐 蔬菜 水果 苹果 香蕉 葡萄 西瓜 梨 桃 西红柿 土豆 黄瓜 白菜 辣椒 玉米 花生 蛋糕 饼干 糖 巧克力 零食 点心 盐 油 醋 酱油 调料 味道 甜 酸 苦 辣 咸 香 鲜 好吃 饿 渴 饱 吃 喝 尝 做饭 炒 煮 炸 切 早饭 早餐 午饭 午餐 晚饭 晚餐 菜单 餐厅 饭馆 饭店 食堂 厨房 筷子 勺子 碗 盘子 杯子 茶 咖啡 牛奶 果汁 饮料 啤酒 酒 葡萄酒 矿泉水 开水 冰 食物 食品 粮食 小麦 大米 口味 胃口 素食 外卖 打包 干杯 请客 宴会 烤鸭"},
+{"id": "animal", "ic": "🐾", "bn": "পশুপাখি ও পোকামাকড়", "en": "Animals, birds & insects", "zh": "动物", "w": "动物 狗 猫 鸟 鱼 马 牛 羊 猪 鸡 老虎 狮子 大象 猴子 熊猫 熊 狼 兔子 老鼠 蛇 龙 虫子 昆虫 蜜蜂 蝴蝶 鸽子 宠物 动物园 野生 翅膀 尾巴 毛 公鸡 母鸡 牲畜 养 喂 咬"},
+{"id": "nature", "ic": "🌳", "bn": "প্রকৃতি ও গাছপালা", "en": "Nature & plants", "zh": "自然", "w": "自然 大自然 山 河 江 湖 海 大海 海洋 岛 森林 树 树林 树叶 叶子 花 草 植物 种子 根 竹子 松树 月亮 太阳 星星 天空 天 地球 地 土地 土 石头 沙子 沙漠 山谷 田 田野 波浪 沙滩 海边 岸 瀑布 泉 溪 池塘 环境 污染 宇宙 草原 风景 景色 风光 开花 花园 公园 绿化 资源 能源 水 空气 阳光 光 火 烟 灰尘 平原 高原 盆地 峡谷 生态 保护 动物 季节"},
+{"id": "weather", "ic": "🌦️", "bn": "আবহাওয়া ও ঋতু", "en": "Weather & seasons", "zh": "天气", "w": "天气 晴 晴天 阴 阴天 雨 下雨 雪 下雪 风 云 雾 雷 闪电 台风 暴雨 温度 气温 度 热 冷 暖和 凉快 温暖 冰 季节 春天 夏天 秋天 冬天 春 夏 秋 冬 气候 潮湿 干燥 干旱 洪水 地震 灾害 彩虹 预报 零下 寒冷 炎热 晒 湿 阳光 太阳 空气 刮 降温"},
+{"id": "tools", "ic": "🔧", "bn": "যন্ত্রপাতি ও জিনিসপত্র", "en": "Tools & things", "zh": "工具", "w": "工具 机器 设备 仪器 机械 刀 剪刀 绳子 锁 钥匙 针 线 刷子 牙刷 牙膏 梳子 镜子 毛巾 肥皂 盒子 箱子 包 瓶子 盆 锅 壶 灯 台灯 电灯 蜡烛 电池 轮子 管子 开关 伞 钟 表 手表 眼镜 照相机 相机 秤 尺子 笔 铅笔 钢笔 圆珠笔 橡皮 胶水 纸 本子 笔记本 信封 邮票 胶带 扇子 空调 冰箱 洗衣机 电视 电脑 手机 微波炉 帐篷 网 钩子 铃 玩具 球 气球 娃娃 国旗 武器 枪 剑 把手 杆 机器人 车 零件 充电器 耳机 键盘 鼠标 打印机 屏幕 喇叭 麦克风 地图 塑料 金属 钢铁 木头 玻璃 布 皮"},
+{"id": "home", "ic": "🏠", "bn": "ঘরবাড়ি ও আসবাব", "en": "Home & furniture", "zh": "家居", "w": "家 房子 房间 卧室 客厅 卫生间 洗手间 厕所 厨房 门 窗户 墙 地板 楼梯 电梯 阳台 院子 大门 家具 桌子 书桌 椅子 沙发 床 柜子 书架 抽屉 窗帘 地毯 被子 枕头 床单 花瓶 公寓 宿舍 楼 楼房 租 房租 房东 搬家 装修 打扫 扫 擦 洗 洗澡 整理 收拾 干净 脏 乱 家务 住 住房 钥匙 灯 冰箱 洗衣机 空调 暖气 热水器 垃圾 垃圾桶 邻居 社区 地址 层 屋子 镜子 毛巾"},
+{"id": "clothes", "ic": "👕", "bn": "পোশাক ও সাজ", "en": "Clothes & style", "zh": "服装", "w": "衣服 服装 裙子 衬衫 裤子 牛仔裤 短裤 外套 毛衣 西装 制服 帽子 围巾 手套 袜子 鞋 皮鞋 拖鞋 凉鞋 领带 口袋 穿 戴 脱 换 试 合适 尺寸 号 大小 时髦 时尚 流行 打扮 化妆 戒指 项链 耳环 棉 丝绸 皮 布 包 钱包 雨衣 内衣 风格 漂亮 帅 好看 款式 颜色"},
+{"id": "transport", "ic": "🚆", "bn": "যানবাহন ও ভ্রমণ", "en": "Transport & travel", "zh": "交通", "w": "车 汽车 公共汽车 公交车 火车 地铁 出租车 自行车 摩托车 卡车 飞机 船 轮船 交通 路 马路 道路 街 街道 公路 高速公路 桥 车站 火车站 站 地铁站 机场 码头 港口 站台 票 车票 机票 乘客 司机 开车 骑 坐 乘坐 飞 起飞 降落 航班 旅行 旅游 旅客 游客 导游 行李 行李箱 护照 签证 地图 酒店 宾馆 旅馆 座位 停车 停车场 加油站 速度 事故 堵车 路口 隧道 铁路 高铁 出发 到达 到 离开 出国 海关 迷路 方向 导航 往返 预订 晕车 驾驶 驾照 拐弯"},
+{"id": "places", "ic": "🏙️", "bn": "জায়গা ও শহর", "en": "Places & city", "zh": "地方", "w": "地方 城市 城 农村 乡村 村 首都 市 县 省 区 镇 地区 中心 广场 市场 超市 商店 商场 银行 邮局 医院 学校 大学 图书馆 博物馆 电影院 体育馆 体育场 健身房 公园 动物园 教堂 寺庙 宫 塔 工厂 公司 办公室 酒店 宾馆 饭馆 餐厅 酒吧 大厅 地址 位置 附近 周围 邻居 社区 校园 车站 机场 书店 药店 加油站 大使馆 法院 政府 企业 世界 国家 当地 本地 郊区 街 街道 胡同 门口 楼 大楼 建筑 景点 长城"},
+{"id": "geo", "ic": "🌏", "bn": "দেশ, ভাষা ও পৃথিবী", "en": "Countries & languages", "zh": "国家", "w": "中国 中文 汉语 普通话 英语 英文 外语 语言 方言 外国 国家 世界 国际 全球 亚洲 欧洲 北京 长江 长城 东 西 南 北 东方 西方 南方 北方 东北 西北 东南 西南 民族 国籍 祖国 首都 省 地图 地理 大陆 边境 全国 中华 中外 汉字"},
+{"id": "school", "ic": "🏫", "bn": "পড়াশোনা ও স্কুল", "en": "School & study", "zh": "学习", "w": "学校 小学 中学 高中 初中 大学 学院 幼儿园 教室 图书馆 实验室 宿舍 校园 学生 老师 同学 校长 班 班级 年级 课 上课 下课 课程 课本 教材 书 本子 笔记 笔记本 作业 练习 复习 预习 考试 测验 成绩 分数 及格 学期 学习 学 教 读 写 念 听写 背 记 问题 回答 答案 题 题目 解释 例子 例如 词典 字典 词语 词汇 汉字 字 句子 语法 文章 作文 课文 页 阅读 写作 翻译 声调 数学 物理 化学 生物 历史 地理 文学 科学 知识 教育 毕业 学位 文凭 留学 留学生 研究 论文 讲座 奖学金 学费 专业 硕士 博士 黑板 铅笔 橡皮 书包 理解 明白 懂 记住 忘记 聪明 努力 认真 进步 水平 能力 报名 录取"},
+{"id": "tech", "ic": "💻", "bn": "প্রযুক্তি ও যোগাযোগ", "en": "Tech & media", "zh": "科技", "w": "电脑 计算机 手机 电话 打电话 短信 微信 网络 网 上网 网站 网页 电子邮件 邮件 软件 程序 应用 下载 密码 搜索 聊天 视频 电视 电视台 收音机 广播 频道 节目 新闻 报纸 杂志 媒体 信息 消息 数据 数字 技术 科技 科学 电 电子 电池 充电 屏幕 键盘 鼠标 打印 打印机 照片 拍照 照相机 相机 卫星 机器人 发明 创新 信号 联系 通知 号码 互联网 博客 录音 录像 显示 系统 设备 硬件 版本 更新 安装 删除 复制 粘贴 保存 文件 打开 关闭 电子版 二维码 支付 快递"},
+{"id": "money", "ic": "💰", "bn": "টাকা, কেনাকাটা ও ব্যবসা", "en": "Money, shopping & business", "zh": "购物", "w": "钱 元 块 角 毛 分 美元 人民币 现金 零钱 硬币 价格 价钱 价 贵 便宜 买 卖 购物 付 付款 支付 花 打折 优惠 免费 银行 账户 信用卡 卡 银行卡 贷款 借 还 存 收入 工资 税 利润 经济 生意 商业 公司 企业 工业 投资 股票 金融 财富 富 穷 顾客 客户 商品 产品 货 销售 进口 出口 市场 消费 收据 发票 房租 保险 预算 费用 成本 赚 赚钱 损失 交易 商店 超市 数 算 账 押金 小费"},
+{"id": "fun", "ic": "⚽", "bn": "খেলা, বিনোদন ও শিল্প", "en": "Sports, fun & arts", "zh": "娱乐", "w": "运动 体育 比赛 游戏 玩 足球 篮球 排球 网球 羽毛球 乒乓球 游泳 跑步 跑 跳 跳舞 舞 爬山 散步 滑冰 骑车 健身 锻炼 武术 太极拳 功夫 象棋 打牌 音乐 歌 唱歌 歌曲 钢琴 鼓 音乐会 乐队 电影 演出 表演 节目 艺术 画 照片 摄影 爱好 兴趣 有意思 有趣 娱乐 聚会 晚会 节日 假期 放假 庆祝 旅游 笑话 故事 小说 诗 京剧 戏剧 博物馆 展览 休息 放松 球 球迷 冠军 队 队员 选手 赢 输 得分 世界杯 动画片 漫画 春节 中秋节 国庆节 生日 礼物"},
+{"id": "color", "ic": "🎨", "bn": "রং ও আকার", "en": "Colours & shapes", "zh": "颜色", "w": "颜色 红 红色 蓝 蓝色 绿 绿色 黄 黄色 白 白色 黑 黑色 粉色 灰色 棕色 彩色 深 浅 亮 暗 鲜艳 形状 圆 方 线 点 直 弯 平 尖 大 小 长 短 高 矮 宽 窄 粗 细 厚 薄 透明"},
+{"id": "number", "ic": "🔢", "bn": "সংখ্যা ও পরিমাপ", "en": "Numbers & measures", "zh": "数字", "w": "零 一 二 两 三 四 五 六 七 八 九 十 百 千 万 亿 半 第一 数 数字 数量 号码 几 多少 个 只 本 张 件 条 位 次 双 对 些 每 各 都 全 所有 一些 一点儿 许多 少 多 一半 倍 公斤 斤 公里 米 厘米 克 升 吨 平方米 长度 宽度 高度 重量 体积 面积 尺寸 总 总共 一共 平均 加 减 乘 除 等于 计算 算 单位 量 第 年龄 岁"},
+{"id": "time", "ic": "⏰", "bn": "সময় ও তারিখ", "en": "Time & dates", "zh": "时间", "w": "时间 小时 钟头 分钟 分 秒 天 日 星期 周 周末 月 年 今天 明天 昨天 前天 后天 今年 明年 去年 早上 早晨 上午 中午 下午 晚上 夜里 夜 半夜 白天 现在 以前 以后 刚才 刚刚 马上 立刻 已经 正在 将来 未来 过去 现代 古代 世纪 年代 时代 时候 时刻 时期 日子 日期 生日 节日 星期天 月份 季节 早 晚 迟到 准时 按时 及时 经常 常常 总是 有时候 有时 从来 永远 偶尔 一直 突然 终于 最后 开始 结束 以来 之前 之后 当时 那时 平时 钟 点 刻 日历 时差 假期 寒假 暑假 春节 中秋节 新年 元旦 农历"},
+{"id": "feel", "ic": "❤️", "bn": "অনুভূতি ও স্বভাব", "en": "Feelings & character", "zh": "感情", "w": "高兴 快乐 开心 愉快 幸福 难过 伤心 生气 愤怒 害怕 怕 担心 着急 紧张 放心 激动 兴奋 惊讶 吃惊 无聊 孤单 寂寞 害羞 骄傲 自豪 羡慕 嫉妒 讨厌 恨 爱 喜欢 想念 想 希望 愿意 感觉 觉得 感情 心情 情绪 笑 哭 微笑 舒服 满意 失望 后悔 遗憾 抱歉 对不起 谢谢 感谢 感动 勇敢 善良 温柔 诚实 礼貌 粗鲁 懒 勤奋 努力 聪明 笨 友好 耐心 仔细 认真 粗心 马虎 幽默 自信 谦虚 自私 大方 小气 严格 热情 冷静 乐观 悲观 性格 脾气 态度 尊重 信任 相信 怀疑 同情 可怜 热心 烦 烦恼 痛苦 压力 轻松 安静 活泼 可爱 浪漫 好奇 感兴趣 满足 委屈 无奈"},
+{"id": "society", "ic": "🏛️", "bn": "সমাজ, আইন ও ইতিহাস", "en": "Society, law & history", "zh": "社会", "w": "社会 国家 政府 政治 政策 法律 法 法院 律师 警察 犯罪 监狱 小偷 偷 抢 杀 总统 主席 领导 选举 投票 民主 公民 人民 公共 军队 军事 战争 和平 士兵 武器 敌人 攻击 保卫 保护 权利 义务 责任 自由 规定 制度 组织 协会 改革 革命 历史 文化 传统 习俗 风俗 宗教 信仰 人口 贫困 公平 正义 平等 环保 关系 合作 外交 大使馆 国际 联合国 新闻 媒体 舆论 安全 危险 事故 灾难 救 帮助 志愿者 捐 捐款 规则 秩序 道德 文明 现象 问题 发展 进步 经济 民族"},
+{"id": "direction", "ic": "🧭", "bn": "দিক ও অবস্থান", "en": "Directions & position", "zh": "方位", "w": "上 下 左 右 前 后 里 外 中 中间 旁边 边 上面 下面 左边 右边 前面 后面 里面 外面 对面 附近 周围 东 西 南 北 东边 西边 南边 北边 这儿 那儿 这里 那里 哪儿 哪里 远 近 高 低 顶 底 内 之间 之下 方向 位置 角 角落 往 向 朝 从 到 沿着 通过 前进 转 拐 直 一直 对 横 竖 中心 表面 内部 外部"},
+{"id": "verbs", "ic": "🏃", "bn": "রোজকার কাজ (ক্রিয়া)", "en": "Everyday actions (verbs)", "zh": "动作", "w": "去 来 走 跑 坐 站 躺 看 看见 见 听 听见 说 说话 讲 告诉 问 回答 叫 给 拿 带 放 拉 推 扔 接 等 帮 帮助 找 找到 丢 用 做 干 工作 休息 洗 打扫 切 打 修 修理 换 改 搬 回 回来 回去 送 收 得到 让 要 需要 知道 认识 想 考虑 明白 懂 记得 忘 决定 选 选择 试 开始 停 完成 继续 保持 离开 进 出 到 见面 访问 参观 邀请 欢迎 跟 带领 教 学 写 读 唱 玩 住 穿 买 卖 付 做饭 吃 喝 睡 起床 醒 爬 跳 飞 游泳 开车 骑 准备 计划 检查 比较 讨论 解释 同意 拒绝 允许 答应 建议 介绍 打开 关 开 关上 借 还 寄 敲 踢 碰 摸 闻 尝 挂 举 抱 握 指 点头 摇头 发现 出现 消失 发生 成为 变 变成 属于 有 没有 在 是 能 会 可以 应该 必须 喜欢 爱 笑 哭 生活 活 死 结束 参加 加入 分 分享 安排 收拾 整理"},
+{"id": "grammar", "ic": "🔤", "bn": "ছোট দরকারি শব্দ", "en": "Little words (pronouns, linkers…)", "zh": "虚词", "w": "我 你 您 他 她 它 我们 你们 他们 她们 它们 咱们 自己 大家 这 那 这些 那些 哪 什么 谁 为什么 怎么 怎么样 多少 几 和 跟 与 或者 还是 但是 可是 不过 然而 虽然 因为 所以 因此 如果 要是 假如 只要 只有 除非 无论 不管 即使 就 才 也 还 都 只 又 再 很 非常 太 真 最 更 比较 挺 特别 十分 极 不 没 没有 别 吗 呢 吧 啊 了 着 过 的 地 得 把 被 让 给 比 从 对 对于 关于 为 为了 在 向 往 离 除了 而且 并且 甚至 另外 然后 首先 其次 最后 总之 例如 比如 也许 可能 一定 肯定 当然 其实 确实 原来 终于 已经 正在 刚 一起 一边 一样 一般 这样 那样 这么 那么 每 各 所有 只是 就是 而 并 却 竟然 居然 难道 到底 究竟"}
+];
+
+</script>
+<script>/* js/topics.js */
+/*
+ * topics.js — বিষয়ভিত্তিক শব্দ (#topics)
+ *  HSK-র শব্দগুলো বিষয় অনুযায়ী: পরিবার, খাবার, পশুপাখি, যন্ত্রপাতি, যানবাহন… (data/topics.js)।
+ *  - বিষয় বাছলে সেই বিষয়ের সব শব্দ: অক্ষর, রঙিন পিনইন, বাংলা ও ইংরেজি অর্থ, HSK লেভেল।
+ *  - শব্দে চাপলে উচ্চারণ শোনা যায়, ⓘ চাপলে বিস্তারিত (শব্দ-পরিবার, উদাহরণ)।
+ *  - বিষয়ের ভেতরে খোঁজা, লেভেল বাছাই, “সব শোনো”, আর নিজেকে যাচাই করতে অর্থ/পিনইন লুকানো।
+ *  শুধু অ্যাপের চলতি শব্দতালিকা (HSK 2.0 বা 3.0) থেকে দেখায়; অন্য কোনো অংশের কাজ বদলায় না।
+ */
+(function () {
+  const $ = s => document.querySelector(s);
+  const A = () => window.APP;
+  const EN = () => window.HSK_LANG === 'en';
+  const L = (bn, en) => (EN() ? en : bn);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const N = n => (EN() ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]));
+  let cur = null, q = '', lv = 0, hidePy = false, hideMean = false, play = 0;
+  const wordsOf = t => { const by = A().byH(); return t.w.split(/\s+/).map(h => by[h]).filter(Boolean); };
+
+  function show() { const v = $('#v-topics'); if (!v) return; if (cur) return topic(cur); list(); }
+  function list() {
+    const v = $('#v-topics'), T = window.HSK_TOPICS || []; play++;
+    v.innerHTML = `<h1>${L('বিষয়ভিত্তিক শব্দ', 'Words by topic')} <span class="zh" style="color:var(--red)">主题词汇</span></h1>
+      <p class="sub">${L('পরিবার, খাবার, পশুপাখি, যন্ত্রপাতি, যানবাহন… — একই বিষয়ের শব্দ একসাথে শিখলে মনে রাখা সহজ হয়। একটা বিষয় বাছো।', 'Family, food, animals, tools, transport… — words on one theme are easier to remember together. Pick a topic.')}</p>
+      <div class="tpGrid">${T.map(t => { const n = wordsOf(t).length; return n ? `<button class="tpCard" data-t="${t.id}"><span class="tpIc">${t.ic}</span><b>${esc(L(t.bn, t.en))}</b><span class="zh tpZh">${esc(t.zh)}</span><small>${N(n)} ${L('শব্দ', 'words')}</small></button>` : ''; }).join('')}</div>`;
+    v.querySelector('.tpGrid').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; cur = b.dataset.t; q = ''; lv = 0; topic(cur); scrollTo(0, 0); };
+  }
+  function topic(id) {
+    const v = $('#v-topics'), T = window.HSK_TOPICS || [], i = T.findIndex(t => t.id === id), t = T[i]; if (!t) { cur = null; return list(); }
+    const all = wordsOf(t), lvs = [...new Set(all.map(w => w[0]))].sort((a, b) => a - b), LVN = l => (A().LVS && A().LVS[l]) || N(l);
+    v.innerHTML = `<div class="bar"><button class="btn sm" id="tpBack">← ${L('সব বিষয়', 'All topics')}</button><span class="keys">${N(i + 1)}/${N(T.length)}</span></div>
+      <h1>${t.ic} ${esc(L(t.bn, t.en))} <span class="zh" style="color:var(--red)">${esc(t.zh)}</span></h1>
+      <div class="bar tpCtl"><input type="search" id="tpQ" value="${esc(q)}" placeholder="${L('এই বিষয়ে খোঁজো: অক্ষর, পিনইন, বাংলা…', 'Search this topic: character, pinyin, meaning…')}" style="flex:1;min-width:180px">
+        <select id="tpLv" aria-label="HSK"><option value="0">${L('সব লেভেল', 'All levels')}</option>${lvs.map(l => `<option value="${l}" ${l === lv ? 'selected' : ''}>HSK ${LVN(l)}</option>`).join('')}</select></div>
+      <div class="bar tpCtl"><button class="btn pri" id="tpAll">▶ ${L('সব শোনো', 'Play all')}</button><button class="btn sm ${hidePy ? 'on' : ''}" id="tpPy">${L('পিনইন লুকাও', 'Hide pinyin')}</button><button class="btn sm ${hideMean ? 'on' : ''}" id="tpMn">${L('অর্থ লুকাও', 'Hide meaning')}</button></div>
+      <div class="meta" id="tpCount"></div>
+      <div class="tpWords ${hidePy ? 'nopy' : ''} ${hideMean ? 'nomean' : ''}" id="tpW"></div>
+      <div class="bar" style="margin-top:16px">${i > 0 ? `<button class="btn" data-go="${T[i - 1].id}">← ${T[i - 1].ic} ${esc(L(T[i - 1].bn, T[i - 1].en))}</button>` : ''}${i < T.length - 1 ? `<button class="btn pri" data-go="${T[i + 1].id}" style="margin-left:auto">${T[i + 1].ic} ${esc(L(T[i + 1].bn, T[i + 1].en))} →</button>` : ''}</div>`;
+    const draw = () => {
+      const s = q.trim().toLowerCase(), plain = x => A().strip ? A().strip(x).replace(/\s+/g, '') : x;
+      const ws = all.filter(w => (!lv || w[0] === lv) && (!s || w[1].includes(s) || plain(w[2]).toLowerCase().includes(s.replace(/\s+/g, '')) || String(w[5]).toLowerCase().includes(s) || String(w[4]).toLowerCase().includes(s))).sort((a, b) => a[0] - b[0]);
+      $('#tpCount').textContent = `${N(ws.length)} ${L('টি শব্দ', 'words')}`;
+      $('#tpW').innerHTML = ws.map(w => `<div class="tpW" data-h="${esc(w[1])}"><button class="tpSay" data-say="${esc(w[1])}" aria-label="${L('শোনো', 'Listen')}"><span class="zh tpH">${esc(w[1])}</span><span class="py tpPy">${A().colorPy(w[2])}</span></button><div class="tpM"><b>${esc(w[5])}</b><small>${esc(String(w[4]).split(';').slice(0, 2).join(';'))}</small></div><span class="lvtag">HSK ${LVN(w[0])}</span><button class="btn sm tpInfo" data-info="${esc(w[1])}" aria-label="${L('বিস্তারিত', 'Details')}">ⓘ</button></div>`).join('') || `<p class="keys">${L('কিছু পাওয়া যায়নি।', 'Nothing found.')}</p>`;
+    };
+    draw();
+    $('#tpBack').onclick = () => { cur = null; play++; list(); scrollTo(0, 0); };
+    v.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { cur = b.dataset.go; q = ''; lv = 0; play++; topic(cur); scrollTo(0, 0); });
+    $('#tpQ').oninput = e => { q = e.target.value; draw(); };
+    $('#tpLv').onchange = e => { lv = +e.target.value; draw(); };
+    $('#tpPy').onclick = () => { hidePy = !hidePy; $('#tpW').classList.toggle('nopy', hidePy); $('#tpPy').classList.toggle('on', hidePy); };
+    $('#tpMn').onclick = () => { hideMean = !hideMean; $('#tpW').classList.toggle('nomean', hideMean); $('#tpMn').classList.toggle('on', hideMean); };
+    $('#tpW').onclick = e => { const i = e.target.closest('[data-info]'); if (i) return A().openWord(i.dataset.info); const s = e.target.closest('[data-say]'); if (s) { play++; A().speak(s.dataset.say); const r = s.closest('.tpW'); r.classList.add('on', 'show'); setTimeout(() => r.classList.remove('on'), 1200); } };
+    $('#tpAll').onclick = () => { const id0 = ++play, rows = [...document.querySelectorAll('#tpW .tpW')]; let k = 0;
+      const step = () => { if (id0 !== play || k >= rows.length || !document.contains(rows[0])) { rows.forEach(r => r.classList.remove('on')); return; }
+        rows.forEach(r => r.classList.remove('on')); const r = rows[k++]; r.classList.add('on'); r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        const ok = A().speak(r.dataset.h, 'zh-CN', () => setTimeout(step, 700)); if (ok === false) setTimeout(step, 1400); };
+      step(); };
+  }
+  window.TOPICS = { open(id) { cur = id; q = ''; lv = 0; if (location.hash !== '#topics') location.hash = 'topics'; else show(); } };
+  window.MORE_VIEWS = Object.assign(window.MORE_VIEWS || {}, { topics: show });
+})();
+
+</script>
 <script>/* js/live.js */
 /*
  * live.js — এই মুহূর্তে কতজন অ্যাপে আছে (লাইভ গোনা)
@@ -9205,7 +9329,7 @@ else $('main').insertAdjacentHTML('afterbegin','<div class="card" style="border-
     { id: 'home', ic: '🏠', bn: 'হোম', en: 'Home', items: ['home'] },
     { id: 'type', ic: '⌨️', bn: 'টাইপিং', en: 'Typing', items: ['pinyin', 'english', 'write'] },
     { id: 'prac', ic: '🎯', bn: 'অনুশীলন', en: 'Practice', items: ['coach', 'plan', 'exam', 'review', 'quiz', 'sentence', 'mock'] },
-    { id: 'learn', ic: '📚', bn: 'শেখো', en: 'Learn', items: ['scan', 'voice', 'sounds', 'words', 'grammar', 'radicals', 'hsk3'] },
+    { id: 'learn', ic: '📚', bn: 'শেখো', en: 'Learn', items: ['scan', 'voice', 'sounds', 'words', 'topics', 'grammar', 'radicals', 'hsk3'] },
     { id: 'know', ic: '🏮', bn: 'জানো', en: 'Explore', items: ['daily', 'hanzi', 'stories', 'china', 'methods'] }
   ];
   const INFO = { // আইকন আর এক লাইনের বর্ণনা
@@ -9213,7 +9337,7 @@ else $('main').insertAdjacentHTML('afterbegin','<div class="card" style="border-
     plan: ['📅', 'রোজ নতুন শব্দ: দেখো, টাইপ, পরীক্ষা', 'New words daily: look, type, test'], daily: ['☀️', 'সকাল থেকে রাত — রোজকার কথোপকথন', 'Everyday talk, morning to night'],
     home: ['🏠', 'আজকের লক্ষ্য, অগ্রগতি', 'Today’s goal and progress'], pinyin: ['拼', 'অক্ষর দেখে পিনইন টাইপ', 'Type pinyin for characters'], english: ['Aa', 'বাংলা দেখে ইংরেজি টাইপ', 'Type English from Bangla'], write: ['✍️', 'আঙুল দিয়ে অক্ষর লেখো', 'Write characters by hand'],
     exam: ['考', 'HSK ২.০ ও ৩.০ পূর্ণ পরীক্ষা, তিন ধাপে', 'Full HSK 2.0 & 3.0 exams, 3 levels'], review: ['🔁', 'ভুলে যাওয়ার আগেই রিভিশন', 'Spaced-repetition review'], quiz: ['❓', 'অর্থ, অক্ষর, উচ্চারণ', 'Meaning, character, sound'], sentence: ['句', 'শ্রুতিলিখন, বাক্য সাজাও', 'Dictation and word order'], mock: ['📝', 'সময় ধরে ৩০ প্রশ্ন', '30 timed questions'],
-    sounds: ['🔊', 'সব সিলেবল আর চার টোন', 'All syllables and tones'], words: ['📖', 'খোঁজো, শব্দ-পরিবার', 'Search and word families'], grammar: ['语', '৭৪টি পয়েন্ট বাংলায়', '74 points explained'], radicals: ['部', 'অক্ষরের মূল অংশ', 'Building blocks of characters'], hsk3: ['3.0', 'নতুন ৯ লেভেলের তালিকা', 'New 9-level word list'],
+    sounds: ['🔊', 'সব সিলেবল আর চার টোন', 'All syllables and tones'], words: ['📖', 'খোঁজো, শব্দ-পরিবার', 'Search and word families'], topics: ['🗂️', 'পরিবার, খাবার, পশুপাখি… বিষয় ধরে', 'Family, food, animals… by topic'], grammar: ['语', '৭৪টি পয়েন্ট বাংলায়', '74 points explained'], radicals: ['部', 'অক্ষরের মূল অংশ', 'Building blocks of characters'], hsk3: ['3.0', 'নতুন ৯ লেভেলের তালিকা', 'New 9-level word list'],
     hanzi: ['甲', 'অক্ষরের জন্মকথা, মনে রাখার কৌশল', 'Where characters came from'], stories: ['📚', 'লেভেল অনুযায়ী গল্প', 'Graded stories'], china: ['🇨🇳', 'বাস্তব কথোপকথন', 'Real-life dialogues'], methods: ['🧠', 'বিশ্বের শেখার কৌশল', 'Study methods']
   };
   // নতুন “অক্ষরের ইতিহাস” লিংক যোগ করো (না থাকলে)
@@ -9256,6 +9380,76 @@ else $('main').insertAdjacentHTML('afterbegin','<div class="card" style="border-
   }
   addEventListener('hashchange', () => setTimeout(mark, 0)); mark();
   window.NAV = { close, mark };
+})();
+
+</script>
+<script>/* js/search.js */
+/*
+ * search.js — পুরো অ্যাপে খোঁজা (ওপরের 🔍 বোতাম, বা কি-বোর্ডে "/")
+ *  এক জায়গা থেকে খুঁজে সরাসরি সেখানে যাওয়া যায়:
+ *   • অ্যাপের অংশ (টাইপিং, রিভিউ, পরীক্ষা, গ্রামার…)  • বিষয়ভিত্তিক শব্দের বিষয়
+ *   • শব্দ (অক্ষর, টোন ছাড়া পিনইন, বাংলা বা ইংরেজি) — চাপলে শব্দের বিস্তারিত
+ *   • গ্রামার পয়েন্ট, গল্প ও কথোপকথন, সারাদিনের কথার দৃশ্য — চাপলে ঠিক সেটা খুলে যায়
+ *  শুধু ফোনের ভেতরে খোঁজে; কোনো লেখা বাইরে যায় না। অন্য অংশের কোড বদলায় না — শুধু তাদের বোতাম চেপে দেয়।
+ */
+(function () {
+  const A = () => window.APP;
+  const EN = () => window.HSK_LANG === 'en';
+  const L = (bn, en) => (EN() ? en : bn);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ü/g, 'v').replace(/\s+/g, '');
+  const SECTIONS = [ // [hash, আইকন, বাংলা, English, বাড়তি খোঁজার শব্দ]
+    ['home', '🏠', 'হোম', 'Home', 'শুরু লক্ষ্য অগ্রগতি progress'], ['pinyin', '拼', 'চাইনিজ টাইপিং', 'Chinese typing', 'পিনইন টাইপ typing'], ['english', 'Aa', 'ইংলিশ টাইপিং', 'English typing', 'ইংরেজি'],
+    ['write', '✍️', 'লিখে শেখো', 'Handwriting', 'হাতে লেখা অক্ষর লেখা stroke'], ['coach', '🧠', 'স্মার্ট কোচ', 'Smart coach', 'পরিকল্পনা আজ কী'], ['plan', '📅', 'দৈনিক লক্ষ্য', 'Daily goal', 'টার্গেট রোজ'],
+    ['exam', '考', 'HSK পরীক্ষা', 'HSK exam', 'মডেল টেস্ট পরীক্ষা test'], ['mock', '📝', 'মডেল টেস্ট', 'Mock test', 'পরীক্ষা'], ['review', '🔁', 'রিভিউ (SRS)', 'Review (SRS)', 'রিভিশন মনে রাখা'],
+    ['quiz', '❓', 'কুইজ', 'Quiz', 'প্রশ্ন'], ['sentence', '句', 'বাক্য অনুশীলন', 'Sentences', 'শ্রুতিলিখন বাক্য'], ['scan', '📷', 'ক্যামেরা স্ক্যান', 'Camera scan', 'ক্যামেরা ছবি OCR'],
+    ['voice', '🎤', 'বলে লেখো ও অনুবাদ', 'Voice typing', 'ভয়েস মাইক অনুবাদ translate'], ['sounds', '🔊', 'পিনইন ও টোন', 'Pinyin & tones', 'উচ্চারণ টোন সিলেবল'], ['words', '📖', 'শব্দভাণ্ডার', 'Dictionary', 'অভিধান ডিকশনারি'],
+    ['topics', '🗂️', 'বিষয়ভিত্তিক শব্দ', 'Words by topic', 'বিষয় ক্যাটাগরি topic category'], ['grammar', '语', 'গ্রামার', 'Grammar', 'ব্যাকরণ'], ['radicals', '部', 'রেডিকেল', 'Radicals', 'অক্ষরের অংশ'],
+    ['hsk3', '3.0', 'HSK ৩.০', 'HSK 3.0', 'নতুন তালিকা'], ['daily', '☀️', 'সারাদিনের কথা', 'A day in Chinese', 'কথোপকথন রোজকার'], ['hanzi', '甲', 'অক্ষরের ইতিহাস', 'Character history', 'হানজি জন্মকথা'],
+    ['stories', '📚', 'গল্প ও কথোপকথন', 'Stories & dialogues', 'গল্প'], ['china', '🇨🇳', 'চীনে জীবন', 'Life in China', 'বাস্তব'], ['methods', '🧠', 'শেখার কৌশল', 'Study methods', 'পদ্ধতি পোমোডোরো']
+  ];
+  const go = (hash, after) => { const same = location.hash.slice(1) === hash; if (!same) location.hash = hash; if (after) setTimeout(after, same ? 30 : 350); else scrollTo(0, 0); };
+  const click = sel => { const e = document.querySelector(sel); if (e) e.click(); return e; };
+
+  function results(qs) {
+    const q = qs.trim(), f = fold(q), lo = q.toLowerCase(); if (!q) return [];
+    const R = [], has = s => String(s || '').toLowerCase().includes(lo);
+    SECTIONS.forEach(s => { if (has(s[2]) || has(s[3]) || has(s[4]) || fold(s[0]) === f) R.push({ g: 0, ic: s[1], t: L(s[2], s[3]), d: L('অংশে যাও', 'Go to section'), run: () => go(s[0]) }); });
+    (window.HSK_TOPICS || []).forEach(t => { if (has(t.bn) || has(t.en) || t.zh.includes(q) || t.w.split(' ').includes(q)) R.push({ g: 1, ic: t.ic, t: L(t.bn, t.en), d: L('বিষয়ভিত্তিক শব্দ', 'Words by topic') + (t.w.split(' ').includes(q) ? ` · ${q}` : ''), run: () => window.TOPICS && TOPICS.open(t.id) }); });
+    const W = (A() && A().words()) || [], wr = [];
+    for (const w of W) { let sc = 0; if (w[1] === q) sc = 100; else if (w[1].includes(q)) sc = 60 - w[1].length; else if (f.length > 1 && fold(w[2]) === f) sc = 80; else if (f.length > 1 && fold(w[2]).startsWith(f)) sc = 50; else if (lo.length > 1 && String(w[5]).toLowerCase().split(/[;,()]/).some(x => x.trim() === lo)) sc = 70; else if (lo.length > 1 && has(w[5])) sc = 30; else if (lo.length > 2 && has(w[4])) sc = 20; if (sc) wr.push([sc - w[0], w]); }
+    wr.sort((a, b) => b[0] - a[0]).slice(0, 12).forEach(([, w]) => R.push({ g: 2, ic: '<span class="zh">' + esc(w[1]) + '</span>', raw: 1, t: w[5], d: `${w[2]} · HSK ${(A().LVS && A().LVS[w[0]]) || w[0]}`, run: () => { A().openWord(w[1]); try { A().speak(w[1]); } catch (e) {} } }));
+    (window.HSK_GRAMMAR || []).forEach((g, i) => { if (g.t.includes(q) || has(g.bn) || has(g.p)) R.push({ g: 3, ic: '语', t: g.bn, d: `${g.t} · ${L('গ্রামার', 'Grammar')} HSK ${g.l}`, run: () => go('grammar', () => { click(`#gTabs [data-v="${g.l}"]`); setTimeout(() => { const d = [...document.querySelectorAll('#gBox details')].find(x => (x.querySelector('.gT') || {}).textContent === g.t); if (d) { d.open = true; d.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, 80); }) }); });
+    (window.HSK_STORIES || []).forEach((s, i) => { if (s.t.includes(q) || has(s.bn)) R.push({ g: 4, ic: '📚', t: s.bn, d: `${s.t} · ${L('গল্প ও কথোপকথন', 'Stories')}`, run: () => go('stories', () => { click('#stTabs [data-v="0"]'); setTimeout(() => click(`#stBox [data-st="${i}"]`), 80); }) }); });
+    (window.HSK_DAILY || []).forEach(s => { if (s.zh.includes(q) || has(s.bn) || has(s.en)) R.push({ g: 5, ic: s.ic, t: L(s.bn, s.en), d: `${s.zh} · ${L('সারাদিনের কথা', 'A day in Chinese')}`, run: () => go('daily', () => { const b = document.querySelector('#v-daily #dlBack'); if (b) b.click(); setTimeout(() => click(`#v-daily [data-id="${s.id}"]`), 60); }) }); });
+    return R.slice(0, 40);
+  }
+  const GN = () => [L('অ্যাপের অংশ', 'Sections'), L('বিষয়', 'Topics'), L('শব্দ', 'Words'), L('গ্রামার', 'Grammar'), L('গল্প ও কথোপকথন', 'Stories & dialogues'), L('সারাদিনের কথা', 'Daily scenes')];
+
+  // ---------- বোতাম ও খোঁজার প্যানেল ----------
+  const top = document.querySelector('header .top'); if (!top) return;
+  const btn = document.createElement('button'); btn.className = 'gsBtn'; btn.type = 'button'; btn.setAttribute('data-keep-bn', '');
+  btn.innerHTML = `🔍 <span>${L('খোঁজো', 'Search')}</span>`; btn.setAttribute('aria-label', L('পুরো অ্যাপে খোঁজো', 'Search the whole app'));
+  const pill = top.querySelector('.pill'); top.insertBefore(btn, pill || null);
+  const box = document.createElement('div'); box.className = 'gsBox'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', L('খোঁজো', 'Search'));
+  box.innerHTML = `<div class="gsIn"><input type="search" id="srQ" autocomplete="off" placeholder="${L('যেকোনো কিছু: 学习, xuexi, পড়া, study, গ্রামার, পশুপাখি…', 'Anything: 学习, xuexi, study, grammar, animals…')}"><button class="btn sm" id="srX" aria-label="${L('বন্ধ', 'Close')}">✕</button></div><div class="gsRes" id="srR"></div>`;
+  document.body.appendChild(box);
+  let list = [];
+  const draw = () => { const q = box.querySelector('#srQ').value; list = results(q); const R = box.querySelector('#srR');
+    if (!q.trim()) { R.innerHTML = `<p class="keys">${L('অক্ষর, পিনইন (টোন ছাড়া), বাংলা বা ইংরেজি লেখো — অ্যাপের অংশ, বিষয়, শব্দ, গ্রামার, গল্প সব একসাথে খোঁজা হবে।', 'Type a character, pinyin (no tones), Bangla or English — sections, topics, words, grammar and stories are all searched.')}</p>`; return; }
+    if (!list.length) { R.innerHTML = `<p class="keys">${L('কিছু পাওয়া যায়নি। অন্য বানানে বা ইংরেজিতে চেষ্টা করো।', 'Nothing found. Try another spelling or English.')}</p>`; return; }
+    let g = -1; R.innerHTML = list.map((r, i) => (r.g !== g ? `<h4>${GN()[(g = r.g)]}</h4>` : '') + `<button class="gsItem" data-i="${i}"><span class="gsIc">${r.raw ? r.ic : esc(r.ic)}</span><span><b>${esc(r.t)}</b><small>${esc(r.d)}</small></span></button>`).join(''); };
+  const open = () => { box.hidden = false; document.body.classList.add('gsOpen'); const i = box.querySelector('#srQ'); i.focus(); i.select(); draw(); };
+  const close = () => { box.hidden = true; document.body.classList.remove('gsOpen'); };
+  btn.onclick = open;
+  box.querySelector('#srX').onclick = close;
+  box.querySelector('#srQ').oninput = draw;
+  ['keyup', 'keypress'].forEach(t => box.querySelector('#srQ').addEventListener(t, e => e.stopPropagation()));
+  box.querySelector('#srQ').onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter' && list[0]) { e.preventDefault(); close(); list[0].run(); } if (e.key === 'Escape') close(); };
+  box.querySelector('#srR').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const r = list[+b.dataset.i]; close(); r.run(); };
+  box.onclick = e => { if (e.target === box) close(); };
+  document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') && !document.activeElement.isContentEditable) { e.preventDefault(); open(); } });
+  window.HSK_SEARCH = { open, results };
 })();
 
 </script>
