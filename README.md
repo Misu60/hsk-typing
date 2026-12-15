@@ -22,6 +22,10 @@
 
 👉 **Try it:** https://misu60.github.io/hsk-typing/. No sign-up needed, and progress is saved in your browser.
 
+### 🗂️ New: words by topic & search everything
+- **Words by topic** (`#topics`): about 1,900 HSK 1–6 words sorted by hand into 25 topics — family, jobs, body & health, food, animals, nature, weather, tools, home, clothes, transport, places, countries, school, tech, money, sports & arts, colours, numbers, time, feelings, society, directions, everyday verbs and little grammar words. Search inside a topic, filter by level, play all, hide pinyin or meaning to test yourself, ⓘ for details.
+- **Search** (🔍 at the top, or `/`): sections, topics, words (character, pinyin without tones, Bangla or English), grammar points, stories and daily scenes — tap a result to jump straight there.
+
 ### 📌 New: sticky notes & full version history
 - **Sticky notes**: tap 📌 (bottom right) → new note. Write the important thing, drag it anywhere; notes stay in front on every page. Change colour, minimise, resize; stored only on this device.
 - The version label at the bottom fades away 3 seconds after start (no accidental taps).
@@ -128,6 +132,10 @@ Corrections to Bangla meanings, new example sentences, grammar notes, stories an
 HSK ১ থেকে ৬ পর্যন্ত **প্রতিটি শব্দ** টাইপ করে শেখার একটি ফ্রি, বিজ্ঞাপনমুক্ত (সোর্স কোড উন্মুক্ত, অবাণিজ্যিক লাইসেন্স) ওয়েবসাইট। প্রতিটি শব্দের সাথে আছে **পিনইন** (টোন অনুযায়ী রঙ করা), **বাংলা অর্থ** ও **ইংরেজি অর্থ**।
 
 👉 **সরাসরি খোলো:** https://misu60.github.io/hsk-typing/
+
+### 🗂️ নতুন: বিষয়ভিত্তিক শব্দ আর সব কিছু খোঁজা
+- **বিষয়ভিত্তিক শব্দ** (`#topics`): HSK ১–৬-এর প্রায় ১,৯০০ শব্দ হাতে বাছাই করে ২৫টা বিষয়ে — পরিবার, পেশা, শরীর ও স্বাস্থ্য, খাবার, পশুপাখি, প্রকৃতি, আবহাওয়া, যন্ত্রপাতি, ঘরবাড়ি, পোশাক, যানবাহন, জায়গা, দেশ ও ভাষা, পড়াশোনা, প্রযুক্তি, টাকা-কেনাকাটা, খেলা ও শিল্প, রং, সংখ্যা, সময়, অনুভূতি, সমাজ, দিক, রোজকার ক্রিয়া আর ছোট দরকারি শব্দ। বিষয়ের ভেতরে খোঁজা, লেভেল বাছাই, সব শোনো, পিনইন বা অর্থ লুকিয়ে নিজেকে যাচাই, ⓘ চাপলে বিস্তারিত।
+- **খোঁজা** (ওপরে 🔍, বা `/`): অ্যাপের অংশ, বিষয়, শব্দ (অক্ষর, টোন ছাড়া পিনইন, বাংলা বা ইংরেজি), গ্রামার পয়েন্ট, গল্প আর সারাদিনের কথার দৃশ্য — চাপলে সরাসরি সেখানে।
 
 ### 📌 নতুন: স্টিকি নোট ও সব ভার্সনের ইতিহাস
 - **স্টিকি নোট**: ডানদিকের নিচের 📌 বোতাম → নতুন নোট। দেওয়ালে কাগজ আটকানোর মতো জরুরি কথা লিখে টেনে যেকোনো জায়গায় রাখো; নোট সবসময় সামনে থাকে, সব পাতায় দেখা যায়। রং বদলানো, গুটিয়ে রাখা, কোণ টেনে বড়-ছোট করা যায়; শুধু এই ডিভাইসে জমা থাকে।
