@@ -5,7 +5,7 @@
 <!-- নিরাপত্তা: শুধু অ্যাপের নিজের স্ক্রিপ্ট চলে; eval, প্লাগইন, ফর্ম-জমা নিষেধ; শুধু তালিকাভুক্ত সার্ভারে সংযোগ। বিস্তারিত SECURITY.md -->
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="1.11.0">
+<meta name="app-version" content="1.11.1">
 <meta name="application-name" content="HSK টাইপিং">
 <meta name="apple-mobile-web-app-title" content="HSK টাইপিং">
 <meta name="pwa-site" content="https://misu60.github.io/hsk-typing/">
@@ -794,6 +794,14 @@ body.gsOpen{overflow:hidden}
   let lang = 'bn'; try { lang = JSON.parse(localStorage.getItem(KEY) || '"bn"'); } catch (e) {}
   window.HSK_LANG = lang;
   const D = [
+    ['শব্দ শোনা না গেলে: ফোনের ভলিউম বাড়াও, একবার স্ক্রিনে চাপ দাও, আর “চাইনিজ টাইপিং → সেটিংস → উচ্চারণ পরীক্ষা” দেখো। Claude অ্যাপের ভেতরে না চললে পেজটা Chrome/Safari-তে খোলো। © ২০২৬ মো. মাহফুজুর রহমান — সোর্স কোড উন্মুক্ত, শুধু অবাণিজ্যিক ব্যবহারের জন্য। শব্দ তালিকা: HSK 2.0 (৬ লেভেল, ৪৯৯১ শব্দ), পিনইন ও ইংরেজি অর্থ complete-hsk-vocabulary (MIT, © Yanis Zafirópulos) থেকে; বাংলা অর্থ ও উদাহরণ বাক্য এই অ্যাপের জন্য লেখা। উচ্চারণ তোমার ব্রাউজারের ভয়েস দিয়ে হয় — চীনা ভয়েস না থাকলে শোনা যাবে না। অগ্রগতি এই ব্রাউজারেই সেভ থাকে।', 'No sound? Turn up the volume, tap the screen once, and try “Chinese typing → Settings → Test pronunciation”. If it doesn’t work inside the Claude app, open the page in Chrome/Safari. © 2026 Md Mahfuzur Rahman — source code open, for non-commercial use only. Word list: HSK 2.0 (6 levels, 4991 words); pinyin and English meanings from complete-hsk-vocabulary (MIT, © Yanis Zafirópulos); Bangla meanings and example sentences written for this app. Pronunciation uses your browser’s voices — without a Chinese voice you won’t hear it. Progress is saved in this browser only.'], ['ভার্সন — চাপলে কী নতুন দেখাবে', 'Version — tap to see what’s new'], ['সারাদিনের কথা', 'Daily conversations'], ['স্মার্ট কোচ', 'Smart coach'], ['ক্যামেরা স্ক্যান', 'Camera scan'], ['ভয়েস টাইপিং', 'Voice typing'],
+    ['HSK ১–৬-এর প্রতিটি শব্দ — পিনইন ও বাংলা অর্থসহ', 'Every HSK 1–6 word — with pinyin and meaning'], ['আজকের লক্ষ্য: দিন {n} — {n}টা নতুন শব্দ', 'Today’s goal: day {n} — {n} new words'], ['HSK {n} · লেভেল {n} · {n}/{n} দিন', 'HSK {n} · Level {n} · {n}/{n} days'],
+    ['বাংলায় দেখাও', 'Show in Bangla'], ['সাউন্ড বন্ধ করো (মিউট)', 'Mute sound'], ['সাউন্ড চালু করো', 'Turn sound on'], ['ভার্সন — চাপলে কী নতুন দেখাবে', 'Version — tap to see what’s new'],
+    ['নতুন শব্দ শিখতে টাইপিং-এ যাও, বা উপরে “শুধু ভুল/কঠিন শব্দ” বেছে নাও।', 'To learn new words go to Typing, or choose “Only wrong/hard words” above.'], ['বাকি: {n}', 'Due: {n}'], ['{n}টি শব্দ', '{n} words'], ['বাক্য {n}/{n} · HSK {n}', 'Sentence {n}/{n} · HSK {n}'],
+    ['English voice: নেই', 'English voice: none'], ['Android: Settings → Google Text-to-speech → ভাষা ইনস্টল → Chinese (Mandarin)। iPhone: Settings → Accessibility → Spoken Content → Voices → Chinese। কম্পিউটারে Chrome/Edge-এ সাধারণত থাকে।', 'Android: Settings → Google Text-to-speech → Install voice data → Chinese (Mandarin). iPhone: Settings → Accessibility → Spoken Content → Voices → Chinese. Chrome/Edge on a computer usually have it.'],
+    ['ঘরে চাপ দিলে চার টোনের উচ্চারণ শোনা যাবে। সারি = ফাইনাল (অন্ত্যধ্বনি), কলাম = ইনিশিয়াল (আদ্যধ্বনি)। ফোনে পাশে স্ক্রল করো।', 'Tap a cell to hear the four tones. Rows = finals, columns = initials. On a phone, scroll sideways.'],
+    ['{n}ম টোন', 'Tone {n}'], ['{n}য় টোন', 'Tone {n}'], ['{n}র্থ টোন', 'Tone {n}'], ['HSK {n} · কথোপকথন', 'HSK {n} · Dialogue'], ['HSK {n} · গল্প', 'HSK {n} · Story'],
+    ['বাংলা অর্থ ও চীনা শব্দ দেখে (বা শুনে) ইংরেজি শব্দটি লেখো। একাধিক সঠিক উত্তর গ্রহণ করা হয়।', 'Look at (or listen to) the Chinese word and type the English word. Several correct answers are accepted.'],
     ['HSK শব্দ টাইপিং', 'HSK word typing'], ['HSK টাইপিং', 'HSK Typing'], ['দিন', 'days'], ['মিনিট আজ', 'min today'], ['লেভেল', 'Level'], ['🔊 সাউন্ড', '🔊 Sound'], ['হোম', 'Home'],
     ['চাইনিজ টাইপিং', 'Chinese typing'], ['ইংলিশ টাইপিং', 'English typing'], ['রিভিউ (SRS)', 'Review (SRS)'], ['কুইজ', 'Quiz'], ['বাক্য অনুশীলন', 'Sentences'], ['শব্দভাণ্ডার', 'Vocabulary'], ['বিষয়ভিত্তিক শব্দ', 'Words by topic'], ['পরিবার, খাবার, পশুপাখি, যন্ত্রপাতি… বিষয় ধরে শব্দ', 'Family, food, animals, tools… words by topic'], ['পিনইন ও টোন', 'Pinyin & tones'], ['গ্রামার', 'Grammar'], ['গল্প ও কথোপকথন', 'Stories & dialogues'], ['শেখার কৌশল', 'Learning methods'],
     ['HSK ১–৬ এর', 'HSK 1–6:'], ['টি শব্দ, প্রতিটি পিনইন ও বাংলা অর্থসহ', ' words, each with pinyin and Bangla meaning'], ['টাইপ করে শেখো, ব্যবধানযুক্ত পুনরাবৃত্তিতে (SRS) মনে রাখো, বাক্যে ব্যবহার দেখো। দিনে ১৫ মিনিটই যথেষ্ট।', 'Learn by typing, remember with spaced repetition (SRS), see words in sentences. 15 minutes a day is enough.'],
@@ -833,15 +841,20 @@ body.gsOpen{overflow:hidden}
   ];
   const MAP = new Map(D), LONG = D.filter(([b]) => b.length >= 8).sort((a, b) => b[0].length - a[0].length);
   const digits = s => s.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
-  function tr(s) { const k = s.trim(); if (!k || !/[ঀ-৿]/.test(k)) return s; if (MAP.has(k)) return s.replace(k, MAP.get(k)); let out = s; for (const [b, e] of LONG) if (out.includes(b)) out = out.split(b).join(e); return digits(out); }
+  const NUM = /[0-9০-৯]+(?:[.,][0-9০-৯]+)*/g, nz = x => x.replace(/\s+/g, ' ').replace(NUM, '{n}');
+  D.forEach(([b, e]) => { const nb = nz(b); if (nb !== b && !MAP.has(nb) && (b.match(NUM) || []).length === (e.match(NUM) || []).length) MAP.set(nb, nz(e)); });
+  function tr(s) { const k = s.trim(); if (!k || !/[ঀ-৿]/.test(k)) return s; if (MAP.has(k)) return s.replace(k, MAP.get(k));
+    const nums = [], nk = k.replace(/\s+/g, ' ').replace(NUM, m => { nums.push(digits(m)); return '{n}'; });
+    if (MAP.has(nk)) { let i = 0; return s.replace(k, MAP.get(nk).replace(/\{n\}/g, () => nums[i++] ?? '')); }
+    let out = s; for (const [b, e] of LONG) if (out.includes(b)) out = out.split(b).join(e); return digits(out); }
   function walk(root) { const it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest('[data-keep-bn],script,style,textarea') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); const L = []; while (it.nextNode()) L.push(it.currentNode); L.forEach(n => { const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
-    (root.querySelectorAll ? root.querySelectorAll('[placeholder],[title],[aria-label]') : []).forEach(el => ['placeholder', 'title', 'aria-label'].forEach(a => { const v = el.getAttribute(a); if (v && /[ঀ-৿]/.test(v)) { const w = tr(v); if (w !== v) el.setAttribute(a, w); } })); }
+    (root.querySelectorAll ? [root, ...root.querySelectorAll('[placeholder],[title],[aria-label]')] : []).forEach(el => ['placeholder', 'title', 'aria-label'].forEach(a => { const v = el.getAttribute(a); if (v && /[ঀ-৿]/.test(v)) { const w = tr(v); if (w !== v) el.setAttribute(a, w); } })); }
   window.HSK_T = (bn, en) => lang === 'en' && en != null ? en : bn;
-  function button() { const b = document.createElement('button'); b.id = 'langBtn'; b.textContent = lang === 'en' ? 'বাং' : 'EN'; b.title = lang === 'en' ? 'বাংলায় দেখাও' : 'Show in English'; b.style.cssText = 'font:800 14px system-ui;border:2px solid currentColor;border-radius:99px;padding:4px 10px;background:transparent;color:inherit;cursor:pointer;margin-left:6px';
+  function button() { const b = document.createElement('button'); b.id = 'langBtn'; b.textContent = lang === 'en' ? 'বাং' : 'EN'; b.title = lang === 'en' ? 'Show in Bangla' : 'Show in English'; b.setAttribute('data-keep-bn', ''); b.style.cssText = 'font:800 14px system-ui;border:2px solid currentColor;border-radius:99px;padding:4px 10px;background:transparent;color:inherit;cursor:pointer;margin-left:6px';
     b.onclick = () => { try { localStorage.setItem(KEY, JSON.stringify(lang === 'en' ? 'bn' : 'en')); } catch (e) {} location.reload(); };
     const host = document.querySelector('#sndBtn'); if (host && host.parentNode) host.parentNode.insertBefore(b, host); else { b.style.cssText += ';position:fixed;top:8px;right:8px;z-index:60;background:#fff'; document.body.appendChild(b); } }
   document.addEventListener('DOMContentLoaded', () => { button(); if (lang !== 'en') return; document.documentElement.lang = 'en'; document.title = 'HSK Typing — learn Chinese'; walk(document.body);
-    let busy = false; new MutationObserver(ms => { if (busy) return; busy = true; ms.forEach(m => { if (m.type === 'characterData') { const v = tr(m.target.nodeValue); if (v !== m.target.nodeValue) m.target.nodeValue = v; } else m.addedNodes.forEach(n => n.nodeType === 3 ? (n.nodeValue = tr(n.nodeValue)) : n.nodeType === 1 && walk(n)); }); busy = false; }).observe(document.body, { childList: true, subtree: true, characterData: true }); });
+    let busy = false; new MutationObserver(ms => { if (busy) return; busy = true; ms.forEach(m => { if (m.type === 'attributes') { const v = m.target.getAttribute(m.attributeName); if (v && /[ঀ-৿]/.test(v)) { const w = tr(v); if (w !== v) m.target.setAttribute(m.attributeName, w); } } else if (m.type === 'characterData') { const v = tr(m.target.nodeValue); if (v !== m.target.nodeValue) m.target.nodeValue = v; } else m.addedNodes.forEach(n => n.nodeType === 3 ? (n.nodeValue = tr(n.nodeValue)) : n.nodeType === 1 && walk(n)); }); busy = false; }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder', 'aria-label'] }); });
 })();
 
 </script>
@@ -8082,7 +8095,7 @@ window.HSK_TOPICS=[
       const s = q.trim().toLowerCase(), plain = x => A().strip ? A().strip(x).replace(/\s+/g, '') : x;
       const ws = all.filter(w => (!lv || w[0] === lv) && (!s || w[1].includes(s) || plain(w[2]).toLowerCase().includes(s.replace(/\s+/g, '')) || String(w[5]).toLowerCase().includes(s) || String(w[4]).toLowerCase().includes(s))).sort((a, b) => a[0] - b[0]);
       $('#tpCount').textContent = `${N(ws.length)} ${L('টি শব্দ', 'words')}`;
-      $('#tpW').innerHTML = ws.map(w => `<div class="tpW" data-h="${esc(w[1])}"><button class="tpSay" data-say="${esc(w[1])}" aria-label="${L('শোনো', 'Listen')}"><span class="zh tpH">${esc(w[1])}</span><span class="py tpPy">${A().colorPy(w[2])}</span></button><div class="tpM"><b>${esc(w[5])}</b><small>${esc(String(w[4]).split(';').slice(0, 2).join(';'))}</small></div><span class="lvtag">HSK ${LVN(w[0])}</span><button class="btn sm tpInfo" data-info="${esc(w[1])}" aria-label="${L('বিস্তারিত', 'Details')}">ⓘ</button></div>`).join('') || `<p class="keys">${L('কিছু পাওয়া যায়নি।', 'Nothing found.')}</p>`;
+      $('#tpW').innerHTML = ws.map(w => `<div class="tpW" data-h="${esc(w[1])}"><button class="tpSay" data-say="${esc(w[1])}" aria-label="${L('শোনো', 'Listen')}"><span class="zh tpH">${esc(w[1])}</span><span class="py tpPy">${A().colorPy(w[2])}</span></button><div class="tpM"><b>${esc(window.HSK_LANG === 'en' ? String(w[4]).split(';').slice(0, 2).join(';') : w[5])}</b><small>${esc(String(w[4]).split(';').slice(0, 2).join(';'))}</small></div><span class="lvtag">HSK ${LVN(w[0])}</span><button class="btn sm tpInfo" data-info="${esc(w[1])}" aria-label="${L('বিস্তারিত', 'Details')}">ⓘ</button></div>`).join('') || `<p class="keys">${L('কিছু পাওয়া যায়নি।', 'Nothing found.')}</p>`;
     };
     draw();
     $('#tpBack').onclick = () => { cur = null; play++; list(); scrollTo(0, 0); };
@@ -9085,6 +9098,7 @@ function pyMatch(input,w,tone){
   if(tone){const a=strip(input).replace(/u/g,'v'),t=strip(w[3]);return a===t.replace(/u/g,'v')||a===t.replace(/5/g,'').replace(/u/g,'v')}
   const a=strip(input),t=strip(w[2]);return a===t||a.replace(/v/g,'u')===t.replace(/v/g,'u')
 }
+const ENM=window.HSK_LANG==='en',MN=w=>ENM?w[4]:(w[5]||w[4]);
 const enAlts=w=>w[4].split(';').map(s=>s.trim().replace(/[?!.]/g,'').replace(/^to /,'').replace(/\b(sb|sth)\b/g,'').replace(/\s+/g,' ').trim().toLowerCase()).filter(s=>s&&s.length<=28&&/^[a-z' -]+$/.test(s));
 const enMain=w=>enAlts(w)[0]||'';
 // ---------- audio ----------
@@ -9145,11 +9159,11 @@ function renderTyping(){
     $('#tRetry').onclick=()=>{if(!T.miss.length)return;Object.assign(T,{list:T.miss.slice(),i:0,miss:[],ok:0,bad:0,done:false});renderTyping();$('#tIn').focus()};home();return}
   const long=[...w[1]].length>2,chars=[...w[1]].map(c=>`<span class="zh">${esc(c)}</span>`).join('');
   if(T.mode==='zh'){
-    $('#tStage').innerHTML=`<div class="tzg ${long?'long':''}">${chars}</div><div><div class="py" id="tPy">${maskPy(w[2],T.show)}</div><div class="bn">${esc(w[5])}</div><div class="en">${esc(w[4])}</div>${notes[w[1]]?`<div class="keys">📝 ${esc(notes[w[1]])}</div>`:''}</div>`;
+    $('#tStage').innerHTML=`<div class="tzg ${long?'long':''}">${chars}</div><div><div class="py" id="tPy">${maskPy(w[2],T.show)}</div>${ENM?'':`<div class="bn">${esc(w[5])}</div>`}<div class="en">${esc(w[4])}</div>${notes[w[1]]?`<div class="keys">📝 ${esc(notes[w[1]])}</div>`:''}</div>`;
     if(opt.auto!==false)speak(w[1]);
   }else{
     const m=enMain(w);const shown=T.show==2?m:T.show==1?m[0]+m.slice(1).replace(/[a-z]/g,'·'):m.replace(/[a-z]/g,'_');
-    $('#tStage').innerHTML=`<div class="tzg ${long?'long':''}">${chars}</div><div><div class="bn" style="font-size:26px">${esc(w[5])}</div><div class="py" style="font-size:18px">${colorPy(w[2])}</div><div class="bigword" id="tPy" style="letter-spacing:2px;color:var(--mute)">${esc(shown)}</div></div>`;
+    $('#tStage').innerHTML=`<div class="tzg ${long?'long':''}">${chars}</div><div>${ENM?'':`<div class="bn" style="font-size:26px">${esc(w[5])}</div>`}<div class="py" style="font-size:18px">${colorPy(w[2])}</div><div class="bigword" id="tPy" style="letter-spacing:2px;color:var(--mute)">${esc(shown)}</div></div>`;
     if(opt.auto!==false)speak(m,'en-US');
   }
 }
@@ -9201,10 +9215,10 @@ function showCard(){const w=R.q[0];$('#rRate').hidden=true;R.flipped=false;
   $('#rLeft').textContent='বাকি: '+bnNum(R.q.length);
   if(!w){$('#rCard').innerHTML=`<div><div class="zh" style="font-size:52px;color:var(--ok)">好!</div><p class="bn">এই মুহূর্তে রিভিউ করার মতো কিছু নেই।</p><p class="en">নতুন শব্দ শিখতে টাইপিং-এ যাও, বা উপরে “শুধু ভুল/কঠিন শব্দ” বেছে নাও।</p></div>`;return}
   $('#rCard').innerHTML=R.dir==='zh'?`<div><div class="zh" style="font-size:clamp(56px,14vw,96px);font-weight:600">${esc(w[1])}</div><p class="keys">চাপ দিয়ে বা Space দিয়ে উল্টাও</p></div>`
-    :`<div><div class="bn" style="font-size:30px">${esc(w[5])}</div><div class="en">${esc(w[4])}</div><p class="keys">চাইনিজ শব্দটা মনে করো, তারপর উল্টাও</p></div>`;
+    :`<div>${ENM?'':`<div class="bn" style="font-size:30px">${esc(w[5])}</div>`}<div class="en"${ENM?' style="font-size:26px"':''}>${esc(w[4])}</div><p class="keys">চাইনিজ শব্দটা মনে করো, তারপর উল্টাও</p></div>`;
   if(R.dir==='zh'&&opt.auto!==false)speak(w[1])}
 function flip(){const w=R.q[0];if(!w||R.flipped)return;R.flipped=true;
-  $('#rCard').innerHTML=`<div><div class="zh" style="font-size:clamp(48px,12vw,80px);font-weight:600">${esc(w[1])}</div><div class="py">${colorPy(w[2])}</div><div class="bn">${esc(w[5])}</div><div class="en">${esc(w[4])}</div>${notes[w[1]]?`<p class="keys">📝 ${esc(notes[w[1]])}</p>`:''}</div>`;
+  $('#rCard').innerHTML=`<div><div class="zh" style="font-size:clamp(48px,12vw,80px);font-weight:600">${esc(w[1])}</div><div class="py">${colorPy(w[2])}</div>${ENM?'':`<div class="bn">${esc(w[5])}</div>`}<div class="en">${esc(w[4])}</div>${notes[w[1]]?`<p class="keys">📝 ${esc(notes[w[1]])}</p>`:''}</div>`;
   [3,4,5].forEach(q=>$('#rI'+q).textContent=bnNum(nextI(w[1],q))+' দিন পর');$('#rRate').hidden=false;speak(w[1])}
 function rate(q){const w=R.q.shift();if(!w)return;grade(w[1],q);if(q<3)R.q.splice(Math.min(R.q.length,4),0,w);beep(q>=3,true);showCard()}
 $('#rCard').onclick=flip;$('#rRate').onclick=e=>{const b=e.target.closest('button');if(b)rate(+b.dataset.q)};
@@ -9215,16 +9229,16 @@ let Q={};
 function startQuiz(){const l=+$('#qLevel').value;let pool=W.filter(w=>w[0]===l);const seen=pool.filter(w=>srs[w[1]]);
   if($('#qPool').value==='seen'&&seen.length>=4)pool=seen;
   const qs=pool.slice().sort(()=>Math.random()-.5).slice(0,10).map(w=>{const t=Math.random()*3|0;
-    const others=W.filter(x=>x[0]===l&&x[1]!==w[1]&&x[5]!==w[5]).sort(()=>Math.random()-.5).slice(0,3);return{w,t,opts:[w,...others].sort(()=>Math.random()-.5)}});
+    const others=W.filter(x=>x[0]===l&&x[1]!==w[1]&&MN(x)!==MN(w)).sort(()=>Math.random()-.5).slice(0,3);return{w,t,opts:[w,...others].sort(()=>Math.random()-.5)}});
   Q={qs,i:0,score:0};renderQ()}
 function renderQ(){const q=Q.qs[Q.i];if(!q){$('#qBox').innerHTML=`<div class="empty"><div class="zh" style="font-size:48px;color:var(--red)">${bnNum(Q.score)}/${bnNum(Q.qs.length)}</div><p>${Q.score>=8?'অসাধারণ!':Q.score>=5?'ভালো হয়েছে, ভুলগুলো রিভিউতে আসবে।':'চিন্তা নেই — টাইপিং দিয়ে আরেকবার শব্দগুলো ঝালিয়ে নাও।'}</p><button class="btn pri" id="qAgain">আবার</button></div>`;$('#qAgain').onclick=startQuiz;return}
-  const w=q.w,ask=q.t===0?`<div class="zh" style="font-size:64px">${esc(w[1])}</div><p class="en">এর বাংলা অর্থ কোনটি?</p>`:q.t===1?`<div class="bn" style="font-size:28px">${esc(w[5])}</div><p class="en">কোন চাইনিজ শব্দ?</p>`:`<button class="btn pri" id="qPlay" style="font-size:22px;min-height:64px;padding:0 30px">🔊 শোনো</button><p class="en">শুনে সঠিক শব্দটি বেছে নাও</p>`;
-  $('#qBox').innerHTML=`<div class="meta"><span>প্রশ্ন ${bnNum(Q.i+1)}/${bnNum(Q.qs.length)}</span><span>স্কোর ${bnNum(Q.score)}</span></div><div style="text-align:center;margin-top:10px">${ask}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd> ${q.t===0?esc(o[5]):`<span class="zh" style="font-size:24px">${esc(o[1])}</span>${q.t===2?' <span class="en">'+esc(o[5])+'</span>':''}`}</button>`).join('')}</div><div class="fb" id="qFb"></div>`;
+  const w=q.w,ask=q.t===0?`<div class="zh" style="font-size:64px">${esc(w[1])}</div><p class="en">এর বাংলা অর্থ কোনটি?</p>`:q.t===1?`<div class="bn" style="font-size:28px">${esc(MN(w))}</div><p class="en">কোন চাইনিজ শব্দ?</p>`:`<button class="btn pri" id="qPlay" style="font-size:22px;min-height:64px;padding:0 30px">🔊 শোনো</button><p class="en">শুনে সঠিক শব্দটি বেছে নাও</p>`;
+  $('#qBox').innerHTML=`<div class="meta"><span>প্রশ্ন ${bnNum(Q.i+1)}/${bnNum(Q.qs.length)}</span><span>স্কোর ${bnNum(Q.score)}</span></div><div style="text-align:center;margin-top:10px">${ask}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd> ${q.t===0?esc(MN(o)):`<span class="zh" style="font-size:24px">${esc(o[1])}</span>${q.t===2?' <span class="en">'+esc(MN(o))+'</span>':''}`}</button>`).join('')}</div><div class="fb" id="qFb"></div>`;
   if(q.t===2){speak(w[1]);$('#qPlay').onclick=()=>speak(w[1])}
   $$('#qBox .opt').forEach(b=>b.onclick=()=>{if(q.answered)return;q.answered=true;const o=q.opts[+b.dataset.i],ok=o===w;
     $$('#qBox .opt').forEach((x,i)=>{if(q.opts[i]===w)x.classList.add('ok')});if(!ok)b.classList.add('bad');
     if(ok)Q.score++;beep(ok);grade(w[1],ok?4:0);
-    $('#qFb').innerHTML=`<span class="zh">${esc(w[1])}</span> ${colorPy(w[2]).replace(/<span/g,'<span style="font-weight:600"')} — ${esc(w[5])}`;
+    $('#qFb').innerHTML=`<span class="zh">${esc(w[1])}</span> ${colorPy(w[2]).replace(/<span/g,'<span style="font-weight:600"')} — ${esc(MN(w))}`;
     if(q.t!==2)speak(w[1]);setTimeout(()=>{Q.i++;renderQ()},ok?1100:2200)})}
 $('#qStart').onclick=startQuiz;
 // ---------- sentences ----------
@@ -9235,11 +9249,11 @@ function sentHead(s){return `<div class="meta"><span>বাক্য ${bnNum(SS.
 function renderSent(){const s=SS.list[SS.i];if(!s){$('#sBox').innerHTML='<div class="empty">এই লেভেলে বাক্য নেই</div>';return}
   const L=SS.lang,say=()=>speak(sText(s),L==='zh'?'zh-CN':'en-US');let h=sentHead(s);
   if(SS.mode==='dict'){
-    h+=`<p class="bn" style="margin-top:14px">${esc(s[4])}</p><p class="keys">${L==='zh'?'বাক্যটা শুনে পুরো পিনইন টাইপ করো (টোন ছাড়া, স্পেস লাগবে না)':'বাক্যটা শুনে পুরো ইংরেজি বাক্য টাইপ করো'}</p>
+    h+=`<p class="bn" style="margin-top:14px">${esc(ENM?(L==='zh'?s[3].join(' '):''):s[4])}</p><p class="keys">${L==='zh'?'বাক্যটা শুনে পুরো পিনইন টাইপ করো (টোন ছাড়া, স্পেস লাগবে না)':'বাক্যটা শুনে পুরো ইংরেজি বাক্য টাইপ করো'}</p>
     <form class="answer" id="sF"><input type="text" id="sIn" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="btn pri">জমা</button></form><div class="fb" id="sFb"></div>`;
   }else if(SS.mode==='order'){
     const parts=(L==='zh'?s[1].map((c,i)=>({c,p:s[2][i],i})):s[3].map((c,i)=>({c,i}))).sort(()=>Math.random()-.5);
-    h+=`<p class="bn" style="margin-top:14px">${esc(s[4])}</p><p class="keys">খণ্ডগুলো সঠিক ক্রমে চাপো</p><div class="chips" id="sOut"></div><div class="chips" id="sPool" style="border-style:solid">${parts.map(o=>`<button class="chip ${L==='zh'?'zh':''}" data-i="${o.i}">${o.p!==undefined?`<small>${esc(o.p)}</small>`:''}${esc(o.c)}</button>`).join('')}</div><div class="bar" style="margin-top:10px"><button class="btn sm" id="sUndo">শেষটা সরাও</button></div><div class="fb" id="sFb"></div>`;
+    h+=`<p class="bn" style="margin-top:14px">${esc(ENM?(L==='zh'?s[3].join(' '):''):s[4])}</p><p class="keys">খণ্ডগুলো সঠিক ক্রমে চাপো</p><div class="chips" id="sOut"></div><div class="chips" id="sPool" style="border-style:solid">${parts.map(o=>`<button class="chip ${L==='zh'?'zh':''}" data-i="${o.i}">${o.p!==undefined?`<small>${esc(o.p)}</small>`:''}${esc(o.c)}</button>`).join('')}</div><div class="bar" style="margin-top:10px"><button class="btn sm" id="sUndo">শেষটা সরাও</button></div><div class="fb" id="sFb"></div>`;
   }else{
     const arr=L==='zh'?s[1]:s[3];const cand=arr.map((c,i)=>i).filter(i=>arr[i].replace(/[，,。.?？!]/g,'').length>(L==='zh'?1:2));SS.b=cand.length?cand[Math.random()*cand.length|0]:0;
     h+=`<div class="sent ${L==='zh'?'zh':''}" style="margin-top:14px">${arr.map((c,i)=>i===SS.b?'<span class="blank">?</span>':esc(c)).join(L==='zh'?'':' ')}</div>${L==='zh'?`<div class="py" style="font-size:16px;color:var(--mute)">${s[2].map((p,i)=>i===SS.b?'____':esc(p)).join(' ')}</div>`:''}<p class="bn">${esc(s[4])}</p>
@@ -9268,7 +9282,7 @@ function searchWords(){const q=$('#wQ').value.trim().toLowerCase(),l=+$('#wLevel
     &&(!q||w[1].includes(q)||w[5].includes(q)||w[4].toLowerCase().includes(q)||(qs&&strip(w[2]).startsWith(qs))));
   D.n=60;renderWords()}
 function renderWords(){$('#wCount').textContent=bnNum(D.res.length)+'টি শব্দ';
-  $('#wBody').innerHTML=D.res.slice(0,D.n).map(w=>{const c=srs[w[1]];return `<tr data-h="${esc(w[1])}"><td class="zh"><span class="dot ${c&&c.w&&c.i<3?'bad':c?'s'+state(w[1]):''}"></span>${esc(w[1])}${stars[w[1]]?' ★':''}</td><td class="py" style="font-size:16px">${colorPy(w[2])}</td><td>${esc(w[5])}</td><td class="hide en">${esc(w[4])}</td><td><span class="lvtag">${LV[w[0]]}</span></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">কিছু পাওয়া যায়নি</td></tr>';
+  $('#wBody').innerHTML=D.res.slice(0,D.n).map(w=>{const c=srs[w[1]];return `<tr data-h="${esc(w[1])}"><td class="zh"><span class="dot ${c&&c.w&&c.i<3?'bad':c?'s'+state(w[1]):''}"></span>${esc(w[1])}${stars[w[1]]?' ★':''}</td><td class="py" style="font-size:16px">${colorPy(w[2])}</td><td>${esc(MN(w))}</td><td class="hide en">${esc(w[4])}</td><td><span class="lvtag">${LV[w[0]]}</span></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">কিছু পাওয়া যায়নি</td></tr>';
   $('#wMore').style.display=D.res.length>D.n?'':'none'}
 let st;$('#wQ').oninput=()=>{clearTimeout(st);st=setTimeout(searchWords,150)};$('#wLevel').onchange=searchWords;$('#wFilt').onchange=searchWords;
 $('#wMore').onclick=()=>{D.n+=120;renderWords()};
@@ -9278,7 +9292,7 @@ function openWord(h){const w=byH[h];if(!w)return;const c=srs[h];
   const ex=S.filter(s=>s[1].join('').includes(h)).slice(0,3);
   const chars=[...h].map(ch=>{const one=byH[ch];return one&&h.length>1?`<span class="lvtag" style="font-size:14px">${esc(ch)} = ${esc(one[5])}</span>`:''}).filter(Boolean).join(' ');
   $('#dlgBody').innerHTML=`<div class="meta"><span class="lvtag">HSK ${LV[w[0]]}</span><button class="btn sm" id="dX">বন্ধ ✕</button></div>
-  <div class="stage" style="margin-top:10px"><div class="tzg ${[...h].length>2?'long':''}">${[...h].map(ch=>`<span class="zh">${esc(ch)}</span>`).join('')}</div><div><div class="py">${colorPy(w[2])}</div><div class="bn">${esc(w[5])}</div><div class="en">${esc(w[4])}</div><div class="keys">মূল অংশ (radical): <span class="zh">${esc(w[6])}</span> · টোন নম্বর: ${esc(w[3])}</div></div></div>
+  <div class="stage" style="margin-top:10px"><div class="tzg ${[...h].length>2?'long':''}">${[...h].map(ch=>`<span class="zh">${esc(ch)}</span>`).join('')}</div><div><div class="py">${colorPy(w[2])}</div>${ENM?'':`<div class="bn">${esc(w[5])}</div>`}<div class="en">${esc(w[4])}</div><div class="keys">মূল অংশ (radical): <span class="zh">${esc(w[6])}</span> · টোন নম্বর: ${esc(w[3])}</div></div></div>
   <div class="bar" style="margin-top:12px"><button class="btn sm" id="dSay">🔊 শোনো</button><button class="btn sm" id="dStar">${stars[h]?'★ তারকা সরাও':'☆ তারকা দাও'}</button><span class="keys" style="margin:0">${c?`রিভিউ: ${c.d<=dayNum(today())?'আজ':bnNum(c.d-dayNum(today()))+' দিন পর'} · দেখা ${bnNum(c.s)} বার · ভুল ${bnNum(c.w)} বার`:'এখনো শেখা হয়নি'}</span></div>
   ${chars?`<h2 style="font-size:17px">প্রতিটি অক্ষর</h2><div class="fam">${chars}</div>`:''}
   <h2 style="font-size:17px">মনে রাখার কৌশল (নিজের ভাষায়)</h2><textarea id="dNote" rows="2" style="width:100%" placeholder="যেমন: 休 = 人 + 木 → মানুষ গাছের নিচে বিশ্রাম নিচ্ছে">${esc(notes[h]||'')}</textarea>
@@ -9418,7 +9432,7 @@ else $('main').insertAdjacentHTML('afterbegin','<div class="card" style="border-
     (window.HSK_TOPICS || []).forEach(t => { if (has(t.bn) || has(t.en) || t.zh.includes(q) || t.w.split(' ').includes(q)) R.push({ g: 1, ic: t.ic, t: L(t.bn, t.en), d: L('বিষয়ভিত্তিক শব্দ', 'Words by topic') + (t.w.split(' ').includes(q) ? ` · ${q}` : ''), run: () => window.TOPICS && TOPICS.open(t.id) }); });
     const W = (A() && A().words()) || [], wr = [];
     for (const w of W) { let sc = 0; if (w[1] === q) sc = 100; else if (w[1].includes(q)) sc = 60 - w[1].length; else if (f.length > 1 && fold(w[2]) === f) sc = 80; else if (f.length > 1 && fold(w[2]).startsWith(f)) sc = 50; else if (lo.length > 1 && String(w[5]).toLowerCase().split(/[;,()]/).some(x => x.trim() === lo)) sc = 70; else if (lo.length > 1 && has(w[5])) sc = 30; else if (lo.length > 2 && has(w[4])) sc = 20; if (sc) wr.push([sc - w[0], w]); }
-    wr.sort((a, b) => b[0] - a[0]).slice(0, 12).forEach(([, w]) => R.push({ g: 2, ic: '<span class="zh">' + esc(w[1]) + '</span>', raw: 1, t: w[5], d: `${w[2]} · HSK ${(A().LVS && A().LVS[w[0]]) || w[0]}`, run: () => { A().openWord(w[1]); try { A().speak(w[1]); } catch (e) {} } }));
+    wr.sort((a, b) => b[0] - a[0]).slice(0, 12).forEach(([, w]) => R.push({ g: 2, ic: '<span class="zh">' + esc(w[1]) + '</span>', raw: 1, t: window.HSK_LANG === 'en' ? String(w[4]).split(';')[0] : w[5], d: `${w[2]} · HSK ${(A().LVS && A().LVS[w[0]]) || w[0]}`, run: () => { A().openWord(w[1]); try { A().speak(w[1]); } catch (e) {} } }));
     (window.HSK_GRAMMAR || []).forEach((g, i) => { if (g.t.includes(q) || has(g.bn) || has(g.p)) R.push({ g: 3, ic: '语', t: g.bn, d: `${g.t} · ${L('গ্রামার', 'Grammar')} HSK ${g.l}`, run: () => go('grammar', () => { click(`#gTabs [data-v="${g.l}"]`); setTimeout(() => { const d = [...document.querySelectorAll('#gBox details')].find(x => (x.querySelector('.gT') || {}).textContent === g.t); if (d) { d.open = true; d.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, 80); }) }); });
     (window.HSK_STORIES || []).forEach((s, i) => { if (s.t.includes(q) || has(s.bn)) R.push({ g: 4, ic: '📚', t: s.bn, d: `${s.t} · ${L('গল্প ও কথোপকথন', 'Stories')}`, run: () => go('stories', () => { click('#stTabs [data-v="0"]'); setTimeout(() => click(`#stBox [data-st="${i}"]`), 80); }) }); });
     (window.HSK_DAILY || []).forEach(s => { if (s.zh.includes(q) || has(s.bn) || has(s.en)) R.push({ g: 5, ic: s.ic, t: L(s.bn, s.en), d: `${s.zh} · ${L('সারাদিনের কথা', 'A day in Chinese')}`, run: () => go('daily', () => { const b = document.querySelector('#v-daily #dlBack'); if (b) b.click(); setTimeout(() => click(`#v-daily [data-id="${s.id}"]`), 60); }) }); });
@@ -9612,7 +9626,7 @@ wp:{"北京":"bei3 jing1","不客气":"bu4 ke4 qi5","出租车":"chu1 zu1 che1",
     else if (a === 'each') { const an = animate(cur.py, .8); playList(cur.py.map(p => ({ src: url('syl/' + (sylFile(p) || '') + '.mp3'), gap: 450 })), .9, null, i => an(i)); }
     else if (a === 'info') { hide(); try { APP.openWord(cur.text); } catch (er) {} }
   });
-  const meaningOf = t => { try { const w = (window.HSK_WORDS || []).find(x => x[1] === t); if (w) return w[5] || w[4] || ''; const v = (window.HSK3_WORDS || []).find(x => x[1] === t); return v ? v[4] || v[3] || '' : ''; } catch (e) { return ''; } };
+  const meaningOf = t => { try { const w = (window.HSK_WORDS || []).find(x => x[1] === t); if (w) return (window.HSK_LANG === 'en' ? w[4] : w[5]) || w[4] || ''; const v = (window.HSK3_WORDS || []).find(x => x[1] === t); return v ? v[4] || v[3] || '' : ''; } catch (e) { return ''; } };
 
   // যেকোনো চীনা অক্ষরে ট্যাপ
   function charAt(x, y) {

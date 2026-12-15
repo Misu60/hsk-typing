@@ -1,7 +1,7 @@
 {
-  "version": "1.11.0",
+  "version": "1.11.1",
   "date": "2026-12-15",
   "notes": [
-    "feat: বিষয়ভিত্তিক শব্দ (২৫টা বিষয়, ~১,৯০০ শব্দ) আর পুরো অ্যাপে খোঁজা — অংশ, বিষয়, শব্দ, গ্রামার, গল্প, সারাদিনের কথা"
+    "fix: English mode shows English meanings and translated menus, titles and footer"
   ]
 }

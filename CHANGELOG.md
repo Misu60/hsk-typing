@@ -1,5 +1,8 @@
 # পরিবর্তনের তালিকা · Changelog (version history — entries in Bangla, semantic versioning)
 
+## v1.11.1 — 2026-12-15
+- fix: English mode shows English meanings and translated menus, titles and footer
+
 ## v1.11.0 — 2026-12-15
 - feat: বিষয়ভিত্তিক শব্দ (২৫টা বিষয়, ~১,৯০০ শব্দ) আর পুরো অ্যাপে খোঁজা — অংশ, বিষয়, শব্দ, গ্রামার, গল্প, সারাদিনের কথা
 
