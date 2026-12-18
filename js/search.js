@@ -18,7 +18,7 @@
     ['exam', '考', 'HSK পরীক্ষা', 'HSK exam', 'মডেল টেস্ট পরীক্ষা test'], ['mock', '📝', 'মডেল টেস্ট', 'Mock test', 'পরীক্ষা'], ['review', '🔁', 'রিভিউ (SRS)', 'Review (SRS)', 'রিভিশন মনে রাখা'],
     ['quiz', '❓', 'কুইজ', 'Quiz', 'প্রশ্ন'], ['sentence', '句', 'বাক্য অনুশীলন', 'Sentences', 'শ্রুতিলিখন বাক্য'], ['scan', '📷', 'ক্যামেরা স্ক্যান', 'Camera scan', 'ক্যামেরা ছবি OCR'],
     ['voice', '🎤', 'বলে লেখো ও অনুবাদ', 'Voice typing', 'ভয়েস মাইক অনুবাদ translate'], ['sounds', '🔊', 'পিনইন ও টোন', 'Pinyin & tones', 'উচ্চারণ টোন সিলেবল'], ['words', '📖', 'শব্দভাণ্ডার', 'Dictionary', 'অভিধান ডিকশনারি'],
-    ['topics', '🗂️', 'বিষয়ভিত্তিক শব্দ', 'Words by topic', 'বিষয় ক্যাটাগরি topic category'], ['grammar', '语', 'গ্রামার', 'Grammar', 'ব্যাকরণ'], ['radicals', '部', 'রেডিকেল', 'Radicals', 'অক্ষরের অংশ'],
+    ['topics', '🗂️', 'বিষয়ভিত্তিক শব্দ', 'Words by topic', 'বিষয় ক্যাটাগরি topic category'], ['mindmap', '🧠', 'মাইন্ড ম্যাপ', 'Mind map', 'ম্যাপ মানচিত্র mind map 思维导图 导图'], ['grammar', '语', 'গ্রামার', 'Grammar', 'ব্যাকরণ'], ['radicals', '部', 'রেডিকেল', 'Radicals', 'অক্ষরের অংশ'],
     ['hsk3', '3.0', 'HSK ৩.০', 'HSK 3.0', 'নতুন তালিকা'], ['daily', '☀️', 'সারাদিনের কথা', 'A day in Chinese', 'কথোপকথন রোজকার'], ['hanzi', '甲', 'অক্ষরের ইতিহাস', 'Character history', 'হানজি জন্মকথা'],
     ['stories', '📚', 'গল্প ও কথোপকথন', 'Stories & dialogues', 'গল্প'], ['china', '🇨🇳', 'চীনে জীবন', 'Life in China', 'বাস্তব'], ['methods', '🧠', 'শেখার কৌশল', 'Study methods', 'পদ্ধতি পোমোডোরো']
   ];
