@@ -1,5 +1,8 @@
 # পরিবর্তনের তালিকা · Changelog (version history — entries in Bangla, semantic versioning)
 
+## v1.12.0 — 2026-12-18
+- feat: mind map section — words, character families and grammar on one page
+
 ## v1.11.1 — 2026-12-15
 - fix: English mode shows English meanings and translated menus, titles and footer
 
